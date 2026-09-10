@@ -40,15 +40,17 @@ const REPLIES: Reply[] = [
   {
     root: "ab1efa21",
     who: "Matthew Protti",
-    body: `Yes to the Frontier, and thank you for pushing for it - you were right that a sequence of certified improvements to one quantity belongs on a staircase rather than as an entry per step.
+    body: `Done - the frontier is live at /frontier/shannon-capacity-c11, with the headline at 5.295526013632343 in dimension 213.
 
-I will set it up as a Frontier with the BPZ baseline and your R3, R5, R6 and R10 as steps, and move the existing entry onto it rather than duplicating anything. The headline will read 5.295526013632343 in dimension 213.
+You were right to push for it. Reading your three submissions side by side made that obvious in a way the individual entries did not.
 
-One thing I will not do without you confirming it: transcribe that figure from a release archive myself. Reply with the bound stated plainly as the theorem gives it, or tell me to read the R10 certificate and take it from there, and it goes in exactly as you say.
+Six steps, taken from your version-history table rather than any summary: the July odd-cycles record, the BPZ updated certificate as baseline, then R3, R5, R6 and R10. R9 sits in R10's note rather than getting its own step - two rungs hours apart on one construction reads as noise on a staircase. Your entry is attached to the R10 row, so the frontier shows you holding the record, and its headline now states R10 rather than the R3 figure it was listed with. Correct me on any of it.
 
-On R7 and the C13 construction. R7 is a methods theorem behind the avoidance-profile approach with no new numerical bound, and you say yourself you have not found a previously posed open question it answers. That is the honest reason it does not get its own entry: the inclusion test here is a precisely stated open question whose answer is now a theorem, and a general compiler for your own method does not have one behind it. It belongs as supporting material on the frontier, which is where I will link it, and it makes the steps more credible rather than less.
+One thing I have recorded prominently rather than quietly, because it is the sort of caveat that gets lost: your README states the R5 and R6 builds retain disclosed native-evaluation dependencies, with audits covering 699 and 234 distinct native axioms, and that R9 and R10 import the R6 child constructions unchanged. So the top of this staircase is not kernel-only, and the frontier's history note says so. That is not a criticism - you disclosed it yourself, which is why I could write it down - but a reader comparing this against the site's Lean-verified entries should see the difference.
 
-C13 is different. If it gives a certified lower bound on the Shannon capacity of C13, that is a separate tracked quantity with its own prior art, and it should be its own entry or its own frontier depending on whether more improvements are coming. Send it as a submission and say which.`,
+On R7: supporting methods rather than its own entry, for the reason you gave yourself. You have not identified a previously posed open question that it answers, and the inclusion test here needs one. It is linked from the frontier, where a general theorem behind the method makes the numbered steps easier to trust.
+
+C13 is a different quantity with its own prior art, and 6.302927046770772 in dimension 522 against the existing record of 6.302455083464 looks like the start of a second staircase. Send it as a submission and I will set it up the same way.`,
   },
   {
     root: "76a6a858",
