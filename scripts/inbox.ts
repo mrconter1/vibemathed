@@ -5,9 +5,9 @@
 //   bash scripts/prod.sh scripts/inbox.ts            # last 21 days of comments
 //   bash scripts/prod.sh scripts/inbox.ts --days 60
 
-import { PrismaClient } from "@prisma/client";
+import { guardedPrisma } from "./lib/guarded-prisma";
 
-const prisma = new PrismaClient();
+const prisma = guardedPrisma();
 const daysArg = process.argv.indexOf("--days");
 const DAYS = daysArg > 0 ? Number(process.argv[daysArg + 1]) || 21 : 21;
 

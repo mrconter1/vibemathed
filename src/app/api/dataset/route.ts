@@ -82,9 +82,9 @@ export async function GET() {
     },
     {
       headers: {
-        // Let intermediaries cache briefly; the underlying read is already
-        // cached per-minute server-side.
-        "Cache-Control": "public, max-age=60, s-maxage=300",
+        // An hour at the CDN: every miss can read the full catalog from the
+        // database.
+        "Cache-Control": "public, max-age=60, s-maxage=3600, stale-while-revalidate=86400",
         "Access-Control-Allow-Origin": "*",
       },
     },

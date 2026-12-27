@@ -363,8 +363,16 @@ export async function getRelations(slug: string): Promise<RelationView[]> {
     status: true,
   } as const;
 
+  // Resolved to an id first: filtering on the slug through both joins made the
+  // database scan the whole Problem table for every entry page.
+  const entry = await prisma.problem.findUnique({
+    where: { slug },
+    select: { id: true },
+  });
+  if (!entry) return [];
+
   const rows = await prisma.problemRelation.findMany({
-    where: { OR: [{ from: { slug } }, { to: { slug } }] },
+    where: { OR: [{ fromId: entry.id }, { toId: entry.id }] },
     select: {
       kind: true,
       note: true,
@@ -683,10 +691,9 @@ export interface DirectoryMember {
 /// hidden their history still ranks by what they have done.
 export async function getMemberDirectory(): Promise<DirectoryMember[]> {
   "use cache";
-  cacheTag("users");
-  // Accounts are created inside the Auth.js adapter, which revalidates no tag,
-  // so a new member can take up to an hour to appear here. That is the price
-  // of not reading the whole membership once a minute.
+  cacheTag("users", "members");
+  // A sign-up drops "members" (see createUser in src/auth.ts), so a new member
+  // appears at once. The hour covers what changes without an event.
   cacheLife("hours");
 
   const users = await prisma.user.findMany({
@@ -955,9 +962,8 @@ export async function getSearchProseMap(): Promise<Record<string, string>> {
 
 /// Total registered accounts, for the community tile on the home page.
 ///
-/// Nothing revalidates a tag on sign-up (accounts are created inside the
-/// Auth.js adapter), so freshness rests on the cache life alone, and an hour
-/// is plenty for a headline count.
+/// A sign-up drops "members" (see createUser in src/auth.ts), so the count is
+/// right at once without a short timer.
 ///
 /// NEVER give a read on the home page a shorter life than the catalog's. The
 /// shortest life on a page sets how often the WHOLE page is rebuilt, and on
@@ -1027,7 +1033,7 @@ export async function getTeam(): Promise<TeamMember[]> {
 
 export async function getUserCount(): Promise<number> {
   "use cache";
-  cacheTag("users");
+  cacheTag("users", "members");
   cacheLife("hours");
 
   return prisma.user.count();
