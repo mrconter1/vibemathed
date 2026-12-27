@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import NextAuth, { type DefaultSession } from "next-auth";
 import GitHub from "next-auth/providers/github";
 import Google from "next-auth/providers/google";
@@ -99,6 +100,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         where: { id: user.id },
         data: { pseudonym },
       });
+      // Show the new member at once in the member count and the directory,
+      // which otherwise refresh hourly. Both sit on pages that are expensive
+      // to rebuild, so they follow the event instead of a short timer. A
+      // failure here must never break someone's first sign-in.
+      try {
+        revalidateTag("members", { expire: 0 });
+      } catch (error) {
+        console.error("Could not refresh the member count", error);
+      }
     },
   },
 });
