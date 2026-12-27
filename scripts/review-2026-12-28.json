@@ -1,0 +1,320 @@
+{
+ "decisions": [
+  {
+   "slug": "yates-s-problem",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Published as Candidate, Lean-checked, significance 42.\n\nThank you for this one. The paper is by Keshav Srinivasan (Yeshiva University), and its AI Disclosure says that GPT-6.3 Astra was used in developing the proof and the Lean formalization, and the Pro version for the exposition.\n\nI compared the question with Lewis's 2007 paper, where it is Question 1.1 (Yates), and read the Lean headline. It is stated for plain sets of natural numbers with Mathlib's own Turing reducibility, and it is exactly the negation of the question. I searched the single-file version of the proof for sorry, axioms and similar shortcuts and found none, and its checksum matches the one in the paper.\n\nThis is one of the oldest problems in the area, so it stays a Candidate and the verification note opens with the site's standing sentence that no independent mathematician has checked it yet. The formal statement comes from the same project, there is no public build record, and I did not rebuild it, so the tier is Lean-checked and not higher.\n\nEdits: the submission named Lewis's survey as the origin. The question is Yates's, dated to 1970, so that is now recorded, and Lewis is credited for the modern statement. The name now asks the question, the statement defines the two notions, and the result note also mentions the control of the double jump. I added links to the pinned Lean files. The mathematics is untouched; please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "Yates's problem: does every minimal Turing degree have a strong minimal cover?",
+    "shortName": "Yates's problem",
+    "field": "Computability theory; Turing degrees",
+    "fieldGroup": "Logic & foundations",
+    "statement": "A Turing degree $\\mathbf a>\\mathbf 0$ is minimal if $\\mathbf 0$ is the only degree strictly below it. A degree $\\mathbf b>\\mathbf a$ is a strong minimal cover of $\\mathbf a$ if the degrees strictly below $\\mathbf b$ are exactly the degrees below or equal to $\\mathbf a$. Does every minimal Turing degree have a strong minimal cover?",
+    "posedBy": "C. E. M. Yates (1970); stated as Question 1.1 (Yates) by A. E. M. Lewis (2007)",
+    "yearPosed": 1970,
+    "ageNote": "The new paper cites Ishmukhametov for the 1970 date and Yates's paper on minimal degrees of that year. Lewis called it one of the longstanding problems of degree theory in 2007 and surveyed it in Logic Colloquium 2006 (published 2009).",
+    "resolution": "candidate",
+    "verification": "lean-checked",
+    "aiContribution": "ai-co-developed",
+    "sourceName": "arXiv",
+    "aiRole": "From the paper's AI Disclosure: GPT-6.3 Astra was used in developing the proof and the accompanying Lean formalization, and GPT-6.3 Astra Pro was used to organize, draft, revise and check the exposition and its correspondence with the formalization. The author takes responsibility for the mathematical content, the references and the publication.",
+    "resultNote": "The answer is no. Theorem 1.1: there is a hyperimmune-free minimal Turing degree $\\mathbf a$ with the cupping property, meaning that every $\\mathbf b>\\mathbf a$ is the join of $\\mathbf a$ and some $\\mathbf c<\\mathbf b$. Such a degree has no strong minimal cover. Theorem 1.2: for every $\\mathbf d\\ge\\mathbf 0''$ the example can be chosen with $\\mathbf a''=\\mathbf a\\vee\\mathbf 0''=\\mathbf d$, so it can be low$_2$.",
+    "verificationNote": "No independent mathematician has checked this yet. Lean-checked, not Lean-verified. Read here on 27 December 2026: the introduction, the consequences, the Lean section and the AI disclosure of the arXiv paper, the question in Lewis's 2007 paper, and the Lean headline Yates.yates_sets. It uses only sets of naturals and Mathlib's TuringReducible on total characteristic functions, and says that some noncomputable set A has only computable sets and sets equivalent to A below it, and no set strictly above A has all its strict predecessors reducible to A. That is the negation of the question as posed. The same proposition is written separately in Audit/Expected.lean, but by the same project, so it is not an independent anchor. A search of the single-file version (its SHA-256 matches the paper) and of the main theorem and oracle files for sorry, axiom, native_decide, implemented_by, unsafe, opaque and extern found nothing. The author's log reports only propext, Classical.choice and Quot.sound. The repository has no public CI run, nothing was rebuilt here, and the long construction was not refereed.",
+    "significance": 42,
+    "significanceNote": "One of the oldest open problems about the Turing degrees, dated to 1970, with its own survey by Lewis and partial results by Ishmukhametov, Lewis, and Cai, Greenberg and McInerney. Famous within computability theory, little known outside logic. Placed just below Sacks's embedding conjecture (45), below rigidity of the Turing degrees (50), and slightly above Scott's problem on Scott sets (40)."
+   },
+   "links": [
+    {
+     "label": "Lean headline: Yates.yates_sets and the degree versions (Yates.lean, pinned commit)",
+     "url": "https://github.com/Keshav-Srinivasan-mathematician/yates-problem/blob/0ef0792cde471f558ef28adfdd8b5885a4d23159/Yates/Yates.lean",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Lean statement written with Mathlib definitions only (Audit/Expected.lean)",
+     "url": "https://github.com/Keshav-Srinivasan-mathematician/yates-problem/blob/0ef0792cde471f558ef28adfdd8b5885a4d23159/Yates/Audit/Expected.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Verification log with axiom report (author's own run)",
+     "url": "https://github.com/Keshav-Srinivasan-mathematician/yates-problem/blob/0ef0792cde471f558ef28adfdd8b5885a4d23159/Verification-log.txt",
+     "kind": "other"
+    },
+    {
+     "label": "Lewis (2007), where the question is stated as Question 1.1 (Yates)",
+     "url": "https://arxiv.org/abs/0711.0287",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Related entry: Sacks's embedding conjecture",
+     "url": "https://vibemathed.com/problem/sacks-s-embedding-conjecture-for-the-turing-degrees",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Approved as Candidate/Lean-checked: headline read, states the real question on Mathlib's Turing reducibility; no sorry or axioms; attribution corrected to Yates 1970; no CI, not rebuilt."
+  },
+  {
+   "slug": "pisier-s-dichotomy-conjecture",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Published as Candidate, Unreviewed, significance 38.\n\nThank you for sending this. The submission did not name a model, so I looked for the disclosure in the paper itself. It is there and unusually plain: the abstract says that the proof was developed by AI and that the authors only contributed exposition, and the acknowledgments repeat it. The model is not named, so the entry says exactly that.\n\nI opened Pisier's 1981 expose and compared the claim with his Conjectures 4 and 5 and his remark on page V.10. The statement in the paper is the question he asked. The proof is short, so I read all of it, line by line, together with the step from the quantitative theorem to the dichotomy. I found no gap. It relies on Pisier's 1989 ellipsoid theorem and the Prekopa-Leindler inequality, which I took as cited.\n\nMy reading does not replace a specialist's, so the entry is a Candidate and Unreviewed, and its note opens with the site's standing sentence that no independent mathematician has checked it yet. If an expert in the area confirms it in public, please send us the link and we will update the entry.\n\nEdits: the statement now follows Pisier's own form and then gives the equivalent dichotomy, the result note is shorter, and the model fields say that the source names none. I added links to the 1981 expose, to the best earlier bound and to Naor's survey. The mathematics is untouched; please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "Pisier's dichotomy: must every subspace of $\\ell_\\infty^N$ of dimension much larger than $\\log N$ contain large cubes?",
+    "shortName": "Pisier's dichotomy conjecture",
+    "field": "Functional analysis; local theory of Banach spaces",
+    "fieldGroup": "Analysis",
+    "statement": "Let $E_N$ be a subspace of $\\ell_\\infty^N$ with $\\dim E_N/\\log N\\to\\infty$. Must $E_N$ contain 2-isomorphic copies of $\\ell_\\infty^k$ with $k\\to\\infty$? Equivalently, does every infinite-dimensional Banach space $X$ satisfy one of two extremes: either it contains copies of $\\ell_\\infty^m$ of uniformly bounded distortion for all $m$, or, for every fixed distortion, a $d$-dimensional subspace of $X$ embeds in $\\ell_\\infty^N$ only when $N$ is exponential in $d$?",
+    "posedBy": "Gilles Pisier, Conjectures 4 and 5 in Seminaire d'analyse fonctionnelle 1980-81, Expose V",
+    "yearPosed": 1981,
+    "ageNote": "Pisier proved the cotype 2 case and a version with a logarithmic loss. Later partial results are due to Bourgain (1985), Mankiewicz and Szarek (1994, random subspaces) and Schechtman and Tomczak-Jaegermann (2020).",
+    "model": "Generative AI (model not named in the source)",
+    "modelMaker": "Not stated",
+    "resolution": "candidate",
+    "verification": "unreviewed",
+    "aiContribution": "ai-discovered",
+    "sourceName": "arXiv",
+    "aiRole": "The abstract says: 'The proof was developed by AI. The authors only contributed exposition.' The acknowledgments say the proofs were AI generated with some negligible human input, and the arXiv comment calls the paper an exposition of an AI-generated proof. The model is not named.",
+    "resultNote": "Theorem 1.1: every real Banach space $X$ satisfies exactly one of the two alternatives. Theorem 1.3 is quantitative: if $P=\\{x\\in\\mathbb R^d:|f_i(x)|\\le1,\\ i\\le N\\}$ is bounded and $0<\\varepsilon\\le1$, there is a subspace $H$ of dimension $m\\ge c\\varepsilon(d/\\log(4N))^{1/4}$ on which $m$ of the inequalities define a parallelotope $Q$ with $(1+\\varepsilon)^{-1}Q\\subseteq P\\cap H\\subseteq Q$. So the threshold $d/\\log N\\to\\infty$ is enough. The authors do not claim the best dependence of $m$ on $d$ and $N$.",
+    "verificationNote": "No independent mathematician has checked this yet. The authors, Dylan Altschuler (UT Austin) and Konstantin Tikhomirov (Carnegie Mellon), say they contributed only the exposition. On 27 December 2026 the site's review read the whole proof of Theorem 1.3 (about four pages) line by line, and the deduction of Theorem 1.1 from it, and found no gap. The steps followed were the choice of coordinates, the Gaussian shrinking estimate, the Prekopa-Leindler step, the pigeonhole over a net, the induction and the passage from the zonotope to the section. The argument relies on two published theorems that were taken as cited: Pisier's 1989 regular ellipsoid theorem and the Prekopa-Leindler inequality. This is a reading by the site and not a specialist's confirmation, so the tier stays Unreviewed. The question was compared with Conjectures 4 and 5 and the remark on p. V.10 of Pisier's 1981 expose. There is no formal proof.",
+    "significance": 38,
+    "significanceNote": "A conjecture of Pisier from 1981 that joins convex geometry, cotype and embeddings of finite metric spaces, worked on by Bourgain, Mankiewicz and Szarek, and Schechtman and Tomczak-Jaegermann, and discussed in Naor's 2018 ICM survey. Known well beyond one subfield of Banach space theory, but not outside analysis. Placed above Talagrand's operator cotype problem (32) and the cotype-cotype conjecture (26), and well below the separable Lipschitz isomorphism problem (52)."
+   },
+   "links": [
+    {
+     "label": "Pisier's 1981 expose with Conjectures 4 and 5 (Numdam, in French)",
+     "url": "https://www.numdam.org/item/SAF_1980-1981____A5_0/",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Schechtman and Tomczak-Jaegermann, the best earlier general bound",
+     "url": "https://arxiv.org/abs/1812.03678",
+     "kind": "other"
+    },
+    {
+     "label": "Naor's survey, which discusses the dichotomy and its consequences",
+     "url": "https://arxiv.org/abs/1809.02376",
+     "kind": "other"
+    },
+    {
+     "label": "Related entry: the cotype-cotype conjecture",
+     "url": "https://vibemathed.com/problem/cotype-cotype-conjecture",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Approved as Candidate/Unreviewed: AI disclosure is in the abstract (model unnamed); full proof read here, no gap found; posing checked in Pisier 1981."
+  },
+  {
+   "slug": "thomassen-s-conjecture",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Published as Candidate, Lean-checked, significance 26.\n\nThank you, also for pointing out the concurrent proof. The form did not name a model, so I looked in the source. The paper and its Hexagon provenance statement both say that the proofs, computations, Lean formalization and text were produced by AI models from OpenAI and Anthropic under Peter Graham's direction. The versions are not given, and the entry says so.\n\nI read the Lean headline and its definitions. Planarity and the chromatic polynomial are written out in full and the theorem is the density statement that Thomassen conjectured. I found no sorry or added axiom, and the public build passed at the tagged commit. I also rebuilt the 12-vertex ring from the figure with my own program. Its characteristic polynomial matches the paper, and it gives planar graphs with negative values just above 3.618, which was the open part.\n\nThe formal statement is the author's own and no independent mathematician has confirmed the result in public, so the entry is a Candidate and Lean-checked.\n\nVyacheslav Krushkal posted a proof one day earlier, also found with AI. The result note says that plainly and the entry links to it, as Graham's own second version does. This paper stays the main source because it carries the machine-checked proof.\n\nEdits: the name now asks the question, and a note says that the part of Thomassen's conjecture about roots from 4 upward is not covered. The AI contribution is now AI-discovered, because the paper says the models produced the proofs. The mathematics is untouched; please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "Thomassen's conjecture: are the real chromatic roots of planar graphs dense in $[3,4]$?",
+    "shortName": "Planar chromatic roots in $[3,4]$",
+    "field": "Graph theory; chromatic polynomials",
+    "fieldGroup": "Combinatorics",
+    "statement": "The chromatic polynomial $P_G(x)$ counts the proper colourings of a graph $G$ with $x$ colours when $x$ is a natural number, and its real zeros are the real chromatic roots of $G$. Thomassen proved in 1997 that the real chromatic roots of planar graphs are dense in $[32/27,3]$. He conjectured that they are also dense in $[3,4]$. Is that true?",
+    "posedBy": "Carsten Thomassen (1997); Conjecture 1.1 in Perrett and Thomassen (2018)",
+    "yearPosed": 1997,
+    "ageNote": "Perrett and Thomassen (2018) proved density outside a short interval around $(5+\\sqrt5)/2\\approx3.618$, and Royle and Lee handled the part of it below that point. Thomassen's Conjecture 3.6 also includes the Birkhoff-Lewis claim that there are no roots from 4 upward, which is a separate question.",
+    "model": "AI models from OpenAI and Anthropic (versions not stated)",
+    "modelMaker": "OpenAI; Anthropic",
+    "resolution": "candidate",
+    "verification": "lean-checked",
+    "aiContribution": "ai-discovered",
+    "sourceName": "Hexagon",
+    "aiRole": "The paper and its Hexagon provenance statement say that the proofs, computations, Lean formalization and text were produced by AI models from OpenAI and Anthropic, working under the author's direction. The author writes: 'I follow the statements, not every proof step.' The versions are not stated.",
+    "resultNote": "Theorem 1: the real chromatic roots of planar graphs are dense in $[3,4]$. Theorem 2: for every $x\\in(3,4)$ other than $(5+\\sqrt5)/2$ some planar graph has a negative chromatic polynomial at $x$. Vyacheslav Krushkal posted a proof of both statements on 23 December 2026, one day before the first version of this paper, also found with AI (ChatGPT, OpenAI Astra 6.3) and by a different construction. This paper credits that priority and says its own proof was found independently; it adds the Lean proof. The part of Thomassen's Conjecture 3.6 about roots from 4 upward is not treated.",
+    "verificationNote": "No independent mathematician has checked this yet. Lean-checked, not Lean-verified. Read here on 27 December 2026: the paper, the Hexagon record (a moderated repository that is not peer reviewed) and Challenge.lean at the tagged commit 14c40fa4. The headline says that $[3,4]$ lies in the closure of the set of real zeros of chromatic polynomials of finite planar graphs. Planarity is written out as a drawing with simple arcs that meet only at common ends, and the polynomial is the one that counts colourings for every natural number, so this is the conjecture as posed. A search of all Lean files for sorry, axiom, native_decide, implemented_by, unsafe, opaque and extern found nothing, and the build stops if other axioms than propext, Classical.choice and Quot.sound are used. The public CI run 51593627314 passed at that commit. Our own computation rebuilt the 12-vertex ring from the figure, confirmed that it is drawn without crossings, matched its characteristic polynomial with the paper at six values, and found planar graphs with negative values at six points from 3.6181 to 3.622. The statement is the author's own and Lean was not rebuilt here.",
+    "significance": 26,
+    "significanceNote": "A 1997 conjecture on where the chromatic roots of planar graphs lie, reduced by Perrett and Thomassen in 2018 to a tiny interval next to Tutte's golden ratio point. Well known to people who study chromatic polynomials, less so in the rest of graph theory. Placed level with Shareshian-Wachs elementary unimodality (26), below the Colin de Verdiere chromatic conjecture (30) and above the Chen-Lawrencenko conjectures (12)."
+   },
+   "links": [
+    {
+     "label": "Lean statement and definitions (Challenge.lean, pinned commit)",
+     "url": "https://github.com/6/clank-lab/blob/14c40fa48861735759b0ff1919de8a9fec321680/results/planar-chromatic-roots/lean/Challenge.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean project and notes (pinned commit)",
+     "url": "https://github.com/6/clank-lab/blob/14c40fa48861735759b0ff1919de8a9fec321680/results/planar-chromatic-roots/lean/README.md",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "GitHub Actions run 51593627314: Lean build and axiom check passed",
+     "url": "https://github.com/6/clank-lab/actions/runs/51593627314",
+     "kind": "other"
+    },
+    {
+     "label": "Krushkal's earlier independent proof, 23 December 2026 (Hexagon)",
+     "url": "https://hexagonmath.org/2612.06741",
+     "kind": "independent"
+    },
+    {
+     "label": "Perrett and Thomassen (2018), which states the conjecture and proves most of it",
+     "url": "https://doi.org/10.1017/S0963548318000184",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Zenodo copy of version 2",
+     "url": "https://doi.org/10.5281/zenodo.25602520",
+     "kind": "paper"
+    }
+   ],
+   "reviewNote": "Approved as Candidate/Lean-checked: Lean headline and definitions read, CI passed at the tag, ring recomputed here; Krushkal's proof one day earlier credited in the result note and links."
+  },
+  {
+   "slug": "growth-of-the-number-of-homotopy-types-of-simplicial-complexes-on-n-vertices",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Published as Candidate, Unreviewed, significance 15.\n\nThank you, Tae, for a submission that is so careful about what is and is not claimed. It made the review easy to do properly.\n\nI read Nanda's question with Kalai's answer, and the end of Newman's paper, where the limit appears as a consequence of the last conjecture. I then read the main construction in your version 3 and found no gap. I also wrote my own program that builds the complexes of Theorem 1.2 and computes their top two homology groups. In seven cases with 16 to 18 vertices it gave exactly the prescribed groups, among them Z/13 and Z/100. The separation property of your word list held for all lengths up to 13.\n\nI read the Lean statements too. The counting theorem there gives almost all of the lower bound, and its public build passed. Since Theorem 1.1 as stated is not formalized, as you say yourself, I kept the tier at Unreviewed. No independent mathematician has confirmed the result yet, so it is a Candidate.\n\nEdits: the main source is now version 3 on Hexagon, because it is the current version and the one I checked; your aiXiv record is kept as a link. The statement follows Nanda's question and Newman's limit, with 2012 as the year. The AI role now follows the provenance statement of version 3, which says that Claude found the current construction. The result note mentions that the constants are not matched and what you say about Newman's conjecture. The mathematics is untouched.\n\nPlease tell us if anything reads wrongly. If a topologist or combinatorialist confirms the proof in public, send us the link and we will update the entry.",
+   "edits": {
+    "name": "How fast does the number of homotopy types of simplicial complexes on $n$ vertices grow?",
+    "shortName": "Counting homotopy types",
+    "field": "Algebraic topology; extremal combinatorics",
+    "fieldGroup": "Geometry & topology",
+    "statement": "Let $h(n)$ be the number of simplicial complexes on $n$ vertices up to homotopy equivalence. Nanda asked in 2012 what is known about the growth of $h(n)$. Newman proved $h(n)\\ge2^{2^{0.02n}}$ for large $n$, which settled Kalai's prediction of doubly exponential growth. He ended his paper with a conjecture that would imply $(\\log_2\\log_2h(n))/n\\to1$. Is this limit 1, and what is the order of $\\log_2h(n)$?",
+    "posedBy": "Vidit Nanda (MathOverflow 102587, 2012); limit from Andrew Newman, arXiv:1804.06787v2 (2019)",
+    "yearPosed": 2012,
+    "ageNote": "Nanda's question is from July 2012. Kalai answered in 2016 that he expected the Dedekind count to give essentially the right behaviour. Newman's lower bound appeared in 2018.",
+    "model": "Claude Fable 5.2; Claude Opus 5.6; GPT-6.3 Astra",
+    "modelMaker": "Anthropic; OpenAI",
+    "resolution": "candidate",
+    "verification": "unreviewed",
+    "aiContribution": "ai-discovered",
+    "sourceUrl": "https://hexagonmath.org/2612.07427v3",
+    "sourceName": "Hexagon",
+    "aiRole": "Version 1 had separate proof drafts by Claude Fable and GPT-6.3 Astra. The provenance statement of the current version says that Anthropic Claude found the constructions of versions 2 and 3 and drafted both, and that a separate Claude session and Google Gemini audited the results. Tae Coshida directed the project and takes responsibility for it. The Hexagon label for human understanding is 'no parts'.",
+    "resultNote": "Theorem 1.1: $\\log_2h(n)=\\Theta\\bigl(\\binom{n}{\\lfloor n/2\\rfloor}\\bigr)$, so $\\log_2\\log_2h(n)=n-\\tfrac12\\log_2n+O(1)$ and the limit is 1. The upper bound is the classical one for Dedekind numbers. The new lower bound realizes every finite abelian group up to a certain size as the only homology of a complex on $n$ vertices. The constants are not matched: the liminf of the ratio is at least $3\\cdot2^{-15}$ and the limsup at most 1. The author's Remark 1.9 says that Newman's conjecture on group realization, read uniformly in the group, fails for some groups, while the limit he drew from it is true. The author claims no priority.",
+    "verificationNote": "No independent mathematician has checked this yet. The Hexagon record says the text is primarily AI-generated. Read here on 27 December 2026: Nanda's question with Kalai's answer on MathOverflow, the end of Newman's paper, and in version 3 the presentation of the homology, the local relations and the main construction, with no gap found. Our own program built the complexes of Theorem 1.2 in seven cases with 16 to 18 vertices and computed their top two homology groups: the prescribed groups, such as Z/13 and Z/100, came out each time and nothing else. The separation property of the word list held for all word lengths up to 13. A separate Lean project by the author proves the realization theorem and that at least $2^{\\binom{n-14}{\\lfloor n/2\\rfloor-1}}$ different orders of finite homology groups occur for $n\\ge27$. Its proof files contain no sorry or added axiom and its CI run 51739521365 passed. Theorem 1.1 as stated is not formalized, because homotopy invariance and the asymptotics are left out, so the tier stays Unreviewed as the author asked. Lean was not rebuilt here.",
+    "significance": 15,
+    "significanceNote": "A natural counting question from MathOverflow (2012) with a published partial answer by Newman in Combinatorica and a prediction by Kalai. Known to people who work on random and extremal simplicial complexes, not widely beyond. Placed above Reiner's corank three conjecture (10), level with the Bandelt-Dress quartet distance conjecture (15), and below Simon's extendable shellability conjecture (25)."
+   },
+   "links": [
+    {
+     "label": "aiXiv record of version 1 with AI process notes (as submitted)",
+     "url": "https://aixiv.online/abs/2612.10239",
+     "kind": "paper"
+    },
+    {
+     "label": "Nanda's question on MathOverflow, with Kalai's answer",
+     "url": "https://mathoverflow.net/questions/102587",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Newman, A lower bound on the number of homotopy types (arXiv v2)",
+     "url": "https://arxiv.org/abs/1804.06787v2",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Lean statements of the realization and counting theorems (Challenge.lean, pinned commit)",
+     "url": "https://github.com/taecoshida/lean-proofs/blob/89811ebbf97f2e6af7b8679792a18a10eb751ef3/homotopy-types/Challenge.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean proofs of those statements (Solution.lean, pinned commit)",
+     "url": "https://github.com/taecoshida/lean-proofs/blob/89811ebbf97f2e6af7b8679792a18a10eb751ef3/homotopy-types/Solution.lean",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Repository with sources and version history",
+     "url": "https://github.com/taecoshida/line-sum-homotopy-types",
+     "kind": "code"
+    }
+   ],
+   "reviewNote": "Approved as Candidate/Unreviewed: question confirmed at MathOverflow and Newman v2; construction rebuilt and homology computed in seven cases; Lean covers the realization and counting parts, not Theorem 1.1."
+  },
+  {
+   "slug": "verstraete-s-conjecture",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission, and especially for the note on the concurrent papers. It is published as a Candidate, Unreviewed, with significance 38.\n\nI read the introduction, the main theorems and the AI statement of the arXiv paper, and compared the conjecture with its statement in Bucić, Gishboliner and Sudakov. I did not check the full proof.\n\nThe main edit is to the statement. The Hamiltonian case and the general conjecture have opposite answers: this paper proves the first, while the two other papers you name report counterexamples to the second. The entry now asks the Hamiltonian question, which is what this source answers, and the result note records what happened to the general form. The variable t in your general version is the length of a longest cycle, which the text now says.\n\nI also credited Jacobson and Lehel for the regular case from 1999, quoted the AI statement from the paper, linked both concurrent papers, and added the significance score. All three groups are recorded in this one entry, since they answer the same question.\n\nIf an expert comments publicly on any of the three proofs, please tell us.",
+   "edits": {
+    "name": "Verstraëte's conjecture: does every Hamiltonian graph of minimum degree at least three have linearly many cycle lengths?",
+    "shortName": "Verstraëte's cycle length conjecture",
+    "field": "Extremal graph theory; cycle lengths in Hamiltonian graphs",
+    "statement": "Let $G$ be a Hamiltonian graph on $n$ vertices with minimum degree at least three, and let $\\mathcal{C}(G)$ be the set of lengths of its cycles. Is there an absolute constant $c>0$ with $|\\mathcal{C}(G)|\\ge cn$? Jacobson and Lehel had conjectured this in 1999 for $k$-regular Hamiltonian graphs with fixed $k\\ge3$. This is the Hamiltonian case of a broader conjecture of Verstraëte, which asks for linearly many cycle lengths in terms of the circumference in every graph of minimum degree at least three.",
+    "posedBy": "Jacques Verstraëte, Extremal problems for cycles in graphs, in Recent Trends in Combinatorics (2016), Conjecture XII; regular case by Jacobson and Lehel (1999)",
+    "yearPosed": 2016,
+    "ageNote": "Jacobson and Lehel raised the regular case at the 1999 conference Paul Erdős and His Mathematics. Verstraëte's 2016 form replaced regularity by minimum degree three. The best earlier bound was $n^{1-o(1)}$, by Bucić, Gishboliner and Sudakov (2022).",
+    "solveType": "proved",
+    "resolution": "candidate",
+    "solveDate": "2026-12-23",
+    "resultNote": "Theorem 1.1: if $G$ is Hamiltonian of order $n$ with $\\delta(G)\\ge3$, then every edge of $G$ lies on cycles of at least $1+10^{-13}n$ distinct lengths. This gives the Hamiltonian case and the Jacobson-Lehel conjecture. Two other groups claim the same case: Wang, Wang and Wei (Hexagon 2612.06571, first posted a few hours before this paper reached arXiv, by their account) and Li, Yu and Zhou (arXiv 2612.40843, 24 December). Both also report that the broader conjecture, for all graphs of minimum degree at least three in terms of circumference, is false even for 2-connected graphs.",
+    "aiRole": "The paper says: \"The authors used ChatGPT Astra 6.3 to help develop the proofs and polish the manuscript. They later used Claude Opus 5.6 to assist with revisions.\" The authors say they gave input and direction at every stage and take full responsibility for the content.",
+    "verification": "unreviewed",
+    "verificationNote": "No independent mathematician has checked this yet. Read here on 27 December 2026: the introduction, the main theorems and the AI statement of arXiv 2612.39949v1, not the full proof. The conjecture was compared with Conjecture 1 of Bucić, Gishboliner and Sudakov, which matches; Verstraëte's 2016 chapter was not opened. As a small check, the Jacobson-Lehel example that the paper uses for sharpness was enumerated at 12 and 18 vertices and gives $1+n/6$ lengths through a connecting edge, as stated. Two other groups announced proofs of the same case in the same days. That is encouraging but is not a review of this paper, and both of those papers also used GPT models.",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "sourceName": "arXiv",
+    "significance": 38,
+    "significanceNote": "A named conjecture on cycle lengths, open since 2016 and since 1999 in its regular form, with a 2022 paper devoted to the near-linear bound. Placed below Kalai's conjecture for tight trees (45) and just below the Erdős-Gallai cycle decomposition conjecture (40), which are older and more widely known, and above Erdős Problem 551 on cycle-clique Ramsey numbers (21)."
+   },
+   "links": [
+    {
+     "label": "Concurrent proof, and a counterexample to the general form: Wang, Wang and Wei (Hexagon)",
+     "url": "https://hexagonmath.org/2612.06571",
+     "kind": "independent"
+    },
+    {
+     "label": "Concurrent proof, and a counterexample to the general form: Li, Yu and Zhou (arXiv)",
+     "url": "https://arxiv.org/abs/2612.40843",
+     "kind": "independent"
+    },
+    {
+     "label": "Bucić, Gishboliner and Sudakov: Cycles of many lengths in Hamiltonian graphs (states the conjecture)",
+     "url": "https://arxiv.org/abs/2104.07633",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Approved edited: Hamiltonian case of Verstraëte's Conjecture XII, named authors, clear AI disclosure. Candidate, Unreviewed. Three concurrent papers in one entry. Broader conjecture reported false by the other two. Significance 38."
+  },
+  {
+   "slug": "finite-time-blowup-for-the-focusing-mass-critical-nls-with-negative-energy",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission. It is published as a Candidate, Unreviewed, with significance 48.\n\nI looked for duplicates first. The catalog has two other entries on nonlinear Schrödinger equations, one on Sobolev norm growth on the torus and one on supercritical defocusing blowup, and neither covers this question.\n\nThe paper is short, so I read all of it. I followed the exterior estimate, the localized virial inequality and the final continuity argument, and tested the weight bounds in the appendix numerically. I found no gap. That is a reading by this site and not an expert review, so the tier stays Unreviewed and the note opens with our standing sentence.\n\nEdits: the name now asks the question, and the statement gives the equation and the energy. The age note records what was known before: dimension one and radial data (Ogawa and Tsutsumi), and mass slightly above the ground state (Merle and Raphaël). It also quotes Bai and Li, who call the general case still unknown. The AI statement is quoted from the paper, which names ChatGPT without a version. I added the significance score.\n\nIf you know who first posed the general question in print, or see an expert's comment on the proof, please tell us.",
+   "edits": {
+    "name": "Does negative energy force finite-time blowup for the focusing mass-critical NLS, without finite variance or symmetry?",
+    "shortName": "Negative-energy blowup for the mass-critical NLS",
+    "field": "Dispersive PDE; nonlinear Schrodinger equation; blowup",
+    "statement": "Consider the focusing mass-critical nonlinear Schrödinger equation $iu_t+\\Delta u+|u|^{4/d}u=0$ on $\\mathbb{R}^d$ with initial data $u_0\\in H^1(\\mathbb{R}^d)$ and energy $E(u)=\\frac12\\|\\nabla u\\|_2^2-\\frac{d}{2(d+2)}\\|u\\|_{2+4/d}^{2+4/d}$. Glassey showed in 1977 that $E(u_0)<0$ forces blowup in finite time when $|x|u_0\\in L^2$. Does every solution with $E(u_0)<0$ blow up in finite time, with no assumption of finite variance or radial symmetry?",
+    "ageNote": "The question grows out of Glassey (1977). Ogawa and Tsutsumi (1991) settled dimension one and radial data in higher dimensions; Merle and Raphaël (2005) treated mass slightly above the ground state, under a spectral assumption. Bai and Li (arXiv 2103.13214) write that the general case is \"still unknown\" outside the one-dimensional mass-critical equation. No single first poser was identified.",
+    "solveType": "proved",
+    "resolution": "candidate",
+    "solveDate": "2026-12-23",
+    "resultNote": "Theorem 1.1: for every $d\\ge1$ and every $u_0\\in H^1(\\mathbb{R}^d)$ with $E(u_0)<0$, the solution blows up in finite time in both time directions, and $\\|\\nabla u(t)\\|_2\\to\\infty$ at both ends. The new part is nonradial data of infinite variance in dimension $d\\ge2$. The proof localizes Glassey's variance argument and controls the localization error through a spacetime estimate outside a large ball, averaged over nested regions. The result does not give a blowup rate.",
+    "aiRole": "The paper says: \"During mathematical discussions with the author, ChatGPT contributed key ideas to the proof of Theorem 1.1.\" It was also used for editing, typesetting and checks of citations. No model version is given. The author takes full responsibility for the arguments and the text.",
+    "verification": "unreviewed",
+    "verificationNote": "No independent mathematician has checked this yet. Read here on 27 December 2026: all eight pages of arXiv 2612.38282v1. The steps were followed through the exterior estimate (Lemma 2.1), the localized virial inequality and the final continuity argument, and no gap was found. The weight bounds in Appendix A were also tested numerically for $d=1,2,3,10$ and hold. This was a reading by this site, not an expert review, so the tier stays Unreviewed. The standard local theory, Strichartz estimates and virial identities were taken as cited. No public expert comment was found. Merle and Raphaël's paper was not opened; its scope is taken from this preprint.",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "sourceName": "arXiv",
+    "significance": 48,
+    "significanceNote": "A basic question about a central dispersive equation, open in general since Glassey's 1977 argument and known only in dimension one, for radial data or near the ground-state mass. Placed below unbounded Sobolev norm growth for the cubic NLS on the torus (58), a problem Bourgain singled out, slightly above the smooth-forcing Boussinesq blowup entry (45), and above the supercritical defocusing NLS blowup entry (33)."
+   },
+   "links": [
+    {
+     "label": "Bai and Li: finite or infinite time blowup for the inhomogeneous NLS (records the question as unknown)",
+     "url": "https://arxiv.org/abs/2103.13214",
+     "kind": "other"
+    },
+    {
+     "label": "Liu and Yang: finite-time blowup for focusing NLS in the neighbouring range 0 < s_c <= 1/2 (December 2026)",
+     "url": "https://arxiv.org/abs/2612.14554",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Approved edited: no duplicate among the NLS entries. Eight-page proof read in full, no gap found; still Unreviewed and Candidate since that is not an expert review. Significance 48."
+  },
+  {
+   "slug": "smale-s-density-conjecture",
+   "action": "decline",
+   "reason": "other",
+   "message": "Thank you for this submission, and for pointing to the three manuscripts. I found them on Katsutoshi Shinohara's page, together with a 13-page overview, \"Smale's density conjecture for closed surfaces\", dated 19 December 2026.\n\nThe question is real, famous and in scope. The overview claims that on every closed smooth surface the diffeomorphisms satisfying Axiom A and the no-cycle condition form an open and dense subset in the $C^1$ topology. That is the case Crovisier's survey calls still unknown. Your description of the problem is right.\n\nWe are not listing it yet, because of what the author says about it. This is a landmark claim, and the site lists those once someone accountable stands behind the proof, or a formal proof can be checked. The author is named and works in this field, but is very open that the proof was generated by ChatGPT, that their own part was mostly the prompts, and that they have for the most part not verified the files on that page. The overview itself says that nothing in it should be read as an established theorem, and the author is looking for people to help find out whether the results are correct. Listing it as a claimed solution would say more than the author does.\n\nThis is not a verdict on the mathematics, which I did not check. Please resubmit if the author posts a version they stand behind, for example on arXiv, if an expert confirms the argument in public, or if a formal proof appears. The overview PDF would be the best source link.",
+   "reviewNote": "Declined for now with a way back: landmark claim (C1 density of Axiom A on closed surfaces). Named author, but the author says the proof is AI-generated, mostly unverified by them, and not to be read as established. No formal proof."
+  }
+ ],
+ "corrections": [],
+ "amends": []
+}
