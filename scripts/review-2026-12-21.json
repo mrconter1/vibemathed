@@ -1,0 +1,180 @@
+{
+ "decisions": [
+  {
+   "slug": "contact-line-pinning-for-the-thin-film-equation-with-mobility-exponent-n-geq-3",
+   "action": "approve",
+   "reason": "downgraded",
+   "message": "Thank you for this one. It is published as a Candidate at the Unreviewed tier, with significance 28.\n\nThe paper is by Hans Knüpfer, Floris Roodenburg and Juan Velázquez, and its AI Statement says the ideas were the authors' own, with limited help from ChatGPT on part of the proof and Claude completing the critical case $n=3$ and the Hölder and slope variants. That is summarised in the entry and the three authors are named. I read the arXiv record, the introduction and the statements of the main theorems in the source. I did not check the proofs, and I could not find a public expert reaction either way.\n\nTwo changes from what you sent. The resolution is Candidate, not Resolved, because Resolved is not granted on the authors' word; the verification note says so. The statement now poses the question for the solution class the conjecture is about (limits of positive solutions with a vanishing precursor layer), and the result note says that other notions of weak solution are not covered. I also gave the entry a question-shaped name and wrote the posing from the paper's own citation of Beretta, Bertsch and Dal Passo, p. 179. I could not open that 1995 paper, so please tell us if the page or wording is off. The mathematics is untouched.",
+   "edits": {
+    "name": "Does the contact line of a thin-film solution stay pinned for mobility exponent $3\\le n<4$?",
+    "shortName": "Thin-film contact-line pinning",
+    "fieldGroup": "Differential equations",
+    "field": "Thin-film equation; free boundaries",
+    "statement": "For the one-dimensional thin-film equation $h_t+(h^n h_{xxx})_x=0$ with mobility exponent $n\\ge 3$ (the no-slip case is $n=3$), is the support of every weak solution obtained as a limit of strictly positive solutions with a vanishing precursor layer constant in time, so that the contact line cannot move? Beretta, Bertsch and Dal Passo proved this for $n\\ge 4$ and conjectured that it extends to $n\\ge 3$.",
+    "posedBy": "E. Beretta, M. Bertsch and R. Dal Passo, Arch. Rational Mech. Anal. 129 (1995), p. 179 (page as cited in the source)",
+    "yearPosed": 1995,
+    "ageNote": "According to the paper, the same expectation is stated by Bertozzi and Pugh (1996), in Bertozzi's survey (1998), by Gruen (2003, 2004) and in recent work, and for weak solutions with $3\\le n<4$ it had stayed open to the authors' knowledge.",
+    "resolution": "candidate",
+    "resultNote": "The paper proves, for $n\\in[3,4)$ including the critical exponent $n=3$, that weak solutions obtained as limits of positive solutions with a vanishing precursor layer have time-independent support and conserve the mass of each droplet. Together with the known case $n\\ge 4$ this covers all $n\\ge 3$ for that solution class. It also proves pinning for the continuity equation $h_t+j_x=0$ under finite surface energy and finite transport action, with entropy, slope or Hölder bounds. Other notions of weak solution are not covered.",
+    "solveDate": "2026-12-12",
+    "model": "ChatGPT; Claude (named in the paper as Claude Fable 5.2)",
+    "modelMaker": "OpenAI; Anthropic",
+    "humanCollaborators": [
+     "Hans Knüpfer",
+     "Floris Roodenburg",
+     "Juan J. L. Velázquez"
+    ],
+    "aiRole": "From the AI Statement in the paper: the underlying ideas were devised without AI. The pinning statement for finite-action pairs and for $n>3$ was proved with limited help from ChatGPT, used mainly to explore ideas and check estimates. The extension to the critical exponent $n=3$ for vanishing-wetting solutions, the energy-only corollary, and the pinning results under Hölder or slope conditions were obtained with Claude, which also helped structure and revise the manuscript. The authors state that they verified all arguments and take full responsibility.",
+    "aiContribution": "ai-co-developed",
+    "verification": "unreviewed",
+    "verificationNote": "Checked here on 21 December 2026: the arXiv record (2612.19962, v1, 12 December 2026, by Knüpfer, Roodenburg and Velázquez), the TeX source's introduction, the statement of the main theorems and the AI Statement. The paper itself quotes the original conjecture from p. 179 of Beretta, Bertsch and Dal Passo (1995); that paper is behind a paywall and was not opened, so the posing is taken from the source's citation. Web searches found no public expert reaction, retraction or counterexample, and no earlier proof of the range $3\\le n<4$. The proofs were not read or independently checked, and there is no formal proof, so this stays Unreviewed. Resolution is Candidate rather than Resolved because the authors' own statement is the only record so far, and the result is for one solution class.",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "sourceUrl": "https://arxiv.org/abs/2612.19962",
+    "sourceName": "arXiv",
+    "significance": 28,
+    "significanceNote": "A well-known open question within thin-film and free-boundary analysis: the critical exponent $n=3$ for the no-slip contact line has been stated in print for 30 years by several groups. Specialist rather than field-defining. Just below the Bressan mixing conjecture entry (36) and the Lane-Emden conjecture entry (40), a little above the Lions maximal-regularity entry (25)."
+   },
+   "reviewNote": "Named authors (Knuepfer, Roodenburg, Velazquez), AI statement in source (ChatGPT limited, Claude completed n=3). Submitted as Resolved; set to Candidate, Unreviewed (authors only). Not landmark. No overlap in catalog. Original BBD paper not opened (paywall)."
+  },
+  {
+   "slug": "haagerup-s-conjecture-for-the-complex-grothendieck-constant-haagerup-s-value",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this one. It is published as a Candidate at the Lean-checked tier, with significance 30.\n\nThe source is a Hexagon preprint by Alin Galatan, who says in the provenance statement that Claude, GPT and Gemini were used extensively for the argument, the certificate search, the Lean formalization and the text. Hexagon is moderated but not peer reviewed, and the entry says so. I read the Lean headline statement and its definitions: the two optima are the standard ones, unit vectors range over $\\mathbb C^\\iota$ for any finite type, the constant is the infimum of valid bounds, and the main theorem says it is strictly less than $1/\\gamma^\\dagger$ with the integral written out exactly. I searched all 715 Lean files for sorry, axiom, native_decide, implemented_by, unsafe, opaque and extern and found nothing but a documented elaborator setting. I did not rebuild the package, and the statement is your own rather than independently anchored, so the tier is Lean-checked.\n\nBecause this concerns the famous constant, it is a Candidate, with the standing sentence that no independent mathematician has checked it yet. The statement now uses dollar-sign math and the name asks the question. The mathematics is untouched; please tell us if anything reads wrongly. If an expert or a formalisation project confirms the statement, write to us and the entry can move up.",
+   "edits": {
+    "name": "Is Haagerup's value $1/\\gamma^\\dagger\\approx 1.404576$ the complex Grothendieck constant?",
+    "shortName": "Haagerup's value for $K_G^{\\mathbb C}$",
+    "fieldGroup": "Analysis",
+    "field": "Functional analysis; Grothendieck inequality",
+    "statement": "Grothendieck's inequality gives a universal $K$ with $V(A)\\le K\\,C(A)$ for every finite complex matrix $A$, where $C(A)$ is the largest value of $|\\sum a_{ij}\\bar\\varepsilon_i\\delta_j|$ over complex numbers of modulus one and $V(A)$ the largest value of $|\\sum a_{ij}\\langle x_i,y_j\\rangle|$ over unit vectors. The least such $K$ is the complex Grothendieck constant $K_G^{\\mathbb C}$. Haagerup (1987) proved $K_G^{\\mathbb C}<1.404910$ and, according to the source, mentioned $1/\\gamma^\\dagger\\approx 1.404576$, where $\\gamma^\\dagger=\\int_0^{\\pi/2}\\cos^2 t/\\sqrt{1+\\sin^2 t}\\,dt$, as a possible exact value. Is $K_G^{\\mathbb C}=1/\\gamma^\\dagger$?",
+    "posedBy": "U. Haagerup, A new upper bound for the complex Grothendieck constant, Israel J. Math. 60 (1987), 199-224 (value on p. 202, as cited by the source)",
+    "yearPosed": 1987,
+    "ageNote": "Grothendieck proved the constant finite in 1953; the exact value, real or complex, is still unknown. Haagerup's 1987 value stood as a candidate for almost 40 years.",
+    "resolution": "candidate",
+    "resultNote": "The paper proves $K_G^{\\mathbb C}\\le 1.40456<1/\\gamma^\\dagger\\approx 1.404576$, so Haagerup's candidate is a strict upper bound and not the constant. The exact value remains open. The proof is a mixture of six Gaussian rounding channels with a rational certificate (about $1.4045583894$), and the paper also shows that phase rounding alone cannot beat $1/\\gamma^\\dagger$.",
+    "solveDate": "2026-12-19",
+    "model": "Claude, GPT, Gemini",
+    "modelMaker": "Anthropic; OpenAI; Google",
+    "humanCollaborators": [
+     "Alin Galatan"
+    ],
+    "aiRole": "From the Hexagon provenance statement: the contributor used Claude (Anthropic), GPT (OpenAI) and Gemini (Google) extensively to develop the argument, search for the certificate, formalize the proofs in Lean and edit the manuscript, and takes responsibility for the content. Hexagon labels: a mix of human-written and AI-generated text; human understanding of some parts. The commit log of the linked repository shows work done by agent branches (labelled claude, codex, gemini) merged by CI, so the AI share is large.",
+    "aiContribution": "ai-co-developed",
+    "verification": "lean-checked",
+    "verificationNote": "No independent mathematician has checked this yet. Checked here on 21 December 2026; nothing was rebuilt. Read: the Hexagon page 2612.04292v1 (abstract, provenance statement) and, in agalatan/grothendieck-lean at 64491df, haagerup-article/anc/Haagerup/Statement.lean, Haagerup.lean. Statement.lean defines $C(A)$ over unimodular scalars and $V(A)$ over unit vectors of $\\mathbb C^\\iota$ for any finite type, $K_G^{\\mathbb C}$ as the infimum of valid bounds, and $\\gamma^\\dagger$ as the integral above; the main theorem is complexGrothendieckConstant < 1 / gammaDagger, via the bound 140456/100000. The definitions are the standard ones and the statement uses the exact constant. All 715 Lean files of the package were searched: no sorry, axiom declaration, native_decide, implemented_by, unsafe, extern or csimp; native.txt is empty and the only opaque is a comment-documented elaborator setting in RealOpaque.lean. Certificates use decide +kernel. The statement is the author's own, with no independent anchor, so Lean-checked is the ceiling. Not run: the Lean build or axiom report.",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "sourceUrl": "https://hexagonmath.org/2612.04292",
+    "sourceName": "Hexagon preprint (moderated, not peer reviewed)",
+    "significance": 30,
+    "significanceNote": "The exact complex Grothendieck constant is a classical open question; this result only removes one long-standing candidate value, by a margin of about 0.00002, and leaves the value open. Level with the catalog's lower-bound entry for the same constant (30), above Haagerup's injectivity problem (20), well below Kaplansky's quasitrace problem (55)."
+   },
+   "links": [
+    {
+     "label": "Headline definitions read: Haagerup/Statement.lean (pinned commit 64491df)",
+     "url": "https://github.com/agalatan/grothendieck-lean/blob/64491df7/haagerup-article/anc/Haagerup/Statement.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Main theorem: Haagerup.lean, constant_lt_inv_gammaDagger (pinned commit 64491df)",
+     "url": "https://github.com/agalatan/grothendieck-lean/blob/64491df7/haagerup-article/anc/Haagerup.lean",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Haagerup, A new upper bound for the complex Grothendieck constant (Israel J. Math. 1987)",
+     "url": "https://doi.org/10.1007/BF02790792",
+     "kind": "paper"
+    },
+    {
+     "label": "Related entry: lower bound for the complex Grothendieck constant",
+     "url": "https://vibemathed.com/problem/lower-bound-for-the-complex-grothendieck-constant",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Named contributor Alin Galatan, Hexagon provenance label read (mix, human understanding some parts). Only 2 Hexagon works found for him, so volume clause not triggered. Candidate (famous constant, no expert check); Lean-checked: Statement.lean read, grep clean over 715 files. Related repo claims much stronger bounds (flag)."
+  },
+  {
+   "slug": "classical-laver-tables-and-the-wholeness-axiom",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for submitting this. It is now published as Partial result, Lean-checked, significance 30.\n\nI read the paper's introduction, Theorems A and B and its AI statement, and the Lean repository: the independent challenge statement, the definition of the period statement LT, and the headline theorems. A search of all Lean files finds no sorry, native_decide, unsafe or axiom declaration, and your repository's own audit allows only the three standard axioms. I did not rebuild it here.\n\nTwo things changed in the labels, and the mathematics did not. The entry was submitted as Disproved with status Variant. The paper does not decide the question Laver's paper leaves open, it shows that ZF with the Wholeness Axiom and ZFC with n-huge cardinals prove unboundedness only if they are inconsistent. So the entry is listed as an independence-type result with status Partial, and the result note says plainly that provability in ZFC is untouched. I also rewrote the title and statement to ask Laver's question itself, and moved the credit for the posing to the closing remarks of Laver's 1995 paper.\n\nOne scope note for readers: the Lean development checks the equivalences for the theories T_E and T_H, and your README says the Wholeness Axiom theories are outside it. The verification note says this. If a later version formalizes those too, please tell us and we will update the tier text.\n\nPlease correct anything I got wrong.",
+   "edits": {
+    "name": "Are the first-row periods of classical Laver tables unbounded without large cardinals?",
+    "shortName": "Laver table periods without large cardinals",
+    "field": "Set theory; Laver tables, large cardinals",
+    "fieldGroup": "Logic & foundations",
+    "statement": "Let $p_n$ be the period of the first row of the classical Laver table $A_n$ of size $2^n$. Is $p_n$ unbounded as $n\\to\\infty$? Laver derived unboundedness from the large cardinal axiom I3 (a nontrivial elementary embedding of a rank into itself), and no proof avoiding large cardinals is known. Can the unboundedness be proved in ZFC, or in a theory of lower strength?",
+    "posedBy": "R. Laver, On the algebra of elementary embeddings of a rank into itself, Advances in Mathematics 110 (1995), closing remarks (not known to be provable in ZFC)",
+    "yearPosed": 1995,
+    "ageNote": "Laver's 1995 paper reduces statements about the embedding algebra to finite Laver tables and says these versions are not known to be provable in ZFC. Dougherty and Jech showed that unboundedness is not provable in primitive recursive arithmetic. A 2026 electronic manuscript by hzyhhzy, cited by the paper, shows Zermelo set theory cannot prove it. The ZFC question remains open.",
+    "solveType": "independent",
+    "resolution": "partial",
+    "resolutionMethod": "argument",
+    "aiContribution": "ai-discovered",
+    "resultNote": "Hu (Hexagon, 18 Dec 2026) proves in Peano arithmetic that unboundedness is equivalent to uniform $\\Sigma^0_1$ reflection for ZF with the Wholeness Axiom $\\mathrm{WA}_0$ (with or without choice) and for ZFC plus an $n$-huge cardinal for each $n$. Hence, if these theories are consistent, they do not prove unboundedness. This is a relative unprovability result for those theories only. Whether ZFC proves unboundedness is not settled, and unboundedness itself is not decided.",
+    "aiRole": "From the paper's provenance statement: the mathematical draft and the Lean 4 development were generated by AI systems (OpenAI ChatGPT, GPT-6.3 Astra) in research sessions directed by the author, who posed the problem and selected and assembled the results. Hexagon labels the text primarily AI-generated, with the human having understood some parts.",
+    "verification": "lean-checked",
+    "verificationNote": "No independent mathematician has checked this yet. Read by this site on 21 December 2026: the Hexagon record (provenance labels, author, version history), the paper's introduction, Theorems A and B and its AI statement, and the Lean repository (Rogerhu12/laver-reflection) including its README, the independent challenge statement, the definition of LT and the headline statements. A grep of all Lean files finds no sorry, native_decide, implemented_by, unsafe, extern or axiom declaration; two opaque definitions only seal checked proofs. The project's own audit allows only propext, Classical.choice and Quot.sound, and a GitHub Actions Lean run (push to main, 15 Dec) is marked success, on an older commit than the current head. Nothing was rebuilt here. Scope: the Lean checks the PA equivalences for the theories T_E and T_H, not the Wholeness Axiom theories of the headline; its README says the Wholeness results are outside it. The 54-page paper was not refereed.",
+    "significance": 30,
+    "significanceNote": "Whether Laver table periods are unbounded in ZFC is a well-known open problem in the theory of self-distributive algebras and large cardinals, but known mainly within that community. It sits below the Shelah eventual categoricity conjecture (46) and near the Kirby 4.37 entry (35) and Gyarfas's tree cover conjecture (32). The entry is Partial: it rules out proofs inside the named theories if they are consistent, not in ZFC."
+   },
+   "links": [
+    {
+     "label": "Lean formalization (PA equivalences for T_E and T_H, growth bounds)",
+     "url": "https://github.com/Rogerhu12/laver-reflection",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Laver, On the algebra of elementary embeddings of a rank into itself (arXiv math/9204204)",
+     "url": "https://arxiv.org/abs/math/9204204",
+     "kind": "problem-record"
+    }
+   ],
+   "reviewNote": "Hexagon 2612.03816, author Boyang Hu (5 Hexagon works Oct-Dec, no volume trigger). Not landmark-tier as claimed result: Variant/disproved wrong, relabelled Partial/independent. Lean-checked, read challenge and LT, grep clean, covers T_E/T_H not WA."
+  },
+  {
+   "slug": "negami-s-planar-cover-conjecture",
+   "action": "approve",
+   "reason": "downgraded",
+   "message": "Thank you for submitting this one. It is published as a Candidate at the Unreviewed tier (you chose Lean-checked), significance 40.\n\nNegami's conjecture has been open since 1988, so under the site's rule it is listed as Candidate with the opening sentence that no independent mathematician has checked it yet. It moves up when a named specialist with no stake confirms it in public. Rishikesh Gajjala is a named, ORCID-linked author, and Hexagon labels the paper primarily AI-generated, which the entry records.\n\nI read the Lean headline in formal/real/K1222.lean and it states the real thing: no finite graph with a neighbourhood-bijective surjection onto K_{1,2,2,2} embeds continuously in the plane. I found no sorry. The proof uses native_decide for 17 numerical checks, which trusts the Lean compiler, so on our ladder it cannot count as Lean-checked until those are replaced by kernel proofs or the axioms are printed and the statement rebuilt; and the Lean covers the K_{1,2,2,2} theorem only, while the step to the full conjecture is the published reduction. I did not rebuild it here. All of this is written in the verification note.\n\nI tidied the title, statement and posing (Negami 1988), added a result note and linked Keeley Hoek's concurrent Hexagon paper, because we do not know which came first. The mathematics is untouched. Please tell us if I got anything wrong.",
+   "edits": {
+    "name": "Negami's planar cover conjecture: does a graph with a finite planar cover embed in the projective plane?",
+    "shortName": "Negami's planar cover conjecture",
+    "field": "Topological graph theory; planar covers",
+    "fieldGroup": "Combinatorics",
+    "statement": "Negami conjectured in 1988 that a finite connected graph has a finite planar cover if and only if it embeds in the projective plane. Is this true? Archdeacon, Fellows, Hliněný and Negami reduced the conjecture to showing that $K_{1,2,2,2}$ has no finite planar cover.",
+    "posedBy": "Seiya Negami, The spherical genus and virtually planar graphs, Discrete Mathematics 70(2) (1988), 159-168",
+    "yearPosed": 1988,
+    "ageNote": "Open since 1988. Negami proved the converse direction and the case of regular covers. Annor, Nikolayevsky and Payne showed $K_{1,2,2,2}$ has no $n$-fold planar cover for $n<14$ (2025). The reduction to $K_{1,2,2,2}$ is published.",
+    "solveType": "proved",
+    "resolution": "candidate",
+    "resolutionMethod": "computation",
+    "aiContribution": "ai-co-developed",
+    "resultNote": "Gajjala (Hexagon 2612.02272, v1 15 Dec, v2 19 Dec 2026): Theorem 2, $K_{1,2,2,2}$ has no finite planar cover for any number of sheets, by a computer-assisted proof that checks a finite integer certificate independent of the number of sheets. Theorem 1, the full conjecture, follows from the published reduction. Concurrent work: Keeley Hoek, Hexagon 2612.03866 (18 Dec 2026), also an exclusion for $K_{1,2,2,2}$. Which came first is not established here.",
+    "aiRole": "From the paper's provenance statement: OpenAI's ChatGPT was used to develop the proofs and prepare the manuscript. Hexagon labels the text primarily AI-generated, with the human having understood some parts. The repository says both C++ verifiers were developed in the same AI-assisted project.",
+    "verification": "unreviewed",
+    "verificationNote": "No independent mathematician has checked this yet. Read by this site on 21 December 2026: the Hexagon record, the abstract and provenance statement, the repository README and verification guide, and the Lean headline theorems in formal/real/K1222.lean. Those state, for any finite simple graph with a surjection onto the complete multipartite graph with parts 1,2,2,2 that is bijective on neighbourhoods, that no continuous injection of its realization into the plane exists. That is the real statement of Theorem 2, not a weakened one. The Lean uses native_decide for 17 closed numerical checks (it trusts the Lean compiler and runtime, so Lean-checked is not granted) and has no sorry. The Lean covers Theorem 2 only. The step to the full conjecture is the published reduction and is outside the Lean. Nothing was rebuilt or rerun here, and no CI exists. The geometric reduction to the plane map was not refereed by anyone independent. MathWorld notes the claim as reported, with partial human checking."
+   },
+   "links": [
+    {
+     "label": "Lean formalization and certificate checkers (Gajjala, revision e5c63b139a14)",
+     "url": "https://github.com/rishigajjala/negami-planar-cover",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Hoek, Finite planar covers and the projective plane (concurrent, Hexagon, 18 Dec 2026)",
+     "url": "https://hexagonmath.org/2612.03866",
+     "kind": "independent"
+    },
+    {
+     "label": "Annor, Nikolayevsky and Payne, K_{1,2,2,2} has no n-fold planar cover for n<14",
+     "url": "https://arxiv.org/abs/2311.01672",
+     "kind": "problem-record"
+    }
+   ],
+   "reviewNote": "Hexagon 2612.02272, named author Rishikesh Gajjala (one Hexagon work, no volume trigger). Landmark: Candidate with opening sentence. Lean headline read (faithful), 17 native_decide, Theorem 2 only; not rebuilt. Concurrent: Hoek 2612.03866."
+  }
+ ],
+ "amends": []
+}

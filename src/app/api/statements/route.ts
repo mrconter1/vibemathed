@@ -9,8 +9,9 @@ export async function GET() {
   const map = await getStatementHtmlMap();
   return Response.json(map, {
     headers: {
-      // Same cadence as the underlying cached read.
-      "Cache-Control": "public, max-age=60, s-maxage=300",
+      // An hour at the CDN, like the pages that use this. Every miss reads
+      // the prose of the whole catalog from the database.
+      "Cache-Control": "public, max-age=60, s-maxage=3600, stale-while-revalidate=86400",
     },
   });
 }

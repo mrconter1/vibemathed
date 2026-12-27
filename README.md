@@ -12,8 +12,9 @@ labeled as such rather than left out or overstated. The
 [methodology](https://vibemathed.com/methodology) documents what qualifies and
 how every label is assigned.
 
-689 published entries across twelve areas of mathematics, 480 of them fully
-resolved, and eight frontiers, as of 6 September 2026.
+1,546 tracked entries across twelve areas of mathematics, 537 of them fully
+resolved and 721 candidate claims still under review, and 19 frontiers, as of
+20 December 2026.
 [The stats page](https://vibemathed.com/stats) carries the live figures.
 
 ## What an entry carries

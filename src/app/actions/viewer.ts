@@ -39,20 +39,25 @@ export async function getViewerState(): Promise<ViewerState> {
     // the watermark join happens inside ONE query - fetching the watermark
     // first and counting after doubled the action's latency, and this whole
     // fetch gates how fast the header controls appear.
+    //
+    // LOOKUP JOIN on purpose: this runs once a minute per open tab, and left
+    // to itself the database read the whole Problem table each time (about
+    // 115 request units; this form costs about 4).
     prisma.$queryRaw<{ count: bigint }[]>`
       SELECT count(*) AS count
       FROM "Comment" c
-      JOIN "Problem" p ON p.id = c."problemId"
-      JOIN "User" u ON u.id = ${userId}
-      WHERE c."createdAt" > u."notificationsSeenAt"
+      INNER LOOKUP JOIN "Problem" p ON p.id = c."problemId"
+      LEFT JOIN (
+        SELECT DISTINCT "problemId" FROM "Comment" WHERE "userId" = ${userId}
+      ) mine ON mine."problemId" = p.id
+      WHERE c."createdAt" > (
+          SELECT "notificationsSeenAt" FROM "User" WHERE id = ${userId}
+        )
         AND (c."userId" IS NULL OR c."userId" <> ${userId})
         AND p.status = 'published'::"ProblemStatus"
         AND (
           p."submittedById" = ${userId}
-          OR EXISTS (
-            SELECT 1 FROM "Comment" c2
-            WHERE c2."problemId" = p.id AND c2."userId" = ${userId}
-          )
+          OR mine."problemId" IS NOT NULL
         )
     `,
     prisma.user.findUnique({

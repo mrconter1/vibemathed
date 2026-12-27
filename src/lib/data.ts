@@ -363,8 +363,16 @@ export async function getRelations(slug: string): Promise<RelationView[]> {
     status: true,
   } as const;
 
+  // Resolved to an id first: filtering on the slug through both joins made the
+  // database scan the whole Problem table for every entry page.
+  const entry = await prisma.problem.findUnique({
+    where: { slug },
+    select: { id: true },
+  });
+  if (!entry) return [];
+
   const rows = await prisma.problemRelation.findMany({
-    where: { OR: [{ from: { slug } }, { to: { slug } }] },
+    where: { OR: [{ fromId: entry.id }, { toId: entry.id }] },
     select: {
       kind: true,
       note: true,
@@ -683,15 +691,10 @@ export interface DirectoryMember {
 /// hidden their history still ranks by what they have done.
 export async function getMemberDirectory(): Promise<DirectoryMember[]> {
   "use cache";
-  cacheTag("users");
-  // Stays at "minutes" on purpose while its neighbours moved to "hours".
-  // Accounts are created inside the Auth.js adapter, which revalidates no tag,
-  // so a new member reaching this list depends on the cache life alone - the
-  // same reason `getUserCount` keeps its short life. The cost of the exception
-  // is one query a minute for one cache entry, against the 586-entry pages
-  // that made the short life expensive; there is nothing to win by raising it
-  // and a visibly empty directory to lose.
-  cacheLife("minutes");
+  cacheTag("users", "members");
+  // A sign-up drops "members" (see createUser in src/auth.ts), so a new member
+  // appears at once. The hour covers what changes without an event.
+  cacheLife("hours");
 
   const users = await prisma.user.findMany({
     // `listed` is the opt-out. Banned accounts never appear regardless: the
@@ -959,9 +962,16 @@ export async function getSearchProseMap(): Promise<Record<string, string>> {
 
 /// Total registered accounts, for the community tile on the home page.
 ///
-/// Nothing revalidates a tag on sign-up (accounts are created inside the
-/// Auth.js adapter), so freshness rests on the one-minute cache life alone -
-/// which is plenty for a headline count.
+/// A sign-up drops "members" (see createUser in src/auth.ts), so the count is
+/// right at once without a short timer.
+///
+/// NEVER give a read on the home page a shorter life than the catalog's. The
+/// shortest life on a page sets how often the WHOLE page is rebuilt, and on
+/// Vercel the in-memory cache rarely survives between rebuilds, so every other
+/// read on it runs again too. In December 2026 the three one-minute counters
+/// here made the home page re-read the full catalog about 1,400 times a day,
+/// which used up the database's monthly request units and took sign-in down.
+/// Guarded by src/lib/cache-life.test.ts.
 export interface TeamMember {
   pseudonym: string;
   /// What to print: the member's real name when they have chosen to show it
@@ -1023,8 +1033,8 @@ export async function getTeam(): Promise<TeamMember[]> {
 
 export async function getUserCount(): Promise<number> {
   "use cache";
-  cacheTag("users");
-  cacheLife("minutes");
+  cacheTag("users", "members");
+  cacheLife("hours");
 
   return prisma.user.count();
 }
@@ -1037,7 +1047,7 @@ export async function getUserCount(): Promise<number> {
 export async function getVerifiedCount(): Promise<number> {
   "use cache";
   cacheTag("users");
-  cacheLife("minutes");
+  cacheLife("hours");
 
   return prisma.user.count({ where: { verified: true } });
 }
@@ -1053,11 +1063,11 @@ export async function getVerifiedCount(): Promise<number> {
 ///
 /// Tagged "submissions", which submitProblem, approveSubmission and
 /// rejectSubmission all update, so it is exact along the normal path and at
-/// most a minute stale after a script-side write.
+/// most an hour stale after a script-side write.
 export async function getPendingCount(): Promise<number> {
   "use cache";
   cacheTag("submissions");
-  cacheLife("minutes");
+  cacheLife("hours");
 
   return prisma.problem.count({ where: { status: "pending" } });
 }
