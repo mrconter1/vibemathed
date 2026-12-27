@@ -22,7 +22,11 @@ const reads = new Map(
 const pages = readdirSync(join(SRC, "app"), { recursive: true, encoding: "utf8" })
   .filter((f) => /(^|[\\/])page\.tsx$/.test(f))
   .map((f) => {
-    const source = readFileSync(join(SRC, "app", f), "utf8");
+    const page = readFileSync(join(SRC, "app", f), "utf8");
+    // The front page's reads live in a component its two routes share.
+    const source = page.includes('"@/components/HomeView"')
+      ? page + readFileSync(join(SRC, "components", "HomeView.tsx"), "utf8")
+      : page;
     const used = [...reads.keys()].filter((name) => source.includes(`${name}(`));
     return { file: f.replaceAll("\\", "/"), used };
   })
@@ -31,7 +35,7 @@ const pages = readdirSync(join(SRC, "app"), { recursive: true, encoding: "utf8" 
 describe("cache life on pages that read the whole catalog", () => {
   it("finds the pages it is meant to guard", () => {
     expect(pages.map((p) => p.file)).toEqual(
-      expect.arrayContaining(["page.tsx", "stats/page.tsx", "users/page.tsx"]),
+      expect.arrayContaining(["page.tsx", "my-view/page.tsx", "stats/page.tsx", "users/page.tsx"]),
     );
   });
 
