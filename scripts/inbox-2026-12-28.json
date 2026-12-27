@@ -1,0 +1,219 @@
+{
+ "entries": [
+  {
+   "slug": "kusner-conjecture-false-for-all-p-greater-than-4",
+   "append": {
+    "resultNote": "The first public proof we know of is not the one cited as source: Luojun (FieldQuantum) posted the same theorem for every $p>4$ on Zenodo on 3 September 2026, ten days before Xiong, with a stronger linear-density statement (Theorem 1.5) and disclosed use of Claude and Codex. Xiong does not cite it. Neither paper has been refereed."
+   },
+   "links": [
+    {
+     "label": "Luojun: earlier proof for every p > 4, with linear density (Zenodo, 3 September 2026)",
+     "url": "https://doi.org/10.5281/zenodo.22272442",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "slug": "the-ordinary-chowla-conjecture-in-all-fixed-orders",
+   "replace": {
+    "resultNote": [
+     {
+      "from": "The result is conditional: it is unconditional only together with a proof of Dirichlet GRH, which the catalog holds as a separate entry (Alpoge, Expert-verified) and in OpenAI's ERH manuscript (Candidate).",
+      "to": "The original Lean proof takes GRH as a hypothesis. Since 18 December 2026 a port in Lean Pool (PR 1412) takes it from the Lean proof of Dirichlet GRH in the same library (Alpöge and others; a separate entry here, Expert-verified), so its OrdinaryChowla.shifts has no hypothesis beyond a nonempty set of shifts."
+     }
+    ],
+    "verificationNote": [
+     {
+      "from": "The theorem is conditional on GRH, so the tier is Lean-checked; Lean-verified needs a rebuild by this site.",
+      "to": "That theorem is conditional on GRH. The unconditional port in Lean Pool (PR 1412, commit 9504d6a) was read on 28 December 2026, not rebuilt; its CI passed on that commit. Tier stays Lean-checked; Lean-verified needs a rebuild by this site."
+     }
+    ]
+   },
+   "links": [
+    {
+     "label": "Unconditional Lean proof in Lean Pool: OrdinaryChowla/Main.lean (commit 9504d6a)",
+     "url": "https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Main.lean",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Where GRH is supplied: OrdinaryChowla/Correlations.lean (commit 9504d6a)",
+     "url": "https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Correlations.lean",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Lean Pool PR 1412, merged 18 December 2026",
+     "url": "https://github.com/LeanPool/lean-pool/pull/1412",
+     "kind": "other"
+    }
+   ]
+  },
+  {
+   "slug": "prime-gaps-at-most-186",
+   "append": {
+    "resultNote": "Lower bounds have been claimed since, among them 158 (Glazer, with GPT-6.3 Astra), 156 (Liu) and 152 (Song and Yue), all in December 2026. No independent check was found of these by 28 December 2026."
+   },
+   "replace": {
+    "significanceNote": [
+     {
+      "from": "If this bound holds it is the current record, ahead of Axiom Math's 212 and Stadlmann's 240, both of which appeared after this paper was dated.",
+      "to": "If this bound holds it was the record when it appeared, ahead of Axiom Math's 212 and Stadlmann's 240, both of which appeared after this paper was dated; lower bounds were claimed in December 2026."
+     }
+    ]
+   },
+   "links": [
+    {
+     "label": "Claimed bound 158 (Glazer, with GPT-6.3 Astra, 14 December 2026)",
+     "url": "https://github.com/elliotglazer/prime-gaps",
+     "kind": "independent"
+    },
+    {
+     "label": "Claimed bound 156 (Jihao Liu, version 6, 15 December 2026)",
+     "url": "https://jihaoliu.org/abs/2612.0029v6/",
+     "kind": "independent"
+    },
+    {
+     "label": "Claimed bound 152 (Song and Yue, Hexagon, 27 December 2026)",
+     "url": "https://hexagonmath.org/2612.08873v1",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "slug": "hot-spots-smooth-simply-connected-planar",
+   "append": {
+    "resultNote": "Later preprints go beyond smooth boundaries: Yutian Li (22 November 2026) covers simply connected planar Hölder domains, including Lipschitz ones, and Deng, Jiang, Yang and Zou (28 November 2026) cover Lipschitz domains in the Euclidean and hyperbolic planes, and some on the sphere, by an argument that does not use this theorem. Both disclose help from ChatGPT; neither has been checked here."
+   },
+   "links": [
+    {
+     "label": "Li: extension to simply connected planar Hölder domains (22 November 2026)",
+     "url": "https://arxiv.org/abs/2611.29324",
+     "kind": "independent"
+    },
+    {
+     "label": "Deng, Jiang, Yang, Zou: Lipschitz domains in the plane, hyperbolic plane and sphere",
+     "url": "https://arxiv.org/abs/2611.38451",
+     "kind": "independent"
+    },
+    {
+     "label": "Bañuelos: strict hot spots on simply connected Lipschitz domains (30 November 2026)",
+     "url": "https://arxiv.org/abs/2611.41035",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "slug": "schiffer-conjecture",
+   "append": {
+    "resultNote": "Colbrook and Stepaniants had posted a separate planar counterexample two days earlier (arXiv:2608.01579, 3 August 2026). On 22 December 2026 they claimed counterexamples to both conjectures in every dimension $n\\ge2$, with strictly convex domains (arXiv:2612.38035); that proof is computer-assisted, discloses help from ChatGPT and has not been checked here."
+   },
+   "links": [
+    {
+     "label": "Colbrook and Stepaniants: strictly convex counterexamples in every dimension (22 December 2026)",
+     "url": "https://arxiv.org/abs/2612.38035",
+     "kind": "independent"
+    },
+    {
+     "label": "Colbrook and Stepaniants: earlier planar counterexample (3 August 2026)",
+     "url": "https://arxiv.org/abs/2608.01579",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "slug": "planar-berenstein-conjecture",
+   "append": {
+    "resultNote": "On 22 December 2026 Colbrook and Stepaniants claimed counterexamples in every dimension $n\\ge2$, with strictly convex domains and again sign-changing eigenfunctions (arXiv:2612.38035, Theorem 1.2). The full proof is in a supplement in their repository; it is computer-assisted, discloses help from ChatGPT and has not been checked here."
+   },
+   "links": [
+    {
+     "label": "Colbrook and Stepaniants: strictly convex counterexamples in every dimension (22 December 2026)",
+     "url": "https://arxiv.org/abs/2612.38035",
+     "kind": "paper"
+    },
+    {
+     "label": "Supplement with the full Berenstein proof, and verification code",
+     "url": "https://github.com/MColbrook/schiffer-pompeiu-berenstein-all-dimensions",
+     "kind": "code"
+    }
+   ]
+  },
+  {
+   "slug": "the-extended-riemann-hypothesis-for-dedekind-zeta-functions",
+   "set": {
+    "significance": 100
+   },
+   "replace": {
+    "significanceNote": [
+     {
+      "from": "Scored level with the generalized Riemann hypothesis entry (95) because it contains that statement, below the Riemann hypothesis anchor (100) and above the quasi-Riemann hypothesis half-plane (85).",
+      "to": "Scored 100 with the Riemann hypothesis and GRH, which it contains: the stronger statement cannot sit below the ones it implies, and 100 is the top of the scale. It is above the quasi-Riemann hypothesis half-plane (85)."
+     }
+    ]
+   }
+  }
+ ],
+ "commentReplies": [
+  {
+   "commentId": "2d4b29a3-6991-4848-8e2f-faab0c319a15",
+   "slug": "the-extended-riemann-hypothesis-for-dedekind-zeta-functions",
+   "body": "Fair point. The extended Riemann hypothesis contains the Riemann hypothesis, so it cannot be scored below it, and it now has the same 100. The scale stops there, so no 105, however tempting. The score is about how much the question matters: the claimed proof is still a candidate that no independent mathematician has checked."
+  },
+  {
+   "commentId": "507f8177-8a76-45df-afbd-f26b0faf70ab",
+   "frontier": "bounded-prime-gaps",
+   "body": "Thank you, you are right that this page has fallen behind.\n\nI checked the repository. The 158 paper is a proposed unconditional proof, released on 14 December and produced by GPT-6.3 Astra under Elliot Glazer's direction. Its own notes say that human expert review and formal verification remain open. There are now lower claims too: 156 by Jihao Liu, and 152 by Zhao Song and Song Yue, posted on 27 December.\n\nI have not found an independent check of any of the three. On this page the line only moves for results that count as established, and claims under review are drawn as hollow dots, as with OpenAI's 186. All three are on the page now, drawn that way.\n\nIf you know of a number theorist who has gone through one of the proofs in public, please send me the link. That is what would let the line move."
+  },
+  {
+   "commentId": "7d5fff55-54a8-4213-a953-e5c486b4a37a",
+   "slug": "hot-spots-smooth-simply-connected-planar",
+   "body": "Thank you for this. I checked the paper, and it says what you describe. Deng, Jiang, Yang and Zou (arXiv 2611.38451, 28 November) prove that second Neumann eigenfunctions have no interior critical points on bounded simply connected Lipschitz domains, in the Euclidean plane and the hyperbolic plane, and on the sphere under two extra conditions. They disclose that ChatGPT helped with the key inequality.\n\nWhile checking I also found an earlier paper by Yutian Li (arXiv 2611.29324, 22 November), which covers planar Hölder domains and includes the Lipschitz case, also with help from ChatGPT. The entry now points to both.\n\nThe entry itself is about the smooth case, so it stays marked as partial, and fully general simply connected domains still seem to be open. I have read the statements but not verified the proofs.\n\nThank you for helping to keep the entry current."
+  },
+  {
+   "commentId": "3180ac3c-2ab7-49ba-8505-3e9105c8f943",
+   "slug": "schiffer-conjecture",
+   "body": "Thank you for this find. I checked the paper (arXiv 2612.38035, 22 December), and it claims just what you say. For every dimension from two upwards, Colbrook and Stepaniants construct strictly convex domains that are not balls and that break Schiffer's conjecture, and with it Pompeiu's. A separate construction does the same for Berenstein's conjecture.\n\nThey say that ChatGPT helped them write the computer-assisted proofs and with several of the estimates, and that they checked all the mathematics and code themselves. I found no Lean formalization. The paper is only days old, and I have read the statements but not verified the proof or run the code.\n\nBoth entries here describe the planar results, and both now point to this paper as the step to all dimensions. Your message also led me to the authors' earlier planar paper from 3 August, which the Schiffer entry now mentions."
+  },
+  {
+   "commentId": "f80b3097-7147-4412-871a-9a16941e9401",
+   "slug": "planar-berenstein-conjecture",
+   "body": "Thank you, this entry is updated too. Its question is the planar one, so the original counterexample stays as the source, and the note now says that Colbrook and Stepaniants claim strictly convex counterexamples to Berenstein's conjecture in every dimension from two upwards (Theorem 1.2 of arXiv 2612.38035). The full proof of that part is in the supplement in their repository, which is linked as well. I have read the statements but not verified the proof. There is a longer answer under your comment on the Schiffer entry."
+  }
+ ],
+ "messages": {
+  "scatter": "Thank you for the suggestion, and sorry for the slow answer. You are right that the site has no such chart today: the statistics page shows the most significant result per month, but not every result by date and significance. It is a good idea, since it would show the whole spread and not only the top. I have noted it as a feature request. I cannot promise a date.",
+  "nazeeh": "Thank you for the correction, and for being so open about it. The submission was reviewed on 20 December and declined, so nothing incorrect is published, and the open-question claim is not on the site.\n\nYour message settles the question I raised in that review. If the 21-point representation is equivalent to one Peter Jipsen found in the early 1990s, then the question was answered before this work, and the entry does not fit the catalog, which lists problems that were open until an AI system helped to settle them. The Heawood and Fano description, the intersection numbers and the Lean formalization are useful work in their own right.\n\nIf you settle whether fewer than 21 points suffice, that would be a new question and a welcome submission. Please state the AI contribution in the paper or the README itself.",
+  "vivid": "Thank you for writing as soon as you found the earlier work. Both entries, A051924 and A083020, are declined as you asked, with the earlier disproofs in open-math-agents named as the reason. I checked the repository and its dates, and you read them correctly.\n\nThe other five of your submissions are published. I re-ran the computations for them and found no earlier disproof either. This kind of correction makes the record better, so thank you."
+ },
+ "frontier": {
+  "rows": [
+   {
+    "date": "2026-12-14",
+    "valueTex": "$158$",
+    "valueNumeric": 158,
+    "attribution": "GPT-6.3 Astra, directed by Elliot Glazer",
+    "sourceUrl": "https://github.com/elliotglazer/prime-gaps",
+    "status": "candidate",
+    "note": "Proposed unconditional proof, 146 pages; a 12 December edition assumed a hybrid large sieve estimate. Glazer directed the project and claims no mathematical credit. Reviewed only by AI models; the repository says human expert review and formal verification remain open. Song and Yue claim the same bound in a paper dated 13 December."
+   },
+   {
+    "date": "2026-12-15",
+    "valueTex": "$156$",
+    "valueNumeric": 156,
+    "attribution": "Jihao Liu, with GPT-6.3 Astra",
+    "sourceUrl": "https://jihaoliu.org/abs/2612.0029v6/",
+    "status": "candidate",
+    "note": "Unconditional from version 4 (15 December); version 3 of 13 December assumed distribution estimates. The author page labels it AI-written and not human-verified. Song and Yue claim the same bound in a paper dated 14 December, posted on Hexagon on 19 December."
+   },
+   {
+    "date": "2026-12-27",
+    "valueTex": "$152$",
+    "valueNumeric": 152,
+    "attribution": "Zhao Song and Song Yue, with ChatGPT Astra 6.3",
+    "sourceUrl": "https://hexagonmath.org/2612.08873v1",
+    "status": "candidate",
+    "note": "Hexagon preprint, 385 pages, dated 17 December and posted on 27 December. The authors say the major ideas are theirs, that AI did calculations and proved lemmas under their guidance, and that humans verified every proof. No independent check found as of 28 December."
+   }
+  ],
+  "historyNote": "Rows through 2014 follow the Wikipedia article on prime gaps, with Maynard and Polymath8b cited to their own preprints. Stadlmann is arXiv 2608.31126. The 236 row is an announcement on X. The 212 row is the Axiom Math paper and its formalisation site. OpenAI's 186 (30 August 2026) and the December claims of 158, 156 and 152 are drawn as candidates: no independent check of any December proof was found by 28 December 2026. Other claims between 182 and 160 are listed on MathWorld."
+ }
+}
