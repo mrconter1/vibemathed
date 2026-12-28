@@ -1,0 +1,198 @@
+{
+ "decisions": [
+  {
+   "slug": "campana-peternell-conjecture-2",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission. Published as a Candidate, Unreviewed, with significance 45 and contribution 45.\n\nI read the introduction, the three main theorems, the end of both parts and the authors' AI disclosure, and compared the claim with the conjecture as the 2015 survey states it. It is the whole conjecture, in every dimension. The catalog already had the case of dimension six, and a different conjecture by Campana and Peternell on Kodaira dimension, so this is a new entry and not a duplicate.\n\nIt stays a Candidate because no independent mathematician has confirmed the proof. The paper has 666 pages, and the authors themselves call it a logically coherent draft. They also say that a Lean formalization is under way, and their repository already holds programs for a shorter, revised proof. We will gladly update the entry when either appears.\n\nEdits: the name now tells this conjecture apart from the one on Kodaira dimension. The statement defines the terms and keeps to the question. The result note adds what was known before, and the AI role follows the paper's own disclosure. I also added links to the earlier results, the programs and the related entries. The mathematics is untouched. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "The Campana-Peternell conjecture on Fano manifolds with nef tangent bundle",
+    "shortName": "Campana-Peternell conjecture (nef tangent bundle)",
+    "field": "Algebraic geometry; Fano manifolds and rational homogeneous spaces",
+    "fieldGroup": "Geometry & topology",
+    "statement": "A complex Fano manifold is a smooth projective variety whose anticanonical bundle is ample. A vector bundle is nef if every line bundle quotient of its pullback to a smooth projective curve has nonnegative degree. Every rational homogeneous space $G/P$ is a Fano manifold with nef tangent bundle. Campana and Peternell conjectured the converse in 1991, as an extension of Mori's theorem that projective space is the only $n$-dimensional projective manifold with ample tangent bundle. Is every complex Fano manifold $X$ with nef tangent bundle $T_X$ rational homogeneous?",
+    "posedBy": "Frédéric Campana and Thomas Peternell, Projective manifolds whose tangent bundles are numerically effective, Math. Ann. 289 (1991), 169-187",
+    "yearPosed": 1991,
+    "ageNote": "A different conjecture by the same authors, on Kodaira dimension (2011), has its own entry. A 2015 survey by Muñoz, Occhetta, Solá Conde, Watanabe and Wiśniewski is devoted to the 1991 conjecture.",
+    "solveDate": "2026-12-24",
+    "model": "ChatGPT, Codex",
+    "modelMaker": "OpenAI",
+    "humanCollaborators": [
+     "Tianshu Jiang",
+     "Jiayu Li"
+    ],
+    "aiContribution": "ai-co-developed",
+    "aiRole": "From the paper's section Research History and AI Disclosure: the authors used ChatGPT and Codex extensively to develop ideas, search for proofs, formulate intermediate results, find gaps, carry out symbolic and exact computations and prepare the manuscript. They write that the AI systems contributed substantial original ideas and often developed arguments far beyond the initial suggestions, and that the argument of Part II came out of an extended collaboration with OpenAI's GPT models. The authors set the programme, starting from three earlier results of their own on the cohomology of these manifolds, chose the intermediate goals and redirected the work at critical points. Many proposed proofs were found to have gaps and were corrected or abandoned. No model versions are given.",
+    "verification": "unreviewed",
+    "resolution": "candidate",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "resultNote": "Theorem III claims the conjecture in full, in every dimension. Theorem I: for every Fano manifold $X$ with nef tangent bundle there is a $G/P$ with $H^*(X,\\mathbb Q)\\cong H^*(G/P,\\mathbb Q)$ as graded rings. Theorem II: such an $X$ with a ring isomorphism of this kind is rational homogeneous. Part II does not use Theorem I. Both parts rely on computer calculations, including case lists and checks for $E_8$. Known before: dimension at most five, Picard number above $\\dim X-5$, and other special families; dimension six is a separate unreviewed claim by OpenAI, which this proof does not use as an input. The authors call the text a logically coherent draft of a proof and say that a Lean formalization is under way.",
+    "verificationNote": "No independent mathematician has checked this yet. Checked here on 28 December 2026: version 1 on arXiv, 666 pages. I read the introduction, the statements of Theorems I to III, the end of both parts and the AI disclosure. The claim matches the conjecture as stated in the 2015 survey and in later papers; the 1991 article itself was not open to us. I did not check the proofs. Theorems I and II together do give Theorem III, and the final case table lists each of the 25 exceptional marked diagrams once, besides $G_2$. One step (Lemma 8.144) cites Theorem 1.4 of a single-author preprint by Jiajun Hu from October 2026. I compared its hypotheses with their use here and saw no mismatch, but did not check its proof. The programs for the finite calculations are public. They were not run here, and their README says that the geometric arguments behind them are outside their scope. On 27 December the authors added programs for a revised, direct proof by induction on dimension; that revision was not on arXiv when we looked. We found no Lean files for this proof and no public expert reaction, for or against.",
+    "sourceUrl": "https://arxiv.org/abs/2612.40929",
+    "sourceName": "arXiv",
+    "significance": 45,
+    "significanceNote": "The central open problem on Fano manifolds with nef tangent bundle since 1991, a natural extension of Mori's proof of Hartshorne's conjecture, with its own survey and a long line of partial results. Level with the Connes rigidity conjecture (45). Below the LeBrun-Salamon conjecture (56), which also matters to differential geometers working on special holonomy, and above Erdős's planar unit distance conjecture (40) in the theory built around it. The dimension-six entry (28) is one case of this problem.",
+    "contribution": 45,
+    "contributionNote": "Closest earlier work: Mok, Hwang, Watanabe and Kanemitsu settled dimension at most five, Kanemitsu also Picard number above dimension minus five, and OpenAI claimed dimension six in September 2026. The addition, if correct, is every dimension and Picard number, by first matching the rational cohomology ring with that of a homogeneous space and then recognizing the space from the ring. The earlier cases cover only a small part, so the weight is that of the full problem, level with Connes rigidity (45). Conditional on correctness."
+   },
+   "links": [
+    {
+     "label": "Campana and Peternell (1991), the paper that poses the conjecture",
+     "url": "https://doi.org/10.1007/BF01446566",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Muñoz, Occhetta, Solá Conde, Watanabe, Wiśniewski: A survey on the Campana-Peternell conjecture",
+     "url": "https://arxiv.org/abs/1407.6483",
+     "kind": "paper"
+    },
+    {
+     "label": "Kanemitsu: Fano 5-folds with nef tangent bundles (dimension five)",
+     "url": "https://arxiv.org/abs/1503.04579",
+     "kind": "paper"
+    },
+    {
+     "label": "Kanemitsu: the case of Picard number greater than n-5",
+     "url": "https://arxiv.org/abs/1505.02952",
+     "kind": "paper"
+    },
+    {
+     "label": "Programs for the finite calculations, with those for the announced revision",
+     "url": "https://github.com/jiantianshu2021/cp-verification",
+     "kind": "code"
+    },
+    {
+     "label": "Hu: On the kernels of Lefschetz operators (2026 preprint used in Lemma 8.144)",
+     "url": "https://arxiv.org/abs/2610.12091",
+     "kind": "paper"
+    },
+    {
+     "label": "Liu, Yang, Zhang: the case of a Griffiths semipositive metric (separate claim, 25 December 2026)",
+     "url": "https://hexagonmath.org/abs/2612.07665v1",
+     "kind": "paper"
+    },
+    {
+     "label": "Related entry: the same conjecture in dimension six",
+     "url": "https://vibemathed.com/problem/campana-peternell-nef-tangent-dimension-six",
+     "kind": "other"
+    },
+    {
+     "label": "Different conjecture by the same authors: Kodaira dimension",
+     "url": "https://vibemathed.com/problem/campana-peternell-conjecture",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Candidate, Unreviewed, significance 45, contribution 45. Full 1991 conjecture, not a duplicate. 666 pages, authors call it a draft; revision with a direct proof is announced on GitHub. Input Hu 2610.12091 is an unreviewed 2026 preprint. noveltyCheck bounded-complete."
+  },
+  {
+   "slug": "bouchet-s-6-flow-conjecture",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission. Published as a Candidate, Unreviewed, with significance 38 and contribution 35.\n\nTheorem 1.1 is the whole conjecture as the literature states it, with bridges, loops and parallel edges allowed. I read the introduction, the reductions, the lifting criterion and the final assembly, but not the long middle part on small cuts. I also wrote a small program that tested the stronger Theorem 1.3 on every bridgeless loopless multigraph of the right kind with up to six vertices. It found no failure in 694 cases. That tests small cases of the statement, not the 212-page proof.\n\nIt stays a Candidate because no independent mathematician has confirmed the proof yet. When someone does, or when a formal proof appears, please send us the link and we will update the entry.\n\nEdits: the statement now explains signed graphs and flows and says why 6 is the best possible value. I added the history of earlier bounds, from 216 down to the 8-flow theorem of Echeverria and Henderschedt from this month, with links, and named Codex next to ChatGPT. AI-assisted is kept, because the paper does not say which parts of the argument came from the tools. The mathematics is untouched. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "Bouchet's 6-flow conjecture",
+    "shortName": "Bouchet's 6-flow conjecture",
+    "field": "Graph theory; nowhere-zero flows on signed graphs",
+    "fieldGroup": "Combinatorics",
+    "statement": "A signed graph is a graph, loops and parallel edges allowed, whose edges are marked positive or negative. In an integer flow each edge $e$ carries an integer $a$: it contributes $a$ at one end and $-\\sigma(e)a$ at the other, where $\\sigma(e)=\\pm1$ is the sign, and the contributions at every vertex sum to zero. A nowhere-zero $k$-flow uses only values with $1\\le|a|\\le k-1$. A signed graph is flow-admissible if it has a nowhere-zero integer flow of any size. Does every flow-admissible signed graph have a nowhere-zero $6$-flow? When all edges are positive this is Seymour's 6-flow theorem (1981). Bouchet showed that a signed Petersen graph has no nowhere-zero $5$-flow, so $6$ cannot be lowered.",
+    "posedBy": "A. Bouchet, Nowhere-zero integral flows on a bidirected graph, J. Combin. Theory Ser. B 34 (1983)",
+    "yearPosed": 1983,
+    "ageNote": "General bounds before this paper: 216 (Bouchet, 1983), 30 (Zyka, 1988), 12 (DeVos), 11 (DeVos, Li, Lu, Luo, Zhang, Zhang, 2021), 9 (Han, Li, Luo, Zhou, November 2026) and 8 (Echeverria, Henderschedt, December 2026).",
+    "solveType": "proved",
+    "solveDate": "2026-12-24",
+    "model": "ChatGPT, Codex",
+    "modelMaker": "OpenAI",
+    "humanCollaborators": [
+     "Miaomiao Han",
+     "Jiaao Li",
+     "You Lu",
+     "Rong Luo"
+    ],
+    "aiContribution": "ai-assisted",
+    "aiRole": "From the paper's declaration: AI tools (OpenAI's ChatGPT and Codex) were used to explore proof strategies, develop and check parts of the mathematical arguments, and assist in drafting and revising the manuscript. The paper does not name model versions or say which parts of the argument came from the tools.",
+    "verification": "unreviewed",
+    "resolution": "candidate",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "resultNote": "Theorem 1.1: every flow-admissible signed graph admits a nowhere-zero $6$-flow. This is the whole conjecture, with bridges, loops and parallel edges allowed. The proof reduces to cubic graphs and to a stronger statement for bridgeless pieces with severed edges (Theorem 1.3). It starts from the balanced $\\mathbb Z_2\\times\\mathbb Z_3$-flow of DeVos and coauthors (2021) and lifts it to integers with Tutte's factor theorem. A failed lift forces several disjoint unbalanced sets with small boundary, and most of the 212 pages deal with cuts of two, three and four edges. The paper credits the 8-flow proof of Echeverria and Henderschedt for the idea of splitting the pieces along an even subgraph and a forest. The case of cyclically 5-edge-connected cubic graphs was already proved by Nurse in January 2026.",
+    "verificationNote": "No independent mathematician has checked this yet. Checked here on 28 December 2026, arXiv version 1 (212 pages). I read the introduction, the reductions, the factor criterion and its corollaries (Section 3) and the final assembly (Section 23), not the long middle part (Sections 5 to 22), so the proof is not confirmed. Theorem 1.1 matches the conjecture as stated in the survey of Kaiser, Lukotka and Rollova and in the Open Problem Garden; Bouchet's 1983 paper itself was not opened. The argument is by hand: the paper cites no computer check, code or certificate. The outside results it uses as lemmas are in published papers, and the 2025-2026 preprints it cites are background or a source of ideas. Our own program tested Theorem 1.3 on all 35 bridgeless loopless multigraphs with 2 to 6 vertices of degree at most 3, severed edges filling the degree up to 3, with all sign patterns up to switching: 46 closed cases and 648 cases with a prescribed value, no failure. It also confirmed that the signed Petersen graph has a 6-flow but no 5-flow. That tests small cases of the statement, not the proof. A We-Solve report of 26 December, written by an AI model, also tested only small graphs. We found no formal proof of the 6-flow statement and no expert reaction. The earlier 8-flow theorem has a Lean formalization by its authors, not examined here.",
+    "sourceUrl": "https://arxiv.org/abs/2612.40142",
+    "sourceName": "arXiv",
+    "significance": 38,
+    "significanceNote": "The central conjecture on flows in signed graphs since 1983, extending Seymour's 6-flow theorem and dual to a colouring question on non-orientable surfaces. It has its own Open Problem Garden page, rated high importance, and a long line of bounds from 216 down. Just below the Petersen coloring conjecture (40), which implies other famous conjectures, and well below cycle double cover (55), which is known far outside the area. Just above the additive basis conjecture (36), which has fewer partial results.",
+    "contribution": 35,
+    "contributionNote": "Closest earlier work: the 8-flow theorem of Echeverria and Henderschedt (December 2026), the published bound 11 (2021), and Nurse's proof of the value 6 for cyclically 5-edge-connected cubic graphs. The addition, if correct, is the best possible value 6 for all flow-admissible signed graphs, through a new treatment of small cuts by lists of allowed boundary values. Level with Feige's conjecture (35): it closes the whole question, but the starting modular flow was known, the lifting idea was already in use, and the general bound had reached 8."
+   },
+   "links": [
+    {
+     "label": "Echeverria, Henderschedt: every flow-admissible signed graph has a nowhere-zero 8-flow (previous best bound)",
+     "url": "https://arxiv.org/abs/2612.06685",
+     "kind": "paper"
+    },
+    {
+     "label": "Han, Li, Luo, Zhou: Nowhere-zero 9-flows of signed graphs",
+     "url": "https://arxiv.org/abs/2611.27023",
+     "kind": "paper"
+    },
+    {
+     "label": "DeVos, Li, Lu, Luo, Zhang, Zhang: 11-flows, and the modular flow used here (Theorem 1.3)",
+     "url": "https://arxiv.org/abs/1908.10853",
+     "kind": "paper"
+    },
+    {
+     "label": "Nurse: the conjecture for cyclically 5-edge-connected cubic signed graphs",
+     "url": "https://arxiv.org/abs/2601.05692",
+     "kind": "paper"
+    },
+    {
+     "label": "DeVos: Flows on bidirected graphs (12-flow theorem)",
+     "url": "https://arxiv.org/abs/1310.8406",
+     "kind": "paper"
+    },
+    {
+     "label": "Kaiser, Lukotka, Rollova: Nowhere-zero flows in signed graphs, a survey (Conjecture 5)",
+     "url": "https://arxiv.org/abs/1608.06944",
+     "kind": "paper"
+    },
+    {
+     "label": "Open Problem Garden: Bouchet's 6-flow conjecture",
+     "url": "http://www.openproblemgarden.org/op/bouchets_6_flow_conjecture",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Bouchet 1983: the paper that poses the conjecture",
+     "url": "https://doi.org/10.1016/0095-8956(83)90041-2",
+     "kind": "paper"
+    },
+    {
+     "label": "We-Solve report: small random cubic graphs tested, proof not checked",
+     "url": "https://github.com/We-Solve/research/issues/1221",
+     "kind": "other"
+    },
+    {
+     "label": "Related entry: the cycle double cover conjecture",
+     "url": "https://vibemathed.com/problem/cycle-double-cover-conjecture",
+     "kind": "other"
+    },
+    {
+     "label": "Related entry: the additive basis conjecture, also tied to nowhere-zero flows",
+     "url": "https://vibemathed.com/problem/jaeger-linial-payan-tarsi-additive-basis-conjecture",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Candidate, Unreviewed, significance 38, contribution 35. Full conjecture claimed by four named specialists; hand proof, 212 pages, no computer part, no formal proof. Prior bound 8 (4 Dec 2026). Own test of Theorem 1.3 on small graphs passed. AI-assisted kept: disclosure is vague on who found what. noveltyCheck bounded-complete."
+  }
+ ],
+ "corrections": [],
+ "amends": [
+  {
+   "slug": "campana-peternell-nef-tangent-dimension-six",
+   "appendResult": "A preprint by Jiang and Li (24 December 2026, unreviewed) claims the conjecture in every dimension; it has its own entry."
+  },
+  {
+   "slug": "campana-peternell-conjecture",
+   "appendResult": "This is not the 1991 conjecture by the same authors on Fano manifolds with nef tangent bundle, which has its own entry."
+  }
+ ]
+}
