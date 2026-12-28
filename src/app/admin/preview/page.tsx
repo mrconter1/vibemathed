@@ -118,6 +118,12 @@ async function Preview({
         : DASH,
     ],
     [
+      "Contribution",
+      p.contribution !== null && p.contribution !== undefined
+        ? `${p.contribution} / 100`
+        : DASH,
+    ],
+    [
       "Disclosed cost",
       p.solveCostUsd !== null && p.solveCostUsd !== undefined
         ? `$${p.solveCostUsd.toLocaleString("en-US")}`
@@ -130,6 +136,7 @@ async function Preview({
     ["Verification note", p.verificationNote],
     ["Claim issue", p.claimIssueNote],
     ["Significance note", p.significanceNote],
+    ["Contribution note", p.contributionNote],
     ["Cost note", p.solveCostNote],
   ];
 

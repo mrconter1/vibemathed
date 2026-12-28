@@ -84,6 +84,22 @@ describe("parseQuery and matching", () => {
     expect(slugs("sig:30..40")).toEqual(["kusner"]);
     expect(slugs("open:>=80")).toEqual(["hadwiger-conjecture"]);
   });
+  it("compares contribution on its own, never through significance", () => {
+    const scored = [
+      buildDoc({ slug: "small-step", name: "A", significance: 70, contribution: 15 }),
+      buildDoc({ slug: "big-step", name: "B", significance: 20, contribution: 60 }),
+      buildDoc({ slug: "zero", name: "C", significance: 50, contribution: 0 }),
+      buildDoc({ slug: "unassessed", name: "D", significance: 90 }),
+    ];
+    const hits = (q: string) => search(scored, q).map((r) => r.slug);
+    expect(hits("contrib:>=60")).toEqual(["big-step"]);
+    expect(hits("contribution:10..20")).toEqual(["small-step"]);
+    expect(hits("contrib:0")).toEqual(["zero"]);
+    // No score is not a low score.
+    expect(hits("contrib:<=100")).toEqual(["small-step", "big-step", "zero"]);
+    expect(hits("sig:>=60")).toEqual(["small-step", "unassessed"]);
+    expect(hits("sig:>=60 contrib:<20")).toEqual(["small-step"]);
+  });
   it("matches date prefixes", () => {
     expect(slugs("solved:2026-09-23").sort()).toEqual(["erdos-3", "hadwiger-conjecture"]);
     expect(slugs("-solved:2026-09-23")).toEqual(["kusner"]);

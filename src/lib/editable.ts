@@ -74,7 +74,8 @@ export type EditableKey =
   | "relations"
   | "renownLangs"
   | "renownNote"
-  | "significanceNote";
+  | "significanceNote"
+  | "contributionNote";
 
 export type FieldKind =
   | "text"
@@ -406,6 +407,13 @@ export const CURATOR_FIELDS: FieldSpec[] = [
     maxLength: 600,
     help: "Why the score is what it is, against the anchor ladder. Hover-bubble text, so plain text only - no math.",
   },
+  {
+    key: "contributionNote",
+    label: "Contribution note",
+    kind: "textarea",
+    maxLength: 600,
+    help: "The closest earlier work and what this result added to it. Hover-bubble text, so plain text only - no math.",
+  },
 ];
 
 export const EDITABLE_KEYS = EDITABLE_FIELDS.map((f) => f.key);
@@ -420,7 +428,7 @@ export function fieldsFor(isCurator: boolean): FieldSpec[] {
 export type EditableValues = Record<EditableKey, string>;
 
 export const PROTECTED_FIELDS_NOTE =
-  "Result, significance, the Erdős number and the URL slug are curator-only. Everything else, including the verification tier, is yours to correct.";
+  "Result, the significance and contribution scores, the Erdős number and the URL slug are curator-only. Everything else, including the verification tier, is yours to correct.";
 
 /// Seeds the edit form from an entry. Pure, so the entry page can build this
 /// from data it already has instead of querying again.

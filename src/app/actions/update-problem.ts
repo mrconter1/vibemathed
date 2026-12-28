@@ -47,7 +47,7 @@ function display(value: unknown): string | null {
 ///
 /// Only whitelisted fields can be written - the incoming object is checked
 /// against the list rather than spread into the update, so a crafted request
-/// cannot reach `slug`, `solveType` or `significance`. Curator-only fields are
+/// cannot reach `slug`, `solveType`, `significance` or `contribution`. Curator-only fields are
 /// in a second list that is appended for admins and simply absent for everyone
 /// else, so a non-curator posting `renownLangs` has it ignored rather than
 /// rejected: there is nothing to tell them, since the form never offered it.
@@ -75,6 +75,8 @@ export async function updateProblem(
       claimIssueNote: true,
       renownLangs: true,
       renownNote: true,
+      significanceNote: true,
+      contributionNote: true,
       statement: true,
       posedBy: true,
       yearPosed: true,

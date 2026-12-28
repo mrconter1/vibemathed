@@ -71,6 +71,8 @@ async function main() {
     if (p.aiContribution !== null) entry.aiContribution = p.aiContribution;
     if (p.significance !== null) entry.significance = p.significance;
     if (p.significanceNote !== null) entry.significanceNote = p.significanceNote;
+    if (p.contribution !== null) entry.contribution = p.contribution;
+    if (p.contributionNote !== null) entry.contributionNote = p.contributionNote;
     if (Array.isArray(p.links) && p.links.length > 0) entry.links = p.links;
     if (p.relationsFrom.length > 0) {
       entry.relations = p.relationsFrom.map((r) => ({ to: r.to.slug, kind: r.kind, note: r.note }));

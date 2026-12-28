@@ -136,14 +136,28 @@ model Problem {
   /// THIS problem. 0 means "no dedicated article", not "unknown".
   renownLangs Int     @default(0)
   renownNote  String? @db.String(300)
-  /// AI-estimated significance, 0-100. Notes prefixed v3: assess the actual
-  /// contribution beyond known literature after a prior-art check; historical
-  /// unmarked scores retain the older problem-standing basis until reassessed.
-  /// Curator measurement, never self-reported; null = not yet assessed.
-  /// Scored with public/significance-prompt.md (served at the same URL path).
+  /// AI-estimated significance of the PROBLEM as it stood before the solve,
+  /// an integer 0-100 against the anchored ladder in the methodology
+  /// (Riemann hypothesis = 100) and, since prompt v2, placed comparatively
+  /// against a fixed spine of catalog anchors - one-point resolution is
+  /// earned by comparison, not claimed in isolation. Curator measurement
+  /// like renownLangs, never self-reported; null = not yet assessed. Scored
+  /// with the published prompt in public/significance-prompt.md (served at
+  /// /significance-prompt.md).
   significance     Int?
   /// One-line justification for the score, shown on the entry page.
   significanceNote String? @db.String(600)
+  /// AI-estimated contribution of the RESULT, an integer 0-100 on the same
+  /// ladder: what it adds beyond the known literature, scored only after a
+  /// prior-art comparison. A different quantity from `significance`, so the
+  /// two are never merged, averaged or used as a fallback for each other.
+  /// Curator measurement, never self-reported; null = not assessed (or the
+  /// comparison could not be resolved), never zero. Scored with the published
+  /// prompt in public/contribution-prompt.md (served at
+  /// /contribution-prompt.md).
+  contribution     Int?
+  /// The closest prior work and what was added, shown on the entry page.
+  contributionNote String? @db.String(600)
   /// Disclosed cost of producing the result, in whole US dollars. Almost
   /// always null: labs and authors rarely publish what a solve cost, and an
   /// undisclosed cost must never be guessed. Where a source gives only an
@@ -747,9 +761,8 @@ model Frontier {
   direction String @db.String(3)
   field     String? @db.String(80)
   fieldGroup String?
-  /// Importance of the overall frontier question on the historical 0-100
-  /// problem-standing scale. Separate from v3 Problem.significance, which
-  /// measures the contribution of an individual result beyond prior work.
+  /// Same 0-100 ladder as Problem.significance, and where that number really
+  /// belongs: the importance of the question, not of any one step on it.
   significance     Int?
   significanceNote String? @db.String(600)
   /// How the historical rows were sourced and how far back they go.

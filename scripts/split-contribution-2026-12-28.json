@@ -1,0 +1,81 @@
+{
+  "entries": [
+    {
+      "slug": "a-quantum-polynomial-time-algorithm-for-the-solvable-radical-of-a-black-box-fini",
+      "expected": {
+        "significance": 32,
+        "significanceNote": "v3: Closest prior work: Watrous (2001) for solvable groups, Ivanyos, Magniez and Santha (2001) when the simple factors are small, and Le Gall, Nishimura and Thakkar (2025), who only verify the order with a classical proof. The addition, if correct, is a proof-free algorithm for every black-box group, through new involution finding in Suzuki and even triality groups. Much of the rest combines known algorithms. Just above Kannan-Tetali-Vempala (30), as it moves a standard example of quantum proofs into BQP, and below Feige's conjecture (35), as many matrix groups were already covered."
+      },
+      "standing": {
+        "significance": 32,
+        "significanceNote": "Watrous's 2001 question about extending his algorithm for solvable groups to all finite groups. Testing non-membership in a black-box group is a standard example of what a quantum proof can do, so quantum complexity theory knew the question well, and few outside it did. Placed below the Aaronson-Kuperberg unitary synthesis problem (35), which was more prominent in the same field, and above exact quantum factoring over a finite gate set (25), a narrower question."
+      }
+    },
+    {
+      "slug": "tiling-the-plane-by-a-single-disconnected-polyomino-is-undecidable",
+      "expected": {
+        "significance": 28,
+        "significanceNote": "v3: Closest prior work: undecidability for two polyominoes, one disconnected (MIT-ULB group, 2025), and for two tiles by translations alone (Yang and Shen, 16 December 2026), whose construction is adapted here. The addition is the step from two tiles to one, the least possible number, plus an aperiodic disconnected polyomino. Above Banks-Martin (25), as it closes the last open case in the authors' table for possibly disconnected tiles. Below Kannan-Tetali-Vempala (30), as the two-tile encoding was at hand and the better known connected case stays open."
+      },
+      "standing": {
+        "significance": 30,
+        "significanceNote": "Whether tiling by a single tile can be decided is the end point of a line of work that began with Berger in 1966, and tiling theory has long asked it. This entry is the version for possibly disconnected polyominoes, listed as open in 2025. The connected case is the better known one. Level with the Barker-sequence conjecture (30), below the strongly aperiodic monotile in three dimensions (35) and the periodic tiling conjecture in dimension three (38), and above Nivat's conjecture for a non-convex window (25)."
+      }
+    },
+    {
+      "slug": "the-critical-activity-of-the-lattice-hard-core-model-hadas-peled-conjecture",
+      "expected": {
+        "significance": 28,
+        "significanceNote": "v3: The closest prior work is Hadas and Peled (March 2026), who proved coexistence above a constant times log d over d and conjectured the sharp value. Weitz's uniqueness theorem already gave the matching lower bound. The addition is the upper bound without the logarithm and with the exact constant e/2, which settles the leading-order asymptotics of a model studied since Dobrushin. Placed above Banks-Martin (25), since it closes a line of work running from Galvin and Kahn, and just below Kannan-Tetali-Vempala (30), a more widely cited conjecture. Conditional on the proof being correct."
+      },
+      "standing": {
+        "significance": 28,
+        "significanceNote": "The sharp constant was conjectured only in March 2026, but the question behind it, how fast the critical activity of a standard lattice model falls with dimension, had been worked on since Galvin and Kahn (2004). Well known in discrete probability and little known outside it. Level with the Gardner transition in the Ising pure p-spin glass (28) and Kesten-Stigum sharpness for Potts channels (28), above the Banks-Martin conjecture (25), and below Talagrand's critical overlap conjecture (30)."
+      }
+    },
+    {
+      "slug": "the-critical-connectivity-of-kuramoto-networks",
+      "expected": {
+        "significance": 22,
+        "significanceNote": "v3: The closest prior work is O'Keeffe's own: the lower bound 0.6929 with the conjecture that it is sharp (October 2026) and the upper bound 0.717, which Besevic claimed to lower to 0.699. The addition is the matching upper bound, for stable states and for almost every starting state, so the constant asked for since 2012 is known exactly. Placed just above the Oddtown question (20), as a named constant with a long line of bounds, and below Banks-Martin (25), since the value was already conjectured and the remaining gap was small. Conditional on correctness."
+      },
+      "standing": {
+        "significance": 25,
+        "significanceNote": "Taylor asked in 2012 how dense a network must be to force identical Kuramoto oscillators to synchronize, and Ling, Xu and Bandeira listed the question as an open problem in 2019. A run of improved bounds shows steady interest among people who study synchronization and nonconvex landscapes. It is one constant in one model, so the interest stayed inside that community. Level with the Banks-Martin conjecture (25), above the Oddtown question for composite moduli (20), and below the Gardner transition (28)."
+      }
+    },
+    {
+      "slug": "the-infinitesimal-generator-of-the-kpz-fixed-point",
+      "expected": {
+        "significance": 28,
+        "significanceNote": "v3: The closest prior work is the construction by Matetski, Quastel and Remenik, which gives transition probabilities but no equation, and the generator of the stochastic Burgers equation at positive viscosity by Gubinelli and Perkowski (2020). The addition is the generator at zero viscosity and a condition that selects the right weak solution, for the stationary slope only. Level with the Gardner transition entry (28), below Talagrand's critical overlap conjecture (30) and far below KPZ universality for planar first-passage percolation (65). Conditional on the proof being correct."
+      },
+      "standing": {
+        "significance": 35,
+        "significanceNote": "The KPZ fixed point is a central object of modern probability, and whether it satisfies a stochastic equation of its own was raised in Remenik's survey for the 2022 congress. The score is for that whole question, not for the stationary slope alone. Above Cardy's formula for Voronoi percolation (30), below regularity of the exponential first-passage limit shape (38), and far below KPZ universality for planar first-passage percolation (65), which was the older and more famous goal."
+      }
+    },
+    {
+      "slug": "spin-glass-phase-in-long-range-ising-spin-glasses",
+      "expected": {
+        "significance": 32,
+        "significanceNote": "v3: Before December 2026 order was proved only on the Nishimori line in one dimension (Okuyama and Ohzeki); for centred couplings nothing was known at low temperature. This gives a low-temperature phase in every dimension for the full predicted range. The one-dimensional case was proved days earlier by Chan and by Franz, treated here as concurrent work. Level with the Mezard-Parisi formula for diluted spin glasses (32), below full replica symmetry breaking in the Sherrington-Kirkpatrick model (35). The nearest-neighbour case stays open. Conditional on correctness."
+      },
+      "standing": {
+        "significance": 38,
+        "significanceNote": "Whether spin glasses on a lattice have a low-temperature phase at all is among the best-known open questions about disordered systems, and the long-range model of Kotliar, Anderson and Stein (1983) is the standard place to test it. Above full replica symmetry breaking in the Sherrington-Kirkpatrick model (35), since here even the existence of the phase was unproved. Below the no-bigeodesics question in planar first-passage percolation (45), because the nearest-neighbour case is the more famous one."
+      }
+    },
+    {
+      "slug": "uniform-approximate-equilibrium-payoff-for-every-finite-stochastic-game",
+      "expected": {
+        "significance": 60,
+        "significanceNote": "v3: Closest prior work: Mertens and Neyman (1981) for zero-sum games, Vieille (2000) for two players and Solan (1999) for three-player absorbing games. The addition is existence for every number of players and every finite game, the whole remaining question, which Neyman still called a foundational open problem in October 2026. Placed above polynomial-time simple stochastic games (55) and the values of concurrent stochastic games (50), and below Smale's ninth problem on linear programming (68)."
+      },
+      "standing": {
+        "significance": 60,
+        "significanceNote": "The central open question about stochastic games, asked since the zero-sum case was settled by Mertens and Neyman in 1981 and still called a foundational open problem by Neyman in October 2026. Known across game theory, mathematical economics and probability. Above polynomial-time simple stochastic games (55) and value approximation for concurrent stochastic games (50), and below Smale's ninth problem on linear programming (68), which more of mathematics was waiting for."
+      }
+    }
+  ]
+}
