@@ -1,0 +1,93 @@
+{
+ "decisions": [
+  {
+   "slug": "erdos-s-conjecture-on-longest-cycles-in-random-graphs",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission. Published as a Candidate, Lean-checked, with significance 27 and contribution 24.\n\nI read Erdős's 1975 text and compared it with Theorem 1.2. The theorem answers the whole conjecture, including his two suggestions that the limit function is continuous and strictly increasing. I also read the formal statement in the Lean project with all its definitions. It states Theorem 1.2 in full and assumes nothing extra. The public build of that commit succeeded and reports only Lean's three standard axioms. I did not rebuild it here.\n\nIt stays a Candidate because no independent mathematician has confirmed the work yet, and the formal statement was written by the project itself. When someone confirms it, please send us the link and we will update the entry.\n\nEdits: the statement now defines its terms and includes Erdős's two suggestions. The result note says what was known before, namely the limit for average degree at least 20 by Anastos and Frieze and by Anastos. I explained how this differs from Erdős Problem #900, a weaker form that was proved in 1981. I also added Codex, which the Lean repository names, and links to the Lean files, the build and the earlier work, including a 2006 physics prediction of the same curve. The mathematics is untouched. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "Erdős's conjecture on the longest cycle in sparse random graphs",
+    "shortName": "Erdős: longest cycle in sparse random graphs",
+    "field": "Random graphs; long cycles and paths",
+    "fieldGroup": "Combinatorics",
+    "statement": "Let $G(n,m)$ be a uniformly random graph with $n$ vertices and $m$ edges, and let $L(G)$ be the length of a longest cycle in $G$. Is there a function $f:(1/2,\\infty)\\to(0,1)$ with $f(C)\\to1$ as $C\\to\\infty$ such that, for every fixed $C>1/2$, with probability tending to $1$ as $n\\to\\infty$, $$L\\bigl(G(n,\\lfloor Cn\\rfloor)\\bigr)=(1+o(1))\\,f(C)\\,n\\,?$$ Erdős called this the strongest conjecture which could be true. He added that $f(1/2)=0$ and that perhaps $f$ is continuous and strictly increasing for $C\\ge1/2$.",
+    "posedBy": "P. Erdős, Problems and results on finite and infinite graphs, in Recent Advances in Graph Theory (Prague 1974), Academia, 1975, Section VII, p. 188",
+    "yearPosed": 1975,
+    "ageNote": "A weaker form, that a path of length at least f(c)n exists with high probability, is Erdős Problem #900. Ajtai, Komlós and Szemerédi proved it in 1981. Whether the longest cycle has a limiting proportion stayed open for average degree between 1 and 20.",
+    "solveType": "proved",
+    "solveDate": "2026-12-24",
+    "model": "ChatGPT, Codex",
+    "modelMaker": "OpenAI",
+    "humanCollaborators": [
+     "Hanzhi Bai",
+     "Xiaohan Wu",
+     "Jin Yan"
+    ],
+    "aiContribution": "ai-co-developed",
+    "aiRole": "From the paper's AI Declaration: the main result and an initial proof of Theorem 1.2 were obtained through discussions with ChatGPT. The abstract also says that the result was found with assistance of ChatGPT. The README of the Lean repository says that the formalization was developed with assistance from ChatGPT and Codex. No model versions are given, and the paper does not say which ideas came from the authors and which from the model.",
+    "verification": "lean-checked",
+    "resolution": "candidate",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "resultNote": "Theorem 1.2, with $c=2C$ the average degree: there is a continuous $\\phi:[0,\\infty)\\to[0,1)$, zero on $[0,1]$ and tending to $1$, such that for every fixed $c\\ge0$ the longest cycle and the longest path, divided by $n$, both converge almost surely to $\\phi(c)$, in $G(n,c/n)$ and in $G(n,\\lfloor cn/2\\rfloor)$. On compact intervals in $(1,\\infty)$ the slopes of $\\phi$ lie between positive constants, so $\\phi$ is strictly increasing there. With $f(C)=\\phi(2C)$ this answers the conjecture and both of Erdős's suggestions. Known before: the limit for large $c$ (Anastos and Frieze) and for $c\\ge20$, with continuity (Anastos). New: the range $1<c<20$ and strict increase. The proof covers the graph by paths and cycles with a penalty per path, turns this into a weighted matching problem, and joins the paths with a few extra random edges. No formula for $\\phi$ is given.",
+    "verificationNote": "No independent mathematician has checked this yet. Checked here on 28 December 2026: arXiv version 1 and the Lean project at commit de93f29. Nothing was rebuilt here. We read the statement LongCycles.Theorem12 with its definitions. It is Theorem 1.2 in full, for both random graph models and for cycles and paths, with convergence in probability and almost surely, and with continuity, the limits and the two slope bounds. It has no extra hypotheses. A graph is a set of non-diagonal pairs, a cycle has at least three distinct vertices, and a lemma shows that the fixed-edge law is uniform once n is large. Erdős's form follows with c = 2C; that short step is in the paper, not in Lean. A search of all 80 or so Lean files found no sorry, axiom, native_decide, implemented_by, unsafe, opaque or extern. The public GitHub build of this commit (24 December 2026) succeeded, and its log shows only propext, Classical.choice and Quot.sound for the theorem. The formal statement is the project's own, so Lean-checked is the ceiling. The Lean proof uses its own argument for local convergence, so it supports the theorem and not each printed step. We read Erdős's 1975 text and the paper's introduction, joining argument and final section, but did not check the middle sections. We found no expert reaction and no competing claim.",
+    "sourceUrl": "https://arxiv.org/abs/2612.40658",
+    "sourceName": "arXiv",
+    "significance": 27,
+    "significanceNote": "A 1975 conjecture of Erdős on a basic quantity of the sparse random graph. Anastos and Frieze called the existence of the limit the basic open question here, and bounds and partial results run from 1981 to 2025. The weaker form, Erdős Problem #900, was settled in 1981, which took away part of the interest. Just above the chromatic number of random regular graphs (25), where only a last step was left, just below the critical activity of the hard-core model (28), and well above a typical Erdős problem (10).",
+    "contribution": 24,
+    "contributionNote": "Closest earlier work: Anastos and Frieze proved that the limit exists for large average degree, and Anastos extended this to degree at least 20, with continuity. Marinari and Semerjian predicted the curve in 2006 by non-rigorous physics methods. The addition is the limit for every degree above 1, plus strict increase with slope bounds, by a matching method that replaces the earlier structural one. Just above the Kuramoto threshold (22), where the value was already conjectured, and just below Banks-Martin (25), since large degrees were known and no formula is given."
+   },
+   "links": [
+    {
+     "label": "Lean 4 proof of Theorem 1.2 (pinned commit)",
+     "url": "https://github.com/cipriani0322-debug/erdos-longest-cycles-lean/tree/de93f293b5172c5e77c7364f351cd0a351e7514a",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "The formal statement with its definitions (Statement.lean)",
+     "url": "https://github.com/cipriani0322-debug/erdos-longest-cycles-lean/blob/de93f293b5172c5e77c7364f351cd0a351e7514a/Statement.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Public build of that commit, with the axiom report",
+     "url": "https://github.com/cipriani0322-debug/erdos-longest-cycles-lean/actions/runs/51525880101",
+     "kind": "other"
+    },
+    {
+     "label": "Erdős 1975: the paper that poses the conjecture (Section VII, p. 188)",
+     "url": "https://users.renyi.hu/~p_erdos/1975-33.pdf",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Erdős Problem #900: the weaker lower bound for paths, proved in 1981",
+     "url": "https://www.erdosproblems.com/900",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Anastos, Frieze: the limit for large average degree",
+     "url": "https://arxiv.org/abs/1907.03657",
+     "kind": "paper"
+    },
+    {
+     "label": "Anastos: the limit for average degree at least 20, with continuity",
+     "url": "https://arxiv.org/abs/2105.13828",
+     "kind": "paper"
+    },
+    {
+     "label": "Anastos, Erde, Kang, Pfenninger: central limit theorem for the longest cycle",
+     "url": "https://arxiv.org/abs/2503.14336",
+     "kind": "paper"
+    },
+    {
+     "label": "Marinari, Semerjian 2006: non-rigorous prediction of the limiting curve",
+     "url": "https://arxiv.org/abs/cond-mat/0603657",
+     "kind": "paper"
+    }
+   ],
+   "reviewNote": "Candidate, Lean-checked, significance 27, contribution 24. Lean statement read at de93f29: full Theorem 1.2, no extra hypotheses, public CI green with standard axioms. Not Erdős #900 (weaker, proved 1981), so problemNumber stays null. Prior: limit for c>=20 (Anastos 2023). noveltyCheck bounded-complete."
+  }
+ ],
+ "corrections": [],
+ "amends": []
+}
