@@ -1,0 +1,521 @@
+{
+ "decisions": [
+  {
+   "slug": "a-quantum-polynomial-time-algorithm-for-the-solvable-radical-of-a-black-box-fini",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission. Published as a Candidate, Unreviewed, significance 32.\n\nI read the introduction, the outline and the proof steps that lead to the group order, and compared them with the older papers. The question is a real one with a clear history. Watrous found a quantum algorithm for the order of solvable groups and asked in 2001 how far it extends to arbitrary finite groups, naming the group order in particular. Le Gall, Nishimura and Thakkar wrote in 2025 that it is unknown how to compute the solvable radical efficiently. I also tested one small lemma by computer in the smallest Suzuki group of the family, and it held there.\n\nIt stays a Candidate because no independent expert has confirmed the argument, and because the authors say openly that they do not claim to understand fully the analysis of the new step, which finds involutions in Suzuki and triality groups. The entry says so too.\n\nEdits: the name and statement now follow the question as Watrous asked it, with the solvable radical as the way to the answer. The result note adds what was known before and what stays open. The AI contribution is set to AI-discovered, because the paper says the argument was found with ChatGPT. The mathematics is untouched. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "Computing the order of an arbitrary black-box group in quantum polynomial time",
+    "shortName": "Black-box group order in quantum polynomial time",
+    "field": "Quantum algorithms; computational group theory",
+    "fieldGroup": "Quantum information & computing",
+    "statement": "A finite group $G$ is given as a black box: elements are encoded by unique $n$-bit strings, generators $g_1,\\dots,g_k$ are supplied, and multiplication and inversion are oracles that a quantum computer can call in superposition. Watrous gave a polynomial-time quantum algorithm for the order $|G|$ when $G$ is solvable, and asked whether there are such algorithms for arbitrary finite groups, naming the group order as the particular problem. Can $|G|$ be computed in quantum polynomial time for every finite black-box group? The missing piece was a generating set for the solvable radical $\\mathrm{Sol}(G)$, the largest solvable normal subgroup of $G$.",
+    "posedBy": "John Watrous, Quantum algorithms for solvable groups (2001), Section 5",
+    "yearPosed": 2001,
+    "ageNote": "The preprint of Watrous's paper is from November 2000. In 2025 Le Gall, Nishimura and Thakkar still described the efficient computation of the solvable radical as unknown.",
+    "solveDate": "2026-12-19",
+    "model": "ChatGPT Astra 6.2, ChatGPT Astra 6.3, Claude Fable 5.2",
+    "modelMaker": "OpenAI; Anthropic",
+    "humanCollaborators": [
+     "Jonas Haferkamp",
+     "Simon Schmidt"
+    ],
+    "aiContribution": "ai-discovered",
+    "aiRole": "From the paper: the argument was found with ChatGPT Astra 6.2 on 10 December 2026 and then went through several rounds of audits and simplifications with Astra 6.2/6.3 and Fable 5.2. The authors chose the problem, motivated by the earlier result that verifying the group order is in QCMA and coQCMA. They wrote the exposition (Sections 1 and 2), and the later sections are mostly AI-generated. They write that they understand the quantum routine and the reduction, but do not claim to understand fully the analysis of the involution-finding algorithm. Hexagon labels the text a mix of human-written and AI-generated, with human understanding of some parts.",
+    "verification": "unreviewed",
+    "resolution": "candidate",
+    "publication": "preprint",
+    "resolutionMethod": "construction",
+    "resultNote": "Theorem 1.1: a quantum algorithm computes generators of $\\mathrm{Sol}(G)$ and the index $[G:\\mathrm{Sol}(G)]$ in polynomial time with high probability. It follows that $|G|$ is computable in time $\\mathrm{poly}(n,k)$, that group membership and non-membership are in BQP, and that the hidden normal subgroup problem is solvable in quantum polynomial time. Corollary 1.6 rules out quantum-secure group-homomorphic public-key encryption when the ciphertext group is finite and uniquely encoded. The step presented as new finds an involution in the Suzuki groups $\\mathrm{Sz}(q)$ and in ${}^3D_4(q)$, $q$ even, in time polynomial in $\\log q$, given oracles for element orders, factoring and discrete logarithms. For many matrix groups the paper credits Babai, Beals and Seress (2009) with earlier quantum algorithms. The general hidden subgroup problem remains open.",
+    "verificationNote": "No independent mathematician has checked this yet. Checked here on 28 December 2026: version 1 on Hexagon, which is moderated but not peer reviewed. I read the introduction, the outline, the case list for involutions (Section 8.1), the statements of Theorems 9.1 and 10.1, and how Section 6 derives the group order. I did not check the proofs in Sections 4, 5 and 7 to 10. The question was compared with Watrous (2001, Section 5), and the claim that the radical was not known to be computable with Le Gall, Nishimura and Thakkar (2025), who say so in their overview. Lemma 9.2 (trace zero exactly when the fourth power is the identity) was tested here by listing all 29,120 elements of Sz(8), and it holds there. That is a check of one small lemma, not of the algorithm. The authors state that they do not claim to understand fully the analysis of the involution-finding algorithm, which is the new step. There is no formal proof, and we found no public expert reaction.",
+    "sourceUrl": "https://hexagonmath.org/2612.04291",
+    "sourceName": "Hexagon",
+    "significance": 32,
+    "significanceNote": "v3: Closest prior work: Watrous (2001) for solvable groups, Ivanyos, Magniez and Santha (2001) when the simple factors are small, and Le Gall, Nishimura and Thakkar (2025), who only verify the order with a classical proof. The addition, if correct, is a proof-free algorithm for every black-box group, through new involution finding in Suzuki and even triality groups. Much of the rest combines known algorithms. Just above Kannan-Tetali-Vempala (30), as it moves a standard example of quantum proofs into BQP, and below Feige's conjecture (35), as many matrix groups were already covered."
+   },
+   "links": [
+    {
+     "label": "Watrous: Quantum algorithms for solvable groups (poses the question, Section 5)",
+     "url": "https://arxiv.org/abs/quant-ph/0011023",
+     "kind": "paper"
+    },
+    {
+     "label": "Le Gall, Nishimura, Thakkar: Group Order is in QCMA (closest prior result)",
+     "url": "https://arxiv.org/abs/2504.05547",
+     "kind": "paper"
+    },
+    {
+     "label": "Ivanyos, Magniez, Santha: hidden normal subgroups, special cases",
+     "url": "https://arxiv.org/abs/quant-ph/0102014",
+     "kind": "paper"
+    },
+    {
+     "label": "Bray, Baarnhielm: Black box recognition of the Suzuki groups (cost grows with q)",
+     "url": "https://arxiv.org/abs/2607.17350",
+     "kind": "paper"
+    }
+   ],
+   "reviewNote": "Candidate, Unreviewed, 32 (v3). Real question (Watrous 2001, Sec. 5). New step is involution finding in Sz(q) and even 3D4(q); authors do not claim to understand its analysis fully. noveltyCheck bounded-complete; Babai-Beals-Seress 2009 Remark 3.6 known only through this paper's citation."
+  },
+  {
+   "slug": "tiling-the-plane-by-a-single-disconnected-polyomino-is-undecidable",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission. Published as a Partial result, Lean-checked, significance 28.\n\nI read the paper and the Lean file that holds all the definitions and headline theorems. The formal statements say what the paper says: no algorithm decides whether one finite, possibly disconnected, polyomino tiles the plane by translations and quarter-turns, or by any larger set of motions. The definitions are the natural ones and no hypothesis is left open. I searched this project and the two projects by the same authors that it builds on, and found no sorry, added axiom or native_decide. I did not rebuild it, and the formal statement is the authors' own, so the tier is Lean-checked.\n\nI agree with your choice of Partial. The table of open cases in the 2025 tromino paper allows disconnected tiles, and that case is now answered. The case most people think of, one connected tile, is still open, and the paper says so.\n\nEdits: the statement is rewritten around the one-tile question and says where it was listed as open. The result note adds the aperiodic polyomino, which the paper calls the first of its kind, and credits the two-tile theorem of Yang and Shen from five days earlier, which this proof adapts. The mathematics is untouched. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "Is it decidable whether a single polyomino tiles the plane? The disconnected case",
+    "shortName": "One-tile tiling problem, disconnected polyomino",
+    "field": "Tilings; computability",
+    "fieldGroup": "Geometry & topology",
+    "statement": "Berger showed in 1966 that no algorithm decides whether a given finite set of tiles can tile the plane. The number of tiles needed for undecidability has since come down to two. Is there an algorithm that decides, for a single given polyomino, whether copies of it tile the plane by translations and rotations, with or without reflections? The question is open for connected tiles, and it was also listed as open when the polyomino may be disconnected, meaning any finite union of unit squares of the grid. With translations alone, the one-tile problem in the plane is decidable.",
+    "posedBy": "MIT-ULB CompGeom Group (2025), Table 2, for possibly disconnected polyominoes",
+    "yearPosed": 2025,
+    "ageNote": "The one-tile question itself is older. Stade (2025) calls it longstanding and cites Goodman-Strauss's Open questions in tiling (2000). Demaine and Langerman repeated in October 2026 that the planar case with one prototile remains open.",
+    "solveDate": "2026-12-21",
+    "model": "GPT 6.3 Astra, Gemini Neon",
+    "modelMaker": "OpenAI; Google",
+    "humanCollaborators": [
+     "Erik D. Demaine",
+     "Stefan Langerman"
+    ],
+    "aiContribution": "ai-co-developed",
+    "aiRole": "From the paper: the authors made heavy use of AI to find, write and formalize the proof, and name GPT 6.3 Astra and Gemini Neon. The arXiv paper is the human half of a hybrid work, with the history, the formal statements and the main ideas. The full technical construction is in a companion article written by a language model, and the authors rest the rigor on the Lean 4 formalization rather than on the text. They do not say which steps came from the models.",
+    "verification": "lean-checked",
+    "resolution": "partial",
+    "publication": "preprint",
+    "resolutionMethod": "construction",
+    "resultNote": "Theorem 1.1: deciding whether one finite, possibly disconnected polyomino tiles is co-RE-complete, hence undecidable, on $\\mathbb Z^2$ with translations and quarter-turns (with or without reflections), and on $\\mathbb R^2$ with all translations and any set of rotations or reflections that includes the quarter-turns. The tile can be taken centrally symmetric. Corollary 1.2: some disconnected polyomino tiles the plane but never periodically, even under all Euclidean motions; the paper calls it the first polyomino of this kind. The proof adapts the two-tile theorem of Yang and Shen (16 December 2026, translations only) so that a quarter-turn takes one tile to the other. The case of a single connected polyomino stays open.",
+    "verificationNote": "No independent mathematician has checked this yet. Checked here on 28 December 2026 at commit 4c6d367; nothing was rebuilt. I read the paper and the whole of OneTile/Abstract.lean, with the definition of co-RE-completeness in lean-wang. A prototile is a finite list of points of $\\mathbb Z^2$; a tiling is a set of placed copies covering each point exactly once, or almost every point of $\\mathbb R^2$ for the solid tile. The headlines tiling_undecidable and central_real_tiling_undecidable say that tileability is not a ComputablePred. This matches Theorem 1.1, with no added hypothesis. The hardness of the source problem, periodic tromino completion, is imported from the authors' project lean-trominoes, not assumed. A search of the 227 Lean files here and the 10,545 in the pinned lean-trominoes and lean-wang found no sorry, axiom, native_decide, implemented_by, unsafe or extern in code; Mathlib was not searched. The repository has an audit script that allows only the three standard axioms, but its automated builds cover the PDFs and website, not the Lean. The formal statement is the authors' own. We found no outside rebuild and no public expert reaction.",
+    "sourceUrl": "https://arxiv.org/abs/2612.35666",
+    "sourceName": "arXiv",
+    "significance": 28,
+    "significanceNote": "v3: Closest prior work: undecidability for two polyominoes, one disconnected (MIT-ULB group, 2025), and for two tiles by translations alone (Yang and Shen, 16 December 2026), whose construction is adapted here. The addition is the step from two tiles to one, the least possible number, plus an aperiodic disconnected polyomino. Above Banks-Martin (25), as it closes the last open case in the authors' table for possibly disconnected tiles. Below Kannan-Tetali-Vempala (30), as the two-tile encoding was at hand and the better known connected case stays open."
+   },
+   "links": [
+    {
+     "label": "Formal statements read: OneTile/Abstract.lean",
+     "url": "https://github.com/slef/one-tile-paper/blob/4c6d3673df9ed64781baec540d0d182cf2df605f/OneTile/Abstract.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean project and build instructions",
+     "url": "https://github.com/slef/one-tile-paper",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "MIT-ULB CompGeom Group: Undecidability of tiling with a tromino (lists the case as open)",
+     "url": "https://arxiv.org/abs/2509.07906",
+     "kind": "paper"
+    },
+    {
+     "label": "Yang, Shen: Undecidability of tiling the plane by translations of two tiles",
+     "url": "https://arxiv.org/abs/2612.28486",
+     "kind": "paper"
+    },
+    {
+     "label": "Demaine, Langerman: Tiling 3D space by a single polycube is undecidable",
+     "url": "https://arxiv.org/abs/2610.12392",
+     "kind": "paper"
+    },
+    {
+     "label": "Stade: Two tiling is undecidable (one tile with matching rules)",
+     "url": "https://arxiv.org/abs/2506.11628",
+     "kind": "paper"
+    },
+    {
+     "label": "Related entry: the periodic tiling conjecture in dimension three",
+     "url": "https://vibemathed.com/problem/periodic-tiling-conjecture-dimension-three",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Partial, Lean-checked, 28 (v3). Disconnected case was listed as open (arXiv 2509.07906, Table 2) and is fully answered; the connected case stays open. Lean statements faithful, search clean incl. both upstream projects, not rebuilt. Adapts Yang-Shen of 16 December. noveltyCheck bounded-complete."
+  },
+  {
+   "slug": "the-critical-activity-of-the-lattice-hard-core-model-hadas-peled-conjecture",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission. Published as a Candidate, Unreviewed, significance 28.\n\nI read the statement, introduction, AI statement and proof strategy of the paper, and the introduction of the Hadas-Peled paper that poses the question. The conjecture is Conjecture 1.2 there, with the same definition of the upper critical activity. Theorem 1.1 together with Weitz's uniqueness bound gives it exactly as posed. I did not check the detailed proofs, there is no formal proof, and I found no public expert reaction yet, so the entry stays a Candidate.\n\nEdits: the statement now defines the critical activity and says which half was already known. The result note adds what stays open, namely explicit dimensions and whether there is a single transition point in each dimension. The AI role now also records that much of the detailed writing in this version is AI-generated, as the author says. The two earlier papers on the question are linked. The mathematics is untouched.\n\nThe score follows our new basis, which measures what a result adds beyond the known literature. Here that is removing the logarithm and finding the exact constant. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "The critical activity of the lattice hard-core model in high dimension (Hadas-Peled conjecture)",
+    "shortName": "Hadas-Peled conjecture (hard-core model)",
+    "field": "Probability; statistical mechanics",
+    "fieldGroup": "Probability & statistics",
+    "statement": "In the hard-core model on $\\mathbb{Z}^d$ at activity (fugacity) $\\lambda>0$, a random independent set $I$ of the lattice is weighted by $\\lambda^{|I|}$. Let $\\lambda_c^+(d)$ be the supremum of the activities at which the model has a unique Gibbs measure, so that every larger activity gives at least two. Weitz's uniqueness theorem gives $\\lambda_c^+(d)\\ge(1+o(1))\\,e/(2d)$. Hadas and Peled conjectured that this is the truth: $\\lambda_c^+(d)\\sim e/(2d)$ as $d\\to\\infty$. Is it?",
+    "posedBy": "Daniel Hadas and Ron Peled, Conjecture 1.2 of On the critical fugacity of the hard-core model on regular bipartite graphs (arXiv:2603.27144, 2026)",
+    "yearPosed": 2026,
+    "solveDate": "2026-12-22",
+    "model": "ChatGPT (versions not stated)",
+    "modelMaker": "OpenAI",
+    "humanCollaborators": [
+     "Peter Keevash"
+    ],
+    "aiRole": "From the paper: the results were found in a collaboration, started in June 2026, between the author and various versions of ChatGPT, to which both contributed significant ideas. The author then simplified the proof and improved its exposition; the mathematical choices and the organisation of the high-level exposition are the author's. Much of the detailed writing in this version is AI-generated, and the author intends to replace it by human exposition in a later version.",
+    "aiContribution": "ai-co-developed",
+    "verification": "unreviewed",
+    "resolution": "candidate",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "resultNote": "Theorem 1.1: for every $\\varepsilon>0$ there is $d_0(\\varepsilon)$ such that for all $d\\ge d_0(\\varepsilon)$ and all $\\lambda\\ge(e/2+\\varepsilon)/d$ the hard-core model on $\\mathbb{Z}^d$ has at least two Gibbs measures. With Weitz's uniqueness bound this gives $\\lim_{d\\to\\infty}2d\\,\\lambda_c^+(d)=e$, the conjecture as posed. The proof treats activities up to $C\\log d/d$ and uses the theorem of Hadas and Peled above that. $d_0(\\varepsilon)$ is not explicit, and the result says nothing about a fixed dimension. Whether uniqueness and coexistence are separated by a single critical activity in each dimension also stays open.",
+    "verificationNote": "No independent mathematician has checked this yet. Read here on 28 December 2026: the statement, introduction, AI statement and proof strategy (Sections 1 and 2) of arXiv 2612.37337v1, and the introduction of the Hadas-Peled paper. The conjecture, the definition of the upper critical activity and the known bounds match. We followed how Theorem 1.1 and Weitz's bound give the limit, and rechecked by hand the curvature condition in the strategy section that produces the constant $e/2$. The detailed proofs in Parts I and II were not checked. The result depends on Hadas and Peled's Theorem 1.1, itself a 2026 preprint. There is no formal proof. The author is Peter Keevash, University of Oxford. We found no public reaction from other experts.",
+    "ageNote": "The conjecture is from March 2026. The question behind it, how fast the critical activity decays with dimension, goes back at least to Galvin and Kahn (2004), who first proved that it tends to zero. Peled and Samotij improved their bound in a 2014 paper.",
+    "sourceUrl": "https://arxiv.org/abs/2612.37337",
+    "sourceName": "arXiv",
+    "significance": 28,
+    "significanceNote": "v3: The closest prior work is Hadas and Peled (March 2026), who proved coexistence above a constant times log d over d and conjectured the sharp value. Weitz's uniqueness theorem already gave the matching lower bound. The addition is the upper bound without the logarithm and with the exact constant e/2, which settles the leading-order asymptotics of a model studied since Dobrushin. Placed above Banks-Martin (25), since it closes a line of work running from Galvin and Kahn, and just below Kannan-Tetali-Vempala (30), a more widely cited conjecture. Conditional on the proof being correct."
+   },
+   "links": [
+    {
+     "label": "Hadas and Peled: the paper that poses the conjecture (Conjecture 1.2)",
+     "url": "https://arxiv.org/abs/2603.27144",
+     "kind": "paper"
+    },
+    {
+     "label": "Peled and Samotij: Odd cutsets and the hard-core model on Z^d (earlier bound)",
+     "url": "https://arxiv.org/abs/1106.3594",
+     "kind": "paper"
+    }
+   ],
+   "reviewNote": "Candidate, unreviewed, 28 (v3). Conjecture 1.2 of arXiv 2603.27144 checked in its source; theorem plus Weitz gives it exactly. AI disclosure in the paper. noveltyCheck: bounded-complete; closest prior is Hadas-Peled Theorem 1.1 (C log d/d)."
+  },
+  {
+   "slug": "the-critical-connectivity-of-kuramoto-networks",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission, and for pointing to the concurrent proof. Published as a Candidate, Lean-checked, significance 22.\n\nI read the main text of the paper and the Lean headlines with their definitions. The theorem critical_connectivity_eq says that the critical connectivity, defined as in the question, equals the algebraic number in the paper, with no added hypothesis. Part (b), convergence from almost every starting state, assumes Lojasiewicz's gradient inequality, a classical theorem that Mathlib does not yet have. The 381 Lean files in the repository are free of sorry, axiom and native_decide. The other 118,750 modules are generated data on Zenodo. I did not open those and did not rebuild anything.\n\nTing-Chun Huang's independent proof is named in the result note and linked. Its Lean statement says the same thing in its own definitions, and its public build passed. Both papers reached arXiv on 16 December and Huang's public build runs start on 13 December, so the entry says that this may not be the first proof.\n\nEdits: the question is credited to Taylor, who asked for the smallest such constant in 2012, and to Ling, Xu and Bandeira. The statement now defines connectivity and stability, and the result note separates what is new, the upper bound, from the lower bound that O'Keeffe proved in October. The Lean link moved from the verification note to the links. The mathematics is untouched.\n\nThe score follows our new basis, which measures what a result adds beyond the known literature. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "The critical connectivity of Kuramoto networks",
+    "shortName": "Critical connectivity of Kuramoto networks",
+    "field": "Dynamical systems; synchronization on graphs",
+    "fieldGroup": "Analysis",
+    "statement": "Identical Kuramoto oscillators on a finite simple graph $G$ with $n$ vertices follow $\\dot\\theta_j=\\sum_{k\\sim j}\\sin(\\theta_k-\\theta_j)$, the gradient flow of $V(\\theta)=\\sum_{j\\sim k,\\,j<k}(1-\\cos(\\theta_j-\\theta_k))$. The connectivity of $G$ is its minimum degree divided by $n-1$. What is the critical connectivity $\\mu_c$, the smallest value such that in every graph of larger connectivity the only stable states (local minima of $V$) are the synchronous ones, with all phases equal?",
+    "posedBy": "Richard Taylor (J. Phys. A, 2012), who asked for the smallest such constant; also Ling, Xu and Bandeira, Open Problem 3.2 (2019)",
+    "yearPosed": 2012,
+    "solveDate": "2026-12-16",
+    "model": "Claude Opus, Claude Fable, GPT-6.1 Sol, GPT-6.2 Astra, GPT-6.3 Astra",
+    "modelMaker": "OpenAI; Anthropic",
+    "humanCollaborators": [
+     "Kevin P. O'Keeffe"
+    ],
+    "aiRole": "From the paper: AI agents, Claude Opus and Claude Fable (Anthropic) and GPT-6.1 Sol, GPT-6.2 Astra and GPT-6.3 Astra (OpenAI Codex), directed by the author, did much of the work. They developed the certificate families, wrote the generators and checkers, found the certificates, wrote the Lean formalization of the statement and front end, audited one another's work and drafted the manuscript. The author chose the problem, set the standard of evidence, decided which results to trust, edited the text and takes full responsibility for the content.",
+    "aiContribution": "ai-co-developed",
+    "verification": "lean-checked",
+    "resolution": "candidate",
+    "publication": "preprint",
+    "resolutionMethod": "computation",
+    "resultNote": "Theorem 1: $\\mu_c=\\mu_0=\\frac{4+2q}{7+q}=0.6929077\\ldots$, where $q=0.65056\\ldots$ is the positive root of $9q^8+72q^7+288q^6+448q^5+470q^4+88q^3-208q^2-128q-15$. If the minimum degree is at least $\\mu_0(n-1)$, then (a) every local minimum of $V$ is synchronous, and (b) almost every initial condition converges to synchrony. New here is the upper bound: O'Keeffe had proved $\\mu_c\\ge\\mu_0$ and conjectured equality in October 2026. The answer is not the $3/4$ conjectured in 2020. Ting-Chun Huang proved the same two results independently by a different method, with OpenAI Codex. Both papers reached arXiv on 16 December, and the public checks of Huang's Lean proof of (a) date from 13 December, so this may not be the first proof. The Lean proof of (b) assumes Lojasiewicz's gradient inequality, a classical theorem.",
+    "verificationNote": "No independent mathematician has confirmed the proof on record yet. Read here on 28 December 2026: the paper's main text and AI statement (v2) and the Lean statements at commit 104d932. critical_connectivity_eq says muC = mu0, where muC is the infimum of the $\\mu$ such that on every finite simple graph with minimum degree at least $\\mu(n-1)$ every local minimum of the energy is synchronous modulo $2\\pi$. This is the question as posed, with no added hypothesis. almost_global_sync is part (b), with Lojasiewicz's inequality as an open hypothesis. The 381 Lean files in the repository contain no sorry, axiom or native_decide. The other 118,750 modules are generated certificate data on Zenodo, which we did not open. The author reports a full build with the three standard axioms; there is no public build run, and nothing was rebuilt here. Huang's separate Lean proof states the same theorem with its own definitions. It has no sorry outside its statement file, and its public GitHub build passed on 24 December. Steven Strogatz, who has worked on the problem, publicly described the number as determined, but we found no statement that he checked the proofs.",
+    "ageNote": "Taylor's 2012 paper placed the constant between 0.6809 and 0.9395. The upper bound was lowered to 3/4 in 2021 (Kassabov, Strogatz and Townsend), and in 2026 to just below 3/4 (Lepsveridze and Zhang) and to 0.717 (O'Keeffe). Ivan Besevic claimed 0.699 on 8 December 2026.",
+    "sourceUrl": "https://arxiv.org/abs/2612.25900",
+    "sourceName": "arXiv",
+    "significance": 22,
+    "significanceNote": "v3: The closest prior work is O'Keeffe's own: the lower bound 0.6929 with the conjecture that it is sharp (October 2026) and the upper bound 0.717, which Besevic claimed to lower to 0.699. The addition is the matching upper bound, for stable states and for almost every starting state, so the constant asked for since 2012 is known exactly. Placed just above the Oddtown question (20), as a named constant with a long line of bounds, and below Banks-Martin (25), since the value was already conjectured and the remaining gap was small. Conditional on correctness."
+   },
+   "links": [
+    {
+     "label": "Ting-Chun Huang: independent proof of the same theorem, with OpenAI Codex",
+     "url": "https://arxiv.org/abs/2612.29420",
+     "kind": "paper"
+    },
+    {
+     "label": "Lean statement read: Defs.lean (energy, synchrony, connectivity, muC)",
+     "url": "https://github.com/Khev/kuramoto-mu0-lean/blob/104d932afd6ac0a0794edfb2eb1cc6d6bc0c17e3/Kuramoto/Defs.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean headline read: Final.lean (critical_connectivity_eq)",
+     "url": "https://github.com/Khev/kuramoto-mu0-lean/blob/104d932afd6ac0a0794edfb2eb1cc6d6bc0c17e3/Final.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean headline read: FinalB.lean (almost_global_sync)",
+     "url": "https://github.com/Khev/kuramoto-mu0-lean/blob/104d932afd6ac0a0794edfb2eb1cc6d6bc0c17e3/FinalB.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "O'Keeffe's Lean project and build instructions",
+     "url": "https://github.com/Khev/kuramoto-mu0-lean",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Zenodo: generated Lean modules and certificate data",
+     "url": "https://doi.org/10.5281/zenodo.25394202",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Huang's Lean statement read: Challenge.lean",
+     "url": "https://github.com/tch-netizen/kuramoto-critical-connectivity/blob/5ad5249d71eeb5bbe9ecb360f09068fef3fb0c55/Challenge.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Huang's Lean project, with public build runs",
+     "url": "https://github.com/tch-netizen/kuramoto-critical-connectivity",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "O'Keeffe: Beyond 11/16 (the lower bound and the conjectured value)",
+     "url": "https://arxiv.org/abs/2610.21271",
+     "kind": "paper"
+    },
+    {
+     "label": "O'Keeffe: Below 3/4 (upper bound 0.717)",
+     "url": "https://arxiv.org/abs/2611.40684",
+     "kind": "paper"
+    },
+    {
+     "label": "Besevic: upper bound 0.699 (Hexagon, 8 December 2026)",
+     "url": "https://hexagonmath.org/2612.00800",
+     "kind": "paper"
+    },
+    {
+     "label": "Lepsveridze and Zhang: Graphs with connectivity 3/4 - epsilon are globally synchronizing",
+     "url": "https://arxiv.org/abs/2608.20010",
+     "kind": "paper"
+    },
+    {
+     "label": "Kassabov, Strogatz and Townsend: Sufficiently dense Kuramoto networks are globally synchronizing",
+     "url": "https://arxiv.org/abs/2105.11406",
+     "kind": "paper"
+    },
+    {
+     "label": "Taylor: the paper that asks for the smallest constant",
+     "url": "https://arxiv.org/abs/1109.4451",
+     "kind": "paper"
+    }
+   ],
+   "reviewNote": "Candidate, Lean-checked, 22 (v3). Headline muC = mu0 read with definitions, faithful, no hypothesis; part (b) assumes Lojasiewicz. Concurrent independent Lean proof by Huang (Codex), CI green. 118,750 generated modules on Zenodo not opened. noveltyCheck: bounded-complete."
+  },
+  {
+   "slug": "the-infinitesimal-generator-of-the-kpz-fixed-point",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission, and for pointing out that the result covers the stationary slope only.\n\nPublished as a Partial result, Unreviewed, significance 28.\n\nI read the introduction, the AI declaration and the main statements of the paper. You were right about the status. The question is about the KPZ fixed point as a whole, and the paper says that it addresses the corresponding question for the stationary slope, so Partial fits. I did not check the long estimates behind the theorems, there is no formal proof, and I know of no independent check, so the tier is Unreviewed.\n\nQuastel's 2026 lecture could not be opened from here, but I found the same question in Daniel Remenik's survey for the 2022 congress, which says that the known description leaves open whether the KPZ fixed point satisfies some sort of stochastic equation. The entry therefore gives 2022 as the year and names both authors.\n\nOther edits: the statement now explains the problem before asking the question, and the result note defines its terms and includes Corollary 4.18, which describes the domain of the generator without using the process itself. The entry is moved to Probability, the AI role is written out from the paper's own declaration, and the public AI-generated drafts that the paper builds on are linked. The paper does not name its models, and the entry says so.\n\nThe score follows our new basis, which measures what a result adds beyond the known literature. The mathematics is untouched. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "The infinitesimal generator of the KPZ fixed point, for the stationary slope",
+    "shortName": "Generator of the KPZ fixed point (stationary slope)",
+    "field": "KPZ universality; singular stochastic PDEs",
+    "fieldGroup": "Probability & statistics",
+    "statement": "The KPZ fixed point is the Markov process on height profiles $h_t(x)$ expected to be the universal scaling limit of one-dimensional random growth. Matetski, Quastel and Remenik constructed it through explicit formulas for its transition probabilities, and it also has a variational description. Does it satisfy a stochastic equation of its own? Formally its slope $u=\\partial_x h$ should solve the inviscid Burgers equation $\\partial_t u=\\partial_x(u^2)$, but it is not the entropy solution, since spatial white noise is invariant for it. So one asks in which sense the equation holds, what the infinitesimal generator is, and which extra condition singles out the KPZ fixed point among all weak solutions.",
+    "posedBy": "Daniel Remenik (ICM 2022 survey); asked again by Jeremy Quastel (ICM 2026 lecture, Section 6, as cited in the paper)",
+    "yearPosed": 2022,
+    "ageNote": "The year is that of Remenik's survey (arXiv 2205.01433, Section 5), which says that the known description leaves open whether the KPZ fixed point satisfies some sort of stochastic equation. Matetski, Quastel and Remenik had already doubted in the introduction of their construction paper that weak solutions could have a meaning here.",
+    "solveDate": "2026-12-23",
+    "model": "Large language models (not named in the paper)",
+    "modelMaker": "Unknown",
+    "humanCollaborators": [
+     "Lukas Gräfner",
+     "Massimiliano Gubinelli",
+     "Nicolas Perkowski"
+    ],
+    "aiRole": "From the paper: artificial intelligence played a central role. The key mathematical ideas originated in AI-generated research drafts that Gubinelli made public on 17 December 2026, or emerged in later dialogue with several large language models. The comparison of viscosities and the order argument behind the one-sided condition come from those drafts. The models also produced proofs of the nonuniqueness result, the strict and anomalous dissipation, the energy estimate for the quadratic current and the short-time asymptotics, and drafted substantial portions of the text. Perkowski had planned the uniform estimates, the selection principle and the notion of energy solution before any model was used. The authors write that they checked and revised the arguments. The paper names no model; the commits that added the drafts to the math-well repository credit Claude Fable 5.2 as co-author.",
+    "aiContribution": "ai-co-developed",
+    "verification": "unreviewed",
+    "resolution": "partial",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "resultNote": "All results concern the stationary slope $u$, with white noise $\\mu$ as its law at every time. Let $G$ be the formal inviscid Burgers operator, $L$ the generator on $L^2(\\mu)$ and $R_\\lambda$ its resolvent. Theorem 4.7: $L$ is the closure of $G$ on $R_\\lambda\\mathcal C$, where $\\mathcal C$ is the space of bounded smooth cylinder functions. Corollary 4.18 describes a domain without using the process: $L$ is the closure of $G$ on the observables that satisfy a one-sided bounded-variation condition and have $GF\\in L^2(\\mu)$. Regularity alone does not suffice, since the weak resolvent equation has nonzero solutions with zero right-hand side (Proposition 4.8). Theorem 5.3: a weak solution with a bounded-variation bound has the law of $u$ exactly when its viscosity defect vanishes, and the one-sided condition implies this (Corollary 5.4). General initial data, and an equation with an explicit driving noise, are not covered.",
+    "verificationNote": "No independent check is known. Read here on 28 December 2026: the introduction, the AI declaration and the statements of Theorems 4.7, 4.13 and 5.3 and Corollaries 4.18 and 5.4 in arXiv 2612.39570v1, with the short proofs that derive them from the earlier estimates. We did not check the estimates behind them in Sections 3 and 4 or the appendix, and there is no formal proof. The authors, who are experts in this area, say that they checked and revised the arguments, but an author's own check does not count as an independent one. The identification of the limit with the KPZ fixed point relies on a convergence theorem of Wu. The question was compared with Remenik's 2022 survey, which states it as open. Quastel's 2026 lecture could not be opened here, so its wording is known to us only through the paper. The entry is Partial because the question is about the KPZ fixed point as a whole and the paper, in its own words, addresses the corresponding question for the stationary slope.",
+    "sourceUrl": "https://arxiv.org/abs/2612.39570",
+    "sourceName": "arXiv",
+    "significance": 28,
+    "significanceNote": "v3: The closest prior work is the construction by Matetski, Quastel and Remenik, which gives transition probabilities but no equation, and the generator of the stochastic Burgers equation at positive viscosity by Gubinelli and Perkowski (2020). The addition is the generator at zero viscosity and a condition that selects the right weak solution, for the stationary slope only. Level with the Gardner transition entry (28), below Talagrand's critical overlap conjecture (30) and far below KPZ universality for planar first-passage percolation (65). Conditional on the proof being correct."
+   },
+   "links": [
+    {
+     "label": "AI-generated research drafts the paper builds on (math-well repository, Gubinelli)",
+     "url": "https://github.com/mgubi/math-well/tree/main/kpz-fixed-point",
+     "kind": "other"
+    },
+    {
+     "label": "Remenik's ICM 2022 survey, Section 5: asks whether the KPZ fixed point satisfies a stochastic equation",
+     "url": "https://arxiv.org/abs/2205.01433",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Matetski, Quastel and Remenik: The KPZ fixed point",
+     "url": "https://arxiv.org/abs/1701.00018",
+     "kind": "paper"
+    },
+    {
+     "label": "Related entry: KPZ universality for planar first-passage percolation",
+     "url": "https://vibemathed.com/problem/the-kpz-universality-problem-for-planar-first-passage-percolation",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "v3, noveltyCheck bounded-complete. Partial, Unreviewed. Open question confirmed in Remenik arXiv 2205.01433 Sec. 5; Quastel ICM 2026 not accessible (SIAM 403). AI disclosure explicit, no model named. Proof estimates not checked."
+  },
+  {
+   "slug": "spin-glass-phase-in-long-range-ising-spin-glasses",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission, and for the two references in your note. They turned out to matter.\n\nPublished as a Candidate, Unreviewed, significance 32.\n\nI read the paper in full, including the proof of the main theorem and of the lemma on negative overlaps, and found no error. That is a reading by an AI reviewer and not an expert check, so the tier stays Unreviewed, and the result stays a Candidate until an independent mathematician confirms it.\n\nThe question was clearly open. A survey by Yan Ru Pei from November 2026 records that, away from the Nishimori line, nothing had been proved at low temperature for the long-range chain. Your two references show that the one-dimensional case was proved a few days earlier, by Chan Tin Ping on 20 December and by Silvio Franz on 22 December. The entry says so and links both. What this paper adds beyond them is every dimension from two upwards.\n\nOther edits: the statement now defines the model and the range of the exponent, and says what a spin-glass phase means here. The question is credited to Kotliar, Anderson and Stein, who predicted the phase in one dimension in 1983. The result note also mentions Panchenko's question from 2007, which the key lemma answers, and says what remains open, above all the nearest-neighbour model.\n\nThe score follows our new basis, which measures what a result adds beyond the known literature. The mathematics is untouched. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "Existence of a spin-glass phase in long-range Ising spin glasses on $\\mathbb{Z}^d$, for $d<\\alpha<2d$",
+    "shortName": "Spin-glass phase, long-range Ising spin glasses",
+    "field": "Spin glass theory; long-range models",
+    "fieldGroup": "Mathematical physics",
+    "statement": "Place Ising spins $\\sigma_x=\\pm1$ on $\\mathbb Z^d$ and let every pair interact through an independent Gaussian coupling $J_{xy}$ with mean zero and variance $|x-y|^{-\\alpha}$. For $d<\\alpha<2d$, does the model have a spin-glass phase at positive temperature without an external field? Precisely, let $Q_L$ be the overlap of two independent samples with the same couplings in a box of side $L$. Is $\\liminf_{L\\to\\infty}\\mathbb E\\langle Q_L^2\\rangle>0$ at all sufficiently low temperatures?",
+    "posedBy": "Predicted by Gabriel Kotliar, Philip W. Anderson and Daniel L. Stein (1983) in one dimension; the case of general d is the standard extension",
+    "yearPosed": 1983,
+    "ageNote": "Yan Ru Pei's survey of November 2026 records that for the one-dimensional chain, away from the Nishimori line, nothing was proved at low temperature for exponents between 1 and 2.",
+    "solveDate": "2026-12-24",
+    "model": "GPT-6.3 Astra",
+    "modelMaker": "OpenAI",
+    "humanCollaborators": [
+     "Manaka Okuyama",
+     "Masayuki Ohzeki"
+    ],
+    "aiRole": "From the paper: the authors made extensive use of GPT-6.3 Astra as a research assistant for the analytical calculations. They formulated the questions, developed a detailed strategy and specified the calculations. Under their detailed instructions the model was used primarily for analytical derivations, including the adaptation of Dyson's argument to this model. The authors write that they independently examined and verified each step, had the model revise calculations where they found errors, and take full responsibility for the content.",
+    "aiContribution": "ai-assisted",
+    "verification": "unreviewed",
+    "resolution": "candidate",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "resultNote": "Theorem 1: for every $d\\ge1$ and every $\\alpha\\in(d,2d)$ there is a finite $\\beta_0(d,\\alpha)$ such that the model has long-range spin-glass order for all inverse temperatures $\\beta\\ge\\beta_0$. In fact $\\mathbb E\\langle Q_L^2\\rangle\\to1$ as $\\beta\\to\\infty$, uniformly in $L$. The key lemma says that one linear Gaussian perturbation makes negative overlaps rare, uniformly in the dimension, which also answers a question of Panchenko (2007). The case $\\alpha\\ge2d$, the nearest-neighbour model and the choice between the droplet and replica-symmetry-breaking pictures stay open. Two AI-produced papers on Hexagon proved the case $d=1$ a few days earlier: Chan Tin Ping (20 December), with the same kind of lemma and choice of scales, and Silvio Franz (22 December), by a different route that also treats a random field. This paper cites neither. Its new part beyond them is every dimension $d\\ge2$.",
+    "verificationNote": "No independent mathematician has checked this yet. Read here on 28 December 2026: arXiv 2612.40486v1 in full, including the proof of Theorem 1 and of its key Lemma 2. The AI reviewer followed the steps and constants and found no error, but this is not an expert check and does not raise the tier. The paper has no formal proof. Two separate works support parts of it. Chan Tin Ping's paper proves the case d = 1 and a version of the key lemma, and we read those two Lean statements: they say what the paper says, and the project's log lists only the three standard axioms. They were not rebuilt here and do not cover d at least 2. Silvio Franz, a physicist in the field, proves d = 1 by another method and reports a Lean proof, which we did not read. His paper says that the present result overlaps with his in one dimension, but it does not claim to have checked this one. We found no public objection.",
+    "sourceUrl": "https://arxiv.org/abs/2612.40486",
+    "sourceName": "arXiv",
+    "significance": 32,
+    "significanceNote": "v3: Before December 2026 order was proved only on the Nishimori line in one dimension (Okuyama and Ohzeki); for centred couplings nothing was known at low temperature. This gives a low-temperature phase in every dimension for the full predicted range. The one-dimensional case was proved days earlier by Chan and by Franz, treated here as concurrent work. Level with the Mezard-Parisi formula for diluted spin glasses (32), below full replica symmetry breaking in the Sherrington-Kirkpatrick model (35). The nearest-neighbour case stays open. Conditional on correctness."
+   },
+   "links": [
+    {
+     "label": "Chan Tin Ping: the one-dimensional case, with a Lean proof (Hexagon, 20 December 2026)",
+     "url": "https://hexagonmath.org/2612.04728",
+     "kind": "independent"
+    },
+    {
+     "label": "Silvio Franz: the one-dimensional case, also in a random field (Hexagon, 22 December 2026)",
+     "url": "https://hexagonmath.org/2612.05992",
+     "kind": "independent"
+    },
+    {
+     "label": "Lean statement read: overlap order for the one-dimensional chain (Chan)",
+     "url": "https://github.com/ChanTinPing/QRS/blob/b094e0aa2f20115b3b416acfb4daa7f3ff7c385d/lean/lean-4.34.1/proofs/spin-glass/GaussianOrder.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean statement read: bound on negative overlaps under one Gaussian field (Chan)",
+     "url": "https://github.com/ChanTinPing/QRS/blob/b094e0aa2f20115b3b416acfb4daa7f3ff7c385d/lean/lean-4.34.1/proofs/spin-glass/BorelTilt.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Yan Ru Pei's survey, November 2026: what was proved about long-range chains (Section 12.6)",
+     "url": "https://zenodo.org/records/24061129",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Panchenko (2007): the question on a linear Gaussian perturbation, General remarks (i)",
+     "url": "https://arxiv.org/abs/0708.2453",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Okuyama and Ohzeki: the earlier result on the Nishimori line in one dimension",
+     "url": "https://arxiv.org/abs/2604.07130",
+     "kind": "paper"
+    },
+    {
+     "label": "Related entry: the Mezard-Parisi formula for diluted spin glasses",
+     "url": "https://vibemathed.com/problem/mezard-parisi-formula-diluted-spin-glasses",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "v3, noveltyCheck bounded-complete. Candidate, Unreviewed. Full proof read, no error found (AI reading). d=1 proved earlier by Chan (20 Dec, same lemma and scale choice, Lean) and Franz (22 Dec); residual is d>=2. Treated as concurrent. Openness confirmed in Pei's Nov 2026 survey, Sec. 12.6."
+  },
+  {
+   "slug": "uniform-approximate-equilibrium-payoff-for-every-finite-stochastic-game",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission. Published as a Candidate at the Lean-checked tier, significance 60. This is one of the central questions of game theory.\n\nI read the Lean statement in Yannik Ole Schiffner's public repository. It is the real problem: any finite number of players, finitely many states and actions, simultaneous moves, public states and actions, and no other hypothesis. The payoff is fixed before the tolerance, and one strategy profile works from every starting state for all long averages and all small discount rates. A search of the Lean files found no sorry and no added axiom. I did not rebuild it.\n\nOthers have done so. Bo Cowgill's project and Elazar Gershuni each rebuilt the proof and matched it to a formal statement of the problem written before the proof appeared. The second Lean proof you mention, by Jamn11, is linked too. We found no mathematician on record as having refereed the written argument, so by the site's rule for famous problems it stays a Candidate for now.\n\nEdits: the solve date is 12 December, when the paper's first version and the Lean proof became public; the wording follows Solan's 1999 lecture; and Zihang Yin's paper is described as a related, broader kind of result, not as a check of this one. Of the paper itself I read the abstract and the AI statement, not the proof, and the entry says that. The mathematics is untouched. If anything reads wrongly, or you know of an expert's public comment, please tell us.",
+   "edits": {
+    "name": "Does every finite stochastic game have a uniform equilibrium payoff?",
+    "shortName": "Uniform equilibrium in stochastic games",
+    "field": "Stochastic games; game theory",
+    "fieldGroup": "Probability & statistics",
+    "statement": "In a finite stochastic game, $n$ players move simultaneously at each stage; the current state and the actions determine the stage payoffs and the distribution of the next state, and everyone observes states and actions. A payoff vector $v$ is a uniform equilibrium payoff if for every $\\varepsilon>0$ there are a strategy profile and a horizon $N$ such that, in the average of the first $T$ stage payoffs for every $T\\ge N$, the profile pays each player within $\\varepsilon$ of $v$ and no player can gain more than $\\varepsilon$ by deviating. Does every $n$-player stochastic game with finite state and action spaces admit a uniform equilibrium payoff?",
+    "posedBy": "Stated by Eilon Solan, Uniform Equilibrium: More Than Two Players (lecture notes, 30 July 1999)",
+    "yearPosed": 1999,
+    "ageNote": "The question is older than this 1999 statement. Known before: zero-sum games (Mertens and Neyman 1981), two players (Vieille 2000), three-player absorbing games (Solan 1999). A claimed counterexample to a related question (Simon, arXiv 2310.04217) was withdrawn in 2023. Neyman still called it a foundational open problem on 31 October 2026.",
+    "solveType": "proved",
+    "solveDate": "2026-12-12",
+    "model": "AI systems, not named in the paper",
+    "modelMaker": "Not stated",
+    "humanCollaborators": [
+     "Yannik Ole Schiffner"
+    ],
+    "aiContribution": "ai-discovered",
+    "aiRole": "From the paper: \"We chose the problem, directed the work and set the rules for checking it. AI systems helped find and check the proof and helped write the Lean formalization, the verification scripts and the text.\" No model is named there or in the public Lean repository. In a public discussion (23 December 2026) the author describes having proof steps checked with AI and adds that this is not a human review. The separate Lean proof by Jamn11 was, by its README, generated with GPT-6.3 Astra.",
+    "verification": "lean-checked",
+    "resolution": "candidate",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "resultNote": "Every finite stochastic game with public states and actions, for any number of players, has a payoff vector $v(s)$ for each initial state $s$ such that for every $\\varepsilon>0$ one behavior profile works from every initial state: payoffs are within $\\varepsilon$ of $v(s)$ and no deviation gains more than $\\varepsilon$, both in all long enough averages and for all small enough discount rates. The profile may depend on $\\varepsilon$. No subgame perfection, memory bound or algorithm is claimed. A second Lean proof of the averages statement was posted by the GitHub user Jamn11 on 13 December. Zihang Yin (arXiv 2612.40161) proves existence of approximate equilibria for bounded Borel payoffs, drawing on Schiffner; that is a different notion, not a check of this proof.",
+    "verificationNote": "No independent mathematician is on record as having refereed the written proof, but two outside projects have rebuilt the Lean proof. Bo Cowgill's project (17 December 2026): \"We independently rebuilt the proof, verified the exact Formal Conjectures statement in Lean, and checked the exported proofs in Nanoda.\" Elazar Gershuni's repository (audit of 13 December): \"The formal proof establishes existence for the general finite game with perfect public monitoring.\" The Formal Conjectures statement (issue 7957, pull request 7964, not merged) dates from 13 November, before the proof. Checked here on 28 December 2026; nothing was rebuilt. Statement.lean was read in full: finite players and states, finite nonempty action sets that may depend on state and player, any transition probabilities, rewards bounded by 1 (no loss, by scaling), independent randomization given the public history, all behavior deviations, the target fixed before the tolerance. That is the posed problem for every n. A search of its 245 Lean files found no sorry, added axiom, native_decide or unsafe code; its public build passed on 24 December. The statement of Jamn11's separate proof was read too and says the same for averages; its author had not reviewed it. Of the paper itself, only the abstract and the AI statement were read, not the proof.",
+    "sourceUrl": "https://zenodo.org/records/25498111",
+    "sourceName": "Zenodo",
+    "significance": 60,
+    "significanceNote": "v3: Closest prior work: Mertens and Neyman (1981) for zero-sum games, Vieille (2000) for two players and Solan (1999) for three-player absorbing games. The addition is existence for every number of players and every finite game, the whole remaining question, which Neyman still called a foundational open problem in October 2026. Placed above polynomial-time simple stochastic games (55) and the values of concurrent stochastic games (50), and below Smale's ninth problem on linear programming (68)."
+   },
+   "links": [
+    {
+     "label": "Lean statement read: Statement.lean (pinned commit d647764)",
+     "url": "https://github.com/yannikoleschiffner-afk/uniform-equilibrium-lean/blob/d6477649313542ebe722899ced3696ddeeeffc1b/uniform-equilibrium/Statement.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean formalization by Yannik Ole Schiffner (GitHub)",
+     "url": "https://github.com/yannikoleschiffner-afk/uniform-equilibrium-lean",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Lean archive on Zenodo, version 1 of 12 December 2026",
+     "url": "https://zenodo.org/records/25130585",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Independent rebuild against the Formal Conjectures statement (Bo Cowgill's project)",
+     "url": "https://github.com/bocowgill-collaborations/uniform-nash-payoff-existence-in-finite-stochastic-games/blob/main/verification/fc7957/README.md",
+     "kind": "independent"
+    },
+    {
+     "label": "Independent audit and Lean comparison (Elazar Gershuni)",
+     "url": "https://github.com/elazarg/UniformEquilibrium/blob/main/docs/audits/SCHIFFNER_UNIFORM_EQUILIBRIUM.md",
+     "kind": "independent"
+    },
+    {
+     "label": "Formal Conjectures issue 7957: the question, posted 13 November 2026",
+     "url": "https://github.com/google-deepmind/formal-conjectures/issues/7957",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Separate Lean proof by Jamn11 (13 December 2026)",
+     "url": "https://github.com/Jamn11/stochastic-games",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Zihang Yin: approximate equilibria in multiplayer Blackwell games (arXiv 2612.40161)",
+     "url": "https://arxiv.org/abs/2612.40161",
+     "kind": "paper"
+    },
+    {
+     "label": "Eilon Solan's 1999 lecture stating the problem",
+     "url": "https://www.math.tau.ac.il/~eilons/natoasi4.pdf",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Neyman (October 2026): the problem described as open",
+     "url": "https://arxiv.org/abs/2611.01151",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Related entry: values of concurrent stochastic games in polynomial time",
+     "url": "https://vibemathed.com/problem/value-approximation-of-concurrent-stochastic-games-in-polynomial-time",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Approved as Candidate, Lean-checked: the Lean headline is the real problem for all n; two named outside rebuilds exist. AI statement read in the paper (p. 47) on 28 December. Score on the v3 basis."
+  }
+ ],
+ "corrections": [],
+ "amends": []
+}
