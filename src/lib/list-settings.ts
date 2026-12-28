@@ -36,6 +36,7 @@ export type SortKey =
   | "name"
   | "age"
   | "significance"
+  | "contribution"
   | "cost";
 
 export type SortDir = "asc" | "desc";
@@ -45,6 +46,7 @@ export type SortDir = "asc" | "desc";
 // default sort regardless of where it lands in this list.
 export const SORTS: { key: SortKey; label: string }[] = [
   { key: "discussion", label: "Comments" },
+  { key: "contribution", label: "Contribution" },
   { key: "added", label: "Date added" },
   { key: "solveDate", label: "Date solved" },
   { key: "cost", label: "Disclosed cost" },
@@ -87,6 +89,7 @@ export const NUMERIC_KEYS: SortKey[] = [
   "changed",
   "age",
   "significance",
+  "contribution",
   "score",
   "discussion",
   "cost",
@@ -276,6 +279,19 @@ export function solveDateSortKey(solveDate: string): string {
   return solveDate;
 }
 
+/// Puts entries without a contribution score after every assessed one, in
+/// either direction; 0 when the sort is another one or both sides are alike.
+/// Few entries are assessed, so an ascending sort on the bare value would
+/// open with page after page of entries that have no score at all.
+export function unassessedLast(
+  a: Pick<CardEntry, "contribution">,
+  b: Pick<CardEntry, "contribution">,
+  key: SortKey,
+): number {
+  if (key !== "contribution") return 0;
+  return Number(a.contribution === null) - Number(b.contribution === null);
+}
+
 /// The value a card sorts on. Shared so the server can order the list the
 /// same way the client will, which is what lets the page inline statement
 /// math for the entries that will actually be on screen.
@@ -324,6 +340,9 @@ export function sortValue(
     case "significance":
       // Unassessed entries sink rather than lead.
       return p.significance ?? -1;
+    case "contribution":
+      // Its own measure, never a stand-in for significance or the reverse.
+      return p.contribution ?? -1;
     case "cost":
       // Almost nothing has a disclosed cost, so undisclosed sinks; the
       // handful that published a figure rise to the top.

@@ -48,8 +48,8 @@ const CARDS: { title: string; body: React.ReactNode; wide?: boolean }[] = [
         >
           CC BY 4.0
         </a>
-        : the classifications and verification tiers, the significance scores
-        and their notes, the result, AI-role, verification and age notes, the
+        : the classifications and verification tiers, the significance
+        and contribution scores and their notes, the result, AI-role, verification and age notes, the
         relations between entries, and the structure of the dataset itself.
         Attribution is the condition - name VibeMathed and link back.
       </>

@@ -30,6 +30,7 @@ import {
   selectionMatches,
   solveDateSortKey,
   sortValue,
+  unassessedLast,
   toggleSelection,
   type ListSettings,
   type SortDir,
@@ -44,7 +45,7 @@ const SEARCH_HELP = [
   "Searches every field, ignoring case and accents.",
   'words: all must match  ·  "exact phrase"  ·  -exclude  ·  a OR b',
   "fields: name: field: posed: model: people: status: tier: result: source: release: text: number:",
-  "numbers: sig:>50  year:<1950  open:>=30  sig:40..60  ·  dates: solved:2026-09",
+  "numbers: sig:>50  year:<1950  open:>=30  sig:40..60  contrib:>=30  ·  dates: solved:2026-09",
 ].join("\n");
 import { matches, parseQuery, relevance, type SearchDoc } from "@/lib/search-query";
 import Link from "next/link";
@@ -64,6 +65,7 @@ import {
 import { entrySourceIds, extractSourceId } from "@/lib/source-ids";
 import {
   AI_CONTRIBUTION,
+  CONTRIBUTION_HELP,
   DASH,
   MODEL_FAMILIES,
   PUBLICATION,
@@ -399,6 +401,21 @@ function ProblemCard({
                 </span>
               </span>
               {p.significanceNote && <StarNote text={p.significanceNote} />}
+            </span>
+          )}
+
+          {/* What the result added, beside what the problem weighed. Only on
+                assessed entries: absent rather than a dash, because most of
+                the catalog has no contribution score. */}
+          {p.contribution !== null && (
+            <span className="relative z-10 inline-flex items-center font-mono text-[var(--ink-muted)]">
+              <span title={CONTRIBUTION_HELP}>
+                Contribution{" "}
+                <span className="text-[var(--ink-secondary)]">
+                  {p.contribution}
+                </span>
+              </span>
+              {p.contributionNote && <StarNote text={p.contributionNote} />}
             </span>
           )}
 
@@ -1022,6 +1039,8 @@ export function ProblemCards({
       return arr;
     }
     arr.sort((a, b) => {
+      const missing = unassessedLast(a, b, sortKey);
+      if (missing !== 0) return missing;
       const va = sortValue(a, sortKey, period);
       const vb = sortValue(b, sortKey, period);
       const cmp =
@@ -1294,6 +1313,9 @@ export function ProblemCards({
               dropdown, where it looked like Period's footnote. */}
           {sortKey === "significance" && (
             <InfoTip content={SIGNIFICANCE_HELP} label="Significance" />
+          )}
+          {sortKey === "contribution" && (
+            <InfoTip content={CONTRIBUTION_HELP} label="Contribution" />
           )}
         </div>
 

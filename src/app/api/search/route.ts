@@ -21,7 +21,7 @@ const SYNTAX = {
   or: "hadwiger OR sidorenko - either side",
   fields:
     "name: field: posed: model: people: status: tier: result: source: release: text: number: - restrict a word to one field",
-  numbers: "sig:>50 year:<1950 open:>=30 sig:40..60 - significance, year posed, years open",
+  numbers: "sig:>50 year:<1950 open:>=30 sig:40..60 contrib:>=30 - significance, year posed, years open, contribution (assessed entries only)",
   date: "solved:2026-09 - solve date prefix",
 };
 
@@ -56,6 +56,7 @@ export async function GET(req: Request) {
           resolution: p.resolution,
           verification: p.verification,
           significance: p.significance ?? null,
+          contribution: p.contribution ?? null,
           solveDate: p.solveDate,
           model: p.model,
           collection: p.collection ?? null,

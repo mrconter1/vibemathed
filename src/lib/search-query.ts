@@ -17,6 +17,7 @@
 //   sig:>50  year:<1950         numeric comparisons: > >= < <= = and ranges
 //   sig:40..60  open:>=30       (sig = significance, year = year posed,
 //   solved:2026-09              open = years open, solved = date prefix)
+//   contrib:>=30                (contribution; unassessed entries never match)
 //
 // Fields: name, field, posed (posedby), model, people (by), status,
 // verification (tier), result (proved/disproved), source, collection, text
@@ -39,7 +40,7 @@ export type TextField =
   | "text"
   | "number";
 
-export type NumberField = "sig" | "year" | "open";
+export type NumberField = "sig" | "contrib" | "year" | "open";
 
 export interface SearchDoc {
   slug: string;
@@ -58,6 +59,7 @@ export interface SearchDoc {
   number: string;
   all: string;
   sig: number | null;
+  contrib: number | null;
   year: number | null;
   open: number | null;
   solved: string;
@@ -102,6 +104,8 @@ const FIELD_ALIASES: Record<string, TextField | NumberField | "solved"> = {
   no: "number",
   sig: "sig",
   significance: "sig",
+  contrib: "contrib",
+  contribution: "contrib",
   year: "year",
   posedyear: "year",
   open: "open",
@@ -177,7 +181,7 @@ export function parseQuery(raw: string): ParsedQuery {
       const target = FIELD_ALIASES[fm[1].toLowerCase()];
       const value = fm[2].replace(/^"|"$/g, "");
       if (!value) continue;
-      if (target === "sig" || target === "year" || target === "open") {
+      if (target === "sig" || target === "contrib" || target === "year" || target === "open") {
         term = parseNumber(target, value, neg);
       } else if (target === "solved") {
         term = { kind: "date", prefix: value.trim(), neg };
@@ -262,6 +266,7 @@ export interface SearchSource {
   solveType?: string | null;
   solveDate?: string | null;
   significance?: number | null;
+  contribution?: number | null;
   yearsOpen?: number | null;
   sourceName?: string | null;
   sourceUrl?: string | null;
@@ -299,6 +304,7 @@ export function buildDoc(s: SearchSource): SearchDoc {
     number,
     all: [name, field, posed, model, people, status, verification, result, source, collection, text, number ? `#${number} ${number}` : ""].join(" \u0001 "),
     sig: s.significance ?? null,
+    contrib: s.contribution ?? null,
     year: s.yearPosed ?? null,
     open: s.yearsOpen ?? null,
     solved: s.solveDate ?? "",

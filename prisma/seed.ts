@@ -34,6 +34,8 @@ function contentOf(p: MathProblem) {
     resolutionMethod: p.resolutionMethod ?? null,
     significance: p.significance ?? null,
     significanceNote: p.significanceNote ?? null,
+    contribution: p.contribution ?? null,
+    contributionNote: p.contributionNote ?? null,
     solveDate: p.solveDate,
     model: p.model,
     modelMaker: p.modelMaker,

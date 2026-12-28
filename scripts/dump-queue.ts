@@ -71,6 +71,7 @@ async function main() {
           verification: true,
           resolution: true,
           significance: true,
+          contribution: true,
         },
       },
       frontier: { select: { slug: true, name: true } },
