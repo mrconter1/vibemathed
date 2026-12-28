@@ -24,9 +24,13 @@ resolved and 721 candidate claims still under review, and 19 frontiers, as of
 - A **verification ladder** from Lean-kernel-checked down to contested
 - An **AI contribution** tier: did the model discover the mathematics,
   co-develop named steps, or assist a human-led proof
-- A **significance** score, 0-100: v3 reviews assess the contribution beyond
-  prior literature; older scores retain their historical basis. Assigned with a
-  [published prompt](public/significance-prompt.md)
+- A **significance** score, 0-100 against an anchored ladder (Riemann
+  hypothesis = 100): how much mathematics cared about the problem before it
+  was solved, assigned with a [published prompt](public/significance-prompt.md)
+- A separate **contribution** score on the same ladder: what the result adds
+  beyond earlier work, assigned after a literature check with
+  [its own prompt](public/contribution-prompt.md), and left empty when that
+  comparison has not been made. The two are never merged
 - Community machinery: submissions with review, field-level edits with a
   public changelog, discussion threads, votes, flagging, and member profiles -
   all under pseudonyms only (real names, emails and avatars are never shown)
@@ -154,8 +158,8 @@ this way and records how it was migrated.
 Code is MIT (see [LICENSE](LICENSE)).
 
 Catalog content is mixed and the distinction matters: the classifications,
-verification tiers, significance scores, curator notes and the structure of the
-dataset are VibeMathed's own and are CC BY 4.0. Material quoted from the papers
+verification tiers, significance and contribution scores, curator notes and the
+structure of the dataset are VibeMathed's own and are CC BY 4.0. Material quoted from the papers
 an entry cites - abstracts, passages, figures - belongs to its authors and is
 not relicensed by appearing here. [vibemathed.com/data-license](https://vibemathed.com/data-license)
 is the canonical statement, and `/api/dataset` points at it rather than

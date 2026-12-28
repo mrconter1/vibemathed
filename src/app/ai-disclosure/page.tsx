@@ -9,7 +9,7 @@ import Link from "next/link";
 // used, what they are not, and where the record of that is kept.
 
 const DESCRIPTION =
-  "Where VibeMathed itself uses AI models: assessing submissions, writing curator notes, scoring significance, finding candidates. What that is and is not.";
+  "Where VibeMathed itself uses AI models: assessing submissions, writing curator notes, scoring significance and contribution, finding candidates. What that is and is not.";
 
 export const metadata: Metadata = {
   title: "AI disclosure",
@@ -33,14 +33,18 @@ const CARDS: { title: string; body: React.ReactNode; wide?: boolean }[] = [
         In reviewing submissions: reading the source, checking that a disclosure
         is in the paper and not only in the form, scanning for duplicates,
         and drafting the verification, result and AI-role notes a curator then
-        edits and signs. The v3 review instructions require a prior-art search
-        and comparison of what is actually new before significance and
-        novelty-dependent conclusions. Existing reviews are not retroactively
-        checked by that instruction. Significance is AI-assigned against a{" "}
+        edits and signs. In scoring, where a model assigns two separate numbers:
+        significance, how much the problem mattered before it was solved,
+        against a{" "}
         <a href="/significance-prompt.md" target="_blank" rel="noopener noreferrer" className={linkClass}>
           published prompt
         </a>
-        . In finding candidates, where a script harvests arXiv, trackers and
+        , and contribution, what the result adds beyond earlier work, against{" "}
+        <a href="/contribution-prompt.md" target="_blank" rel="noopener noreferrer" className={linkClass}>
+          a second one
+        </a>
+        . The second requires a literature search first and gives no score when
+        the comparison cannot be resolved, so most entries have none. In finding candidates, where a script harvests arXiv, trackers and
         repositories and flags disclosures for a human to triage.
       </>
     ),
