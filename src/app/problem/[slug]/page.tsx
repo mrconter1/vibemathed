@@ -199,6 +199,9 @@ export default async function ProblemPage({
       : []),
     // The AI-estimated problem weight (see methodology); dash until assessed.
     ["Significance", p.significance !== null && p.significance !== undefined ? `${p.significance} / 100` : DASH],
+    // What the result added beyond earlier work: a second measure, not a
+    // correction of the first. Dash until assessed, never zero.
+    ["Contribution", p.contribution !== null && p.contribution !== undefined ? `${p.contribution} / 100` : DASH],
     // Disclosed compute spend. Almost always a dash: it is recorded only
     // when a source states it, never inferred from model pricing.
     [
@@ -293,6 +296,10 @@ export default async function ProblemPage({
                   <StarNote text={p.significanceNote} />
                 )}
                 {k === "Significance" && <AiMark provenance={prov.get("significance")} />}
+                {k === "Contribution" && p.contributionNote && (
+                  <StarNote text={p.contributionNote} />
+                )}
+                {k === "Contribution" && <AiMark provenance={prov.get("contribution")} />}
                 {k === "Disclosed cost" && p.solveCostNote && (
                   <StarNote text={p.solveCostNote} />
                 )}

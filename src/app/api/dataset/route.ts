@@ -46,6 +46,10 @@ export async function GET() {
     renownNote: p.renownNote ?? null,
     significance: p.significance ?? null,
     significanceNote: p.significanceNote ?? null,
+    // What the result added beyond earlier work. A separate measure from
+    // significance; null means not assessed, never zero.
+    contribution: p.contribution ?? null,
+    contributionNote: p.contributionNote ?? null,
     solveCostUsd: p.solveCostUsd ?? null,
     solveCostNote: p.solveCostNote ?? null,
     sourceUrl: p.sourceUrl,

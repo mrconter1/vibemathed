@@ -6,7 +6,7 @@ import {
   getUserCount,
   getVerifiedCount,
 } from "@/lib/data";
-import { sortValue, type ListSettings } from "@/lib/list-settings";
+import { sortValue, unassessedLast, type ListSettings } from "@/lib/list-settings";
 import type { CardEntry } from "@/lib/problems";
 import { SITE_URL } from "@/lib/site";
 import { Highlights } from "@/components/Highlights";
@@ -51,6 +51,8 @@ export async function EntryList({ initial }: { initial: ListSettings }) {
     resolutionMethod: p.resolutionMethod ?? null,
     significance: p.significance ?? null,
     significanceNote: p.significanceNote ?? null,
+    contribution: p.contribution ?? null,
+    contributionNote: p.contributionNote ?? null,
     solveCostUsd: p.solveCostUsd ?? null,
     // Flattened server-side: the card shows this in a two-line clamped
     // footnote where $...$ would show raw (the card component is client-side
@@ -90,6 +92,8 @@ export async function EntryList({ initial }: { initial: ListSettings }) {
   // simply inlines fewer of the right ones.
   const dir = initial.sortDir === "asc" ? 1 : -1;
   const order = [...cards].sort((a, b) => {
+    const missing = unassessedLast(a, b, initial.sortKey);
+    if (missing !== 0) return missing;
     const va = sortValue(a, initial.sortKey, initial.period);
     const vb = sortValue(b, initial.sortKey, initial.period);
     if (va === vb) return a.slug.localeCompare(b.slug);

@@ -220,15 +220,25 @@ export interface MathProblem {
    */
   renownNote?: string | null;
   /**
-   * AI-estimated significance, 0-100. Notes prefixed v3: assess the contribution
-   * beyond known literature; older scores retain their problem-standing basis
-   * until explicitly reassessed. A curator measurement - assigned at
+   * AI-estimated significance of the problem BEFORE the solve, an integer
+   * 0-100 against the anchored ladder documented in the methodology (Riemann
+   * hypothesis = 100). A curator measurement like renownLangs - assigned at
    * review with the published prompt, never self-reported. Null = not yet
    * assessed; renders as a dash, never as a default score.
    */
   significance?: number | null;
   /** One-line justification for the significance score. */
   significanceNote?: string | null;
+  /**
+   * AI-estimated contribution of the RESULT beyond the known literature, an
+   * integer 0-100 on the same ladder, scored after a prior-art comparison
+   * (public/contribution-prompt.md). Not the same quantity as `significance`:
+   * never merge the two or let one stand in for the other. Null = not
+   * assessed; a dash on the entry page and absent on cards, never zero.
+   */
+  contribution?: number | null;
+  /** The closest prior work and what the result added to it. */
+  contributionNote?: string | null;
   /**
    * Disclosed cost of producing the result in whole US dollars, or null -
    * which is the overwhelming majority, because almost nobody publishes it.
@@ -351,6 +361,8 @@ export interface CardEntry {
   resolutionMethod?: ResolutionMethod | null;
   significance: number | null;
   significanceNote: string | null;
+  contribution: number | null;
+  contributionNote: string | null;
   solveCostUsd: number | null;
   resultNote: string | null;
   ageNote: string | null;
@@ -447,6 +459,7 @@ export function assertProblem(value: unknown, index: number): MathProblem {
     "ageNote",
     "claimIssueNote",
     "significanceNote",
+    "contributionNote",
   ]) {
     if (p[key] !== undefined && p[key] !== null && typeof p[key] !== "string") {
       throw new Error(
@@ -454,11 +467,12 @@ export function assertProblem(value: unknown, index: number): MathProblem {
       );
     }
   }
-  if (p.significance !== undefined && p.significance !== null) {
-    const s = p.significance;
+  for (const key of ["significance", "contribution"]) {
+    const s = p[key];
+    if (s === undefined || s === null) continue;
     if (typeof s !== "number" || !Number.isInteger(s) || s < 0 || s > 100) {
       throw new Error(
-        `${where}: "significance" must be an integer 0-100 when present`,
+        `${where}: "${key}" must be an integer 0-100 when present`,
       );
     }
   }
@@ -556,6 +570,10 @@ export function assertProblem(value: unknown, index: number): MathProblem {
 /// notes, links, trend counters - and since client components receive their
 /// props serialized, the page shipped the entire catalog's prose to draw a
 /// few hundred dots. This projection is the whole payload now.
+///
+/// `contribution` is left out on purpose: the charts plot significance, and a
+/// chart that cannot see the other measure cannot mix the two. Held in place
+/// by src/lib/score-separation.test.ts.
 export type ChartProblem = Pick<
   MathProblem,
   | "slug"

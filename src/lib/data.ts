@@ -87,6 +87,8 @@ export const PROBLEM_SELECT = {
   renownNote: true,
   significance: true,
   significanceNote: true,
+  contribution: true,
+  contributionNote: true,
   solveCostUsd: true,
   solveCostNote: true,
   resultNote: true,
@@ -154,6 +156,8 @@ export function toProblem(r: ProblemRow): ProblemWithVotes {
     renownNote: r.renownNote,
     significance: r.significance,
     significanceNote: r.significanceNote,
+    contribution: r.contribution,
+    contributionNote: r.contributionNote,
     solveCostUsd: r.solveCostUsd,
     solveCostNote: r.solveCostNote,
     resultNote: r.resultNote,
@@ -918,7 +922,7 @@ export async function getStatementHtmlMap(): Promise<Record<string, string>> {
 }
 
 /// The long prose of every published entry, for full-text search: statement,
-/// result note, AI role, verification and significance notes, age note,
+/// result note, AI role, verification, significance and contribution notes, age note,
 /// claim issue and link labels, joined as raw text (the search fold flattens
 /// math markup itself). Fetched by the list only once someone searches, so
 /// the home page's weight does not grow with it.
@@ -936,6 +940,7 @@ export async function getSearchProseMap(): Promise<Record<string, string>> {
       aiRole: true,
       verificationNote: true,
       significanceNote: true,
+      contributionNote: true,
       ageNote: true,
       claimIssueNote: true,
       links: { select: { label: true } },
@@ -950,6 +955,7 @@ export async function getSearchProseMap(): Promise<Record<string, string>> {
         r.aiRole,
         r.verificationNote,
         r.significanceNote,
+        r.contributionNote,
         r.ageNote,
         r.claimIssueNote,
         ...r.links.map((l) => l.label),
