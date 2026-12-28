@@ -27,6 +27,7 @@ export interface Searchable {
   solveType: string;
   solveDate: string;
   significance?: number | null;
+  contribution?: number | null;
   sourceName: string;
   sourceUrl: string;
   links?: { label: string }[];
@@ -59,6 +60,7 @@ export function toSearchDoc(p: Searchable, prose?: string): SearchDoc {
     solveType: [p.solveType, SOLVE_TYPE[p.solveType as keyof typeof SOLVE_TYPE]?.label].filter(Boolean).join(" "),
     solveDate: p.solveDate,
     significance: p.significance ?? null,
+    contribution: p.contribution ?? null,
     yearsOpen: ageAtSolve({ yearPosed: p.yearPosed, solveDate: p.solveDate } as never),
     sourceName: p.sourceName,
     sourceUrl: p.sourceUrl,
