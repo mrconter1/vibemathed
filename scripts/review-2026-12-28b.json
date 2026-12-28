@@ -1,0 +1,478 @@
+{
+ "decisions": [
+  {
+   "slug": "fatou-s-conjecture",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission. Published as a Candidate, Lean-checked, significance 76.\n\nI read the introduction and the AI statement of Part II, and the Lean statements in MathGenome v0.50.1 together with the definitions they rest on. The headline theorem says that in every degree at least two the hyperbolic maps form an open dense subset of the space of rational maps. That is Fatou's conjecture as posed, with no extra hypothesis. I searched the 1,886 files of the release and the 1,828 library files they import, and found no sorry, axiom or native_decide. I did not rebuild the project.\n\nThis is a famous problem, so by the site's rule it stays a Candidate until a named mathematician with no stake confirms it, or the site has done its own audit and rebuild. The authors say openly that human verification is ongoing and that they do not yet claim to understand the new techniques, and the entry repeats that. Lasse Rempe has already posted an extension that builds on the argument. It is linked, but not counted as a check, because its introduction says that the proofs in it are not yet fully understood.\n\nEdits: the name, statement and result note are rewritten around the conjecture itself, Part I and the Lean files are added as links, and the AI contribution is set to AI-discovered because the paper says that AI supplied the proposed proof and most of the arguments. The mathematics is untouched. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "Fatou's conjecture: hyperbolic rational maps are dense in every degree",
+    "shortName": "Fatou's conjecture (density of hyperbolicity)",
+    "field": "Complex dynamics; rational maps",
+    "fieldGroup": "Analysis",
+    "statement": "A rational map $f$ of the Riemann sphere of degree $d\\ge 2$ is hyperbolic if every critical point converges under iteration to an attracting periodic cycle. Are the hyperbolic maps dense in the space $\\mathrm{Rat}_d$ of all rational maps of degree $d$, for every $d\\ge 2$? By Mañé, Sad and Sullivan (1983) this would follow from the no invariant line fields conjecture: the only rational maps carrying a measurable invariant line field on their Julia set are the flexible Lattès maps.",
+    "ageNote": "Before this work it was known in special cases, such as real polynomials (Kozlovski, Shen and van Strien, 2007). For the quadratic family it would follow from local connectivity of the Mandelbrot set.",
+    "solveDate": "2026-12-22",
+    "resolution": "candidate",
+    "verification": "lean-checked",
+    "aiContribution": "ai-discovered",
+    "model": "GPT-6.3 Astra, Codex",
+    "modelMaker": "OpenAI",
+    "humanCollaborators": [
+     "Zihao Ye",
+     "Zhangchi Chen",
+     "Xuanxuan Zhao"
+    ],
+    "aiRole": "From the paper: the authors suggested carrying the energy method of their Part I over to rational maps. Generative AI (GPT-6.3 Astra and Codex) then supplied the proposed proof, produced most of the mathematical arguments and drafted most of the manuscript. The authors have worked through parts of it and write that human verification is ongoing and that they do not yet claim to understand the new techniques. Hexagon labels the text primarily AI-generated, with some parts understood by a human. Xuanxuan Zhao made the Lean formalization with AI assistance; the reviews of its statements were done by GPT-6.3 Astra.",
+    "resultNote": "Part II proves two theorems. Theorem 1.1: for a rational map of degree at least two, the space of invariant Beltrami differentials supported on the Julia set is zero, unless the map is flexible Lattès, when it has complex dimension one. Theorem 1.2: for every $d\\ge2$ the hyperbolic maps form an open dense subset of $\\mathrm{Rat}_d$, which is Fatou's conjecture. The paper notes that density inside a prescribed subfamily needs a separate argument. Part I proves the matching statements for the exponential family $z\\mapsto\\lambda e^z$, $\\lambda\\ne0$. On 25 December Lasse Rempe posted a largely AI-written extension to finite-type maps that builds on this argument.",
+    "verificationNote": "No independent mathematician has checked this yet. Read here on 28 December 2026: the introduction and AI statement of Part II (v2), and the Lean statements in MathGenome v0.50.1 with the definitions under them. The headline says that for all d at least 2 the hyperbolic maps in Rat d are open and dense. Rat d is the actual sphere maps given by pairs of degree d forms with no common zero, with the topology of uniform spherical convergence; hyperbolic means every critical point tends to an attracting cycle. This is the conjecture as posed, with no added hypothesis. The 1,886 Lean files of the release match the tagged commit. They and the 1,828 library files they import were searched: no sorry, axiom, native_decide, implemented_by, unsafe, opaque or extern; Mathlib was not searched. Nothing was rebuilt here. The authors report a kernel replay with only the three standard axioms; we found no outside rebuild. The statement reviews they cite were done by AI. Lasse Rempe, an expert in the field, builds on the proof but does not claim to understand the proofs in the extension fully, so this is not counted as a check. We found no public objection.",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "sourceUrl": "https://hexagonmath.org/2612.05773",
+    "sourceName": "Hexagon",
+    "significance": 76,
+    "significanceNote": "Widely described as the central open problem of one-dimensional complex dynamics, going back to Fatou in 1920. Placed just above local connectivity of the Mandelbrot set (75), which is better known outside the field but gives density of hyperbolicity only for quadratic polynomials, and above the invariant subspace problem (74). Below the smooth four-dimensional Poincare conjecture (80)."
+   },
+   "links": [
+    {
+     "label": "Part I: exponential maps (Hexagon)",
+     "url": "https://hexagonmath.org/2612.05603",
+     "kind": "paper"
+    },
+    {
+     "label": "Lean statement read: hyperbolic maps are open and dense in Rat d (v0.50.1)",
+     "url": "https://github.com/Xuanxuan-Zhao/MathGenome/blob/fde89600947ddc1443581f361dff829cabc091e1/MathGenome/Internal/RationalMapsRigidity/Specs/YeChenII/Rigidity/EnMain.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean statement read: measurable rigidity, Theorem 1.1 (v0.50.1)",
+     "url": "https://github.com/Xuanxuan-Zhao/MathGenome/blob/fde89600947ddc1443581f361dff829cabc091e1/MathGenome/Internal/RationalMapsRigidity/Specs/YeChenII/Rigidity/MainRigidity.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean proof of density of hyperbolicity (v0.50.1)",
+     "url": "https://github.com/Xuanxuan-Zhao/MathGenome/blob/fde89600947ddc1443581f361dff829cabc091e1/MathGenome/Internal/RationalMapsRigidity/YeChenII/Rigidity/EnMain.lean",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "MathGenome v0.50.1 release notes and packages",
+     "url": "https://github.com/Xuanxuan-Zhao/MathGenome/releases/tag/v0.50.1",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Lasse Rempe: AI-written extension to finite-type maps, building on this proof",
+     "url": "https://hexagonmath.org/2612.07518",
+     "kind": "other"
+    },
+    {
+     "label": "Related entry: local connectivity of the Mandelbrot set",
+     "url": "https://vibemathed.com/problem/mandelbrot-local-connectivity-conjecture",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Landmark: Candidate, Lean-checked. Headline is Fatou's conjecture as posed, no hypothesis; definitions read down to OnePoint C. Overlay equals tag v0.50.1 by blob hash; clean search of 3,714 project files. Not rebuilt. Authors say they do not yet understand the new techniques. Rempe's extension is not a check."
+  },
+  {
+   "slug": "the-graceful-tree-conjecture",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for the submission.\n\nPublished as a Partial result, Lean-checked, significance 55.\n\nI read the paper's introduction and main theorem together with the Lean headlines and their definitions. The formal statement Cut.rainbow_spanning says what one hopes: there is an order beyond which every finite tree has a graceful labeling. The definitions are the standard ones, no hypothesis is left open, and a search of all 1,142 Lean files found no sorry, added axiom or native_decide. I did not rebuild the project, and the formal statement is the project's own, so the tier is Lean-checked. The paper itself says no independent specialist has reviewed it, and the entry says so too.\n\nThe inequality you quoted is indeed Theorem 1.1, but it needed its definitions: sigma counts the edges that miss a cut and is infinite when a tree has no graceful labeling, which is why the bound gives gracefulness. The result note now explains this, and the constant is written as N_0 throughout.\n\nOther edits: the name says that this is the conjecture for sufficiently large trees, since smaller orders remain open. The source link is pinned to the commit I read, and a PDF in a repository is listed as an announcement. The entry credits Akram Younso's earlier claim of 13 December, which the paper builds on, and Christopher D. Long's follow-up, whose current version gives the explicit order 10^550000 in place of the tower bound in your note. The mathematics is untouched. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "The Graceful Tree Conjecture for all sufficiently large trees",
+    "shortName": "Graceful Tree Conjecture, large trees",
+    "field": "Graph theory; graph labeling",
+    "fieldGroup": "Combinatorics",
+    "statement": "A tree with $N$ edges is graceful if its $N+1$ vertices can be labelled with the distinct integers $0,1,\\dots,N$ so that the edge differences $|f(u)-f(v)|$ are exactly $1,2,\\dots,N$, each once. The Graceful Tree Conjecture asks whether every tree is graceful. This entry concerns the conjecture for all trees with at least $N_0$ edges, for some absolute constant $N_0$.",
+    "posedBy": "Gerhard Ringel and Anton Kotzig (Graceful Tree Conjecture); graceful labelings introduced by Alexander Rosa (1967)",
+    "yearPosed": 1967,
+    "solveDate": "2026-12-21",
+    "model": "GPT-6",
+    "modelMaker": "OpenAI",
+    "humanCollaborators": [
+     "Frederic Folz"
+    ],
+    "aiRole": "The paper describes itself as an outcome of research at Altifina Discovery Lab, whose framework coordinates AI agents that develop proofs, prepare exposition, run computational tests and conduct separate internal reviews under human guidance. It says OpenAI's GPT-6 was used in developing the argument and preparing the manuscript, and that the model versions for some earlier investigations are undocumented. The README adds that GPT-6 also assisted in formalizing the results in Lean.",
+    "aiContribution": "ai-co-developed",
+    "verification": "lean-checked",
+    "resolution": "partial",
+    "publication": "announcement",
+    "resolutionMethod": "argument",
+    "resultNote": "Theorem 1.1: there are absolute constants $C,N_0>0$ such that every tree $T$ with $N\\ge N_0$ edges satisfies $\\sigma(T)\\le Cm^2/N\\le 4Cf^2/N$. Here $f$ is the number of leaves, $m$ the number of edges after suppressing vertices of degree two, and $\\sigma(T)$ the least number of edges missing a cut, over all graceful labelings and all cuts between consecutive labels. Since $\\sigma(T)$ is infinite when no graceful labeling exists, every tree with $N\\ge N_0$ is graceful. Trees with at most $c\\sqrt N$ leaves have an $\\alpha$-labeling at every order. $N_0$ is not explicit, so the conjecture stays open below it. Akram Younso claimed the large-order statement earlier (Hexagon 2612.01789, 13 December), with only selected steps checked in Lean; Folz cites it, builds on ideas from it and makes no priority claim. Christopher D. Long's follow-up claims an explicit order, $10^{550000}$ in version 4, without a formal proof.",
+    "verificationNote": "No independent mathematician has checked this yet. Checked here on 28 December 2026 at commit d964fbc; nothing was rebuilt. I read the paper's introduction, Theorem 1.1 with its reduction, and the Lean headlines with their definitions. Cut.rainbow_spanning says there is $N_0$ such that every tree on a finite vertex type with at least $N_0$ edges has an injective labeling by $0,\\dots,N$ with all edge differences distinct. Cut.quantitative gives the cut bound of Theorem 1.1. Graceful is a bijection onto $0,\\dots,N$ whose edge differences are $1,\\dots,N$, each once, and trees are Mathlib's IsTree. No hypothesis is left open in the headlines. A search of all 1,142 Lean files found no sorry, axiom, native_decide, implemented_by, unsafe, opaque or extern. The README names the three standard axioms as the expected ones. The formal statement is the project's own; the full conjecture in Formal Conjectures covers every order and is not proved. The paper says no independent human specialist has reviewed the argument. We found no public expert reaction. The author is Frederic Folz, managing director of Altifina Holding GmbH, whose research programme is Altifina Discovery Lab.",
+    "ageNote": "Published computation covers all trees with at most 35 vertices. A 2025 preprint shows that large trees have labelings with at least $(1-\\varepsilon)n$ distinct differences (arXiv 2511.11331).",
+    "sourceUrl": "https://github.com/Altifina-Dev/graceful-tree-lean/blob/d964fbc5d27e0684c4432789442b8dc7088b1124/manuscript/paper.pdf",
+    "sourceName": "GitHub: Altifina-Dev/graceful-tree-lean",
+    "significance": 55,
+    "significanceNote": "The best-known problem in graph labeling, open since the 1960s, easy to state and with a long literature of special cases. Placed level with the cycle double cover conjecture (55), above Barnette's conjecture (48) and well below Hadwiger's conjecture (70). The score is for the conjecture as it stood; this entry settles it only for sufficiently large trees. Far above the two earlier special cases in the catalog, subcubic lobsters (15) and trees with many leaves (12)."
+   },
+   "links": [
+    {
+     "label": "Formal statement read: Cut/Graceful.lean (quantitative, rainbow_spanning)",
+     "url": "https://github.com/Altifina-Dev/graceful-tree-lean/blob/d964fbc5d27e0684c4432789442b8dc7088b1124/Cut/Graceful.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Definitions read: G57/Definitions.lean (Graceful, Rainbow, leaves)",
+     "url": "https://github.com/Altifina-Dev/graceful-tree-lean/blob/d964fbc5d27e0684c4432789442b8dc7088b1124/G57/Definitions.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean project and build instructions",
+     "url": "https://github.com/Altifina-Dev/graceful-tree-lean",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Younso: Every sufficiently large tree is graceful (earlier claim, 13 December 2026)",
+     "url": "https://hexagonmath.org/2612.01789",
+     "kind": "paper"
+    },
+    {
+     "label": "Long: An explicit order bound for graceful trees (follow-up claim)",
+     "url": "https://hexagonmath.org/2612.09063",
+     "kind": "paper"
+    },
+    {
+     "label": "Liu: A linear threshold for graceful leaf extensions of trees",
+     "url": "https://arxiv.org/abs/2612.24069",
+     "kind": "paper"
+    },
+    {
+     "label": "Related entry: trees with many leaves relative to internal vertices",
+     "url": "https://vibemathed.com/problem/polynomial-threshold-for-graceful-leaf-extensions-of-arbitrary-trees",
+     "kind": "other"
+    },
+    {
+     "label": "Related entry: Bermond's lobster conjecture, subcubic case",
+     "url": "https://vibemathed.com/problem/bermond-s-lobster-conjecture-the-subcubic-case",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Partial, Lean-checked, 55. Headline proves gracefulness for all large trees, no explicit cutoff; submitted inequality is Theorem 1.1 itself but sigma was undefined and N, N_0 were mixed up. Lean definitions faithful, grep clean on 1,142 files, not rebuilt. Younso claimed the large-order case 8 days earlier without a complete formal proof."
+  },
+  {
+   "slug": "the-markoff-uniqueness-conjecture",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission. Published as a Partial result, Unreviewed, significance 50.\n\nPartial was the right label. The paper proves uniqueness for every Markoff number above an explicit bound, so only finitely many exceptions are possible. The bound is a tower of exponentials far beyond any computer check, and the author says plainly that a finite part of the conjecture is left open.\n\nI read the introduction, the two imported height inequalities, the section with the explicit cutoff and the AI statement. I also ran a short program that confirmed the paper's opening identities on all 959,045 triples with largest entry from 5 up to 10^1000. The proof rests on two results of Alpöge and collaborators, and Andrew Sutherland's public checks of their Lean proofs are linked. They support the inputs, not the Markoff argument itself, so the tier stays Unreviewed.\n\nEdits: the name now says what is proved, the symbols in the bound are defined, and the solve date is 15 December, because versions 1 to 4 were conditional and version 5 is the first without an unproved hypothesis. The entry also names two later papers, one by Fang, Li, Liao, Lu and Tang with a much smaller bound and one by Heffern that raises the computed range. The mathematics is untouched. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "The Markoff uniqueness conjecture: uniqueness for all sufficiently large Markoff numbers",
+    "shortName": "Markoff uniqueness conjecture",
+    "field": "Diophantine equations",
+    "fieldGroup": "Number theory",
+    "statement": "A Markoff triple is a solution of $a^2+b^2+m^2=3abm$ in positive integers, ordered so that $a\\le b\\le m$; the largest entry $m$ is a Markoff number. Does $m$ always determine the other two entries $a$ and $b$? Frobenius raised the question in 1913, and the statement that it does is the Markoff (or Markov) uniqueness conjecture.",
+    "ageNote": "Uniqueness was known when $m$ is a prime power (Schmutz, Button, Lang and Tan) and in some related cases. W. Y. Chen (October 2026) showed that almost all Markoff numbers are unique, and Tan and Zhang checked every $m\\le10^{500000}$ by computer.",
+    "solveDate": "2026-12-15",
+    "resolution": "partial",
+    "verification": "unreviewed",
+    "aiContribution": "ai-co-developed",
+    "model": "ChatGPT",
+    "modelMaker": "OpenAI",
+    "humanCollaborators": [
+     "Nhat Minh Doan"
+    ],
+    "aiRole": "From the paper: OpenAI's ChatGPT assisted in developing the arguments, checking calculations and revising the manuscript; the author takes responsibility for the mathematical claims and the final text. No model version is named. Hexagon labels the text a mix of human-written and AI-generated, with some parts understood by a human. The two height inequalities the proof relies on come from the work of Alpöge and collaborators with Claude.",
+    "resultNote": "Theorem 1: every Markoff number $m\\ge M_*$ is unique, with $M_*=2^{34000\\cdot2^{24576}F^4}<T_{11}(10^{16145}+1)$. Here $T_0(x)=x$, $T_{j+1}(x)=2^{T_j(x)}$, $E=T_5(10^{16145})$ and $F=T_5(10^{16}(E+6)^5)$. So only finitely many exceptions are possible, but the bound is far beyond any computer check and the conjecture stays open. Versions 1 to 4 were conditional; version 5 has no unproved hypothesis, but rests on explicit Vojta and abc inequalities proved in Lean by Alpöge and collaborators. The bound has since been improved: Fang, Li, Liao, Lu and Tang (Hexagon 2612.05259, version 5) claim that any exception satisfies $m<T_2(8987)$, and Heffern (Hexagon 2612.09821) claims by computation that there is none with $\\operatorname{arcosh}(3m/2)\\le2^{447}$. The range between is open.",
+    "verificationNote": "No independent mathematician has checked this yet. Read here on 28 December 2026: the introduction, the statements of the two imported inequalities (Theorems 12 and 13), the section with the explicit cutoff and the AI statement of version 5. Some comparisons in the cutoff were checked by hand; the core of the 29 pages was not refereed. A short program confirmed the paper's opening identities on all 959,045 triples with $5\\le m\\le10^{1000}$ and found no repeated maximum there. That tests the identities, not the theorem. The proof depends on two results of Alpöge and collaborators. Andrew Sutherland (MIT) reports that their Lean proofs, including AbcInequalityRelative.AllDegrees and VojtaConjecture.Statement, pass these checks with the three standard axioms, though some checkers reached a limit on the Vojta target. This supports the inputs, not the Markoff argument, and the current version has no Lean proof that we found. Later papers improve on this bound with their own arguments; we saw no statement there that this proof was checked.",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "sourceUrl": "https://hexagonmath.org/2612.00839",
+    "sourceName": "Hexagon",
+    "significance": 50,
+    "significanceNote": "A question from 1913 that can be stated in one line and has a book of its own (Aigner, 2013), with links to quadratic forms, hyperbolic geometry and combinatorics of words. Scored for the full conjecture. Level with Birkhoff's retrograde orbit conjecture (50), above Beal's conjecture and the Brocard-Ramanujan problem (45), and below the irrationality of Catalan's constant (60)."
+   },
+   "links": [
+    {
+     "label": "Fang, Li, Liao, Lu and Tang: a much smaller bound for possible exceptions",
+     "url": "https://hexagonmath.org/2612.05259",
+     "kind": "paper"
+    },
+    {
+     "label": "Heffern: computer-assisted uniqueness at finite height, 28 December 2026",
+     "url": "https://hexagonmath.org/2612.09821",
+     "kind": "paper"
+    },
+    {
+     "label": "Sutherland (MIT): checks of the Lean proof of the abc input (project-02)",
+     "url": "https://math.mit.edu/~drew/alpoge-anon-claude/project-02/",
+     "kind": "other"
+    },
+    {
+     "label": "Sutherland (MIT): checks of the Lean proof of the Vojta input (project-06)",
+     "url": "https://math.mit.edu/~drew/alpoge-anon-claude/project-06/",
+     "kind": "other"
+    },
+    {
+     "label": "W. Y. Chen: almost all Markoff numbers are unique",
+     "url": "https://hexagonmath.org/2610.00281",
+     "kind": "paper"
+    },
+    {
+     "label": "Tan and Zhang: computational verification up to 10^500000",
+     "url": "https://arxiv.org/abs/2611.01007",
+     "kind": "paper"
+    },
+    {
+     "label": "Related entry: Vojta's truncated height conjecture",
+     "url": "https://vibemathed.com/problem/vojta-s-truncated-height-conjecture-and-strong-bombieri-lang",
+     "kind": "other"
+    },
+    {
+     "label": "Related entry: the abc conjecture",
+     "url": "https://vibemathed.com/problem/the-abc-conjecture",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Partial, Unreviewed. Explicit but tower-sized cutoff; finite part open. Unconditional only from v5 (15 Dec). Inputs: Alpöge et al. Vojta and abc, Lean-checked by Sutherland. Better bound since 24 Dec: 2612.05259v5, T_2(8987). Sig 50 for the full conjecture."
+  },
+  {
+   "slug": "chvatal-s-toughness-conjecture",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for the submission.\n\nPublished as a Candidate, Lean-checked, significance 50, as you proposed.\n\nI read the paper's introduction and AI statement together with the Lean headlines. The formal theorem cycle_10_52 is the conjecture as Chvátal posed it, with an explicit constant: it is written in Mathlib's own terms, no hypothesis is left open, and a search of all 472 Lean files found no sorry, declared axiom or native_decide. I did not rebuild the project. This is a famous problem, so by the site's rule it stays a Candidate, and the note opens with the standing sentence that no independent mathematician has checked it yet.\n\nOne point is worth knowing. The Lean proof is for the constant 10^52, which the first two arXiv versions had. The 10^29 in the current version is proved on paper only. Either constant settles the conjecture, and the entry now says which one is formalized.\n\nEdits: the statement includes the condition of at least three vertices, the result note adds the theorem on cycle lengths and the known lower bound 9/4, and the links are pinned to the commit I read. The mathematics is untouched. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "Chvátal's toughness conjecture: is every sufficiently tough graph Hamiltonian?",
+    "shortName": "Chvátal's toughness conjecture",
+    "field": "Graph theory; Hamiltonian cycles",
+    "fieldGroup": "Combinatorics",
+    "statement": "For a graph $G$ let $c(G)$ be its number of components. $G$ is $t$-tough if $|S|\\ge t\\,c(G-S)$ for every vertex set $S$ whose deletion leaves at least two components. Every Hamiltonian graph is $1$-tough. Is there a constant $t_0$ such that every $t_0$-tough graph on at least three vertices is Hamiltonian?",
+    "posedBy": "Václav Chvátal, Tough graphs and Hamiltonian circuits, Discrete Math. 5 (1973), 215-228",
+    "yearPosed": 1973,
+    "solveDate": "2026-12-14",
+    "model": "ChatGPT Astra 6.2; Claude Opus 5.5",
+    "modelMaker": "OpenAI; Anthropic",
+    "humanCollaborators": [
+     "Guantao Chen",
+     "Frederic Folz",
+     "Songling Shan"
+    ],
+    "aiRole": "The paper's AI statement says the authors used ChatGPT Astra 6.2 to help develop the proofs and polish the manuscript, and later used Claude Opus 5.5 to assist with revisions. It says the authors provided input and direction at every stage and take full responsibility for the content.",
+    "aiContribution": "ai-co-developed",
+    "verification": "lean-checked",
+    "resolution": "candidate",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "resultNote": "Theorem 1.2 (arXiv version 3): every $10^{29}$-tough graph on at least three vertices is Hamilton-connected, meaning that any two distinct vertices are the ends of a path through all vertices. This implies the conjecture with $t_0=10^{29}$. Versions 1 and 2 had the constant $10^{52}$, and that is the constant proved in Lean, which is enough for the conjecture as posed. Theorem 1.3, not formalized: for $0<\\varepsilon\\le1$, every $(10^{64}/\\varepsilon)$-tough graph on $n\\ge3$ vertices has cycles of every length from $\\max\\{3,\\varepsilon n\\}$ to $n$ through any prescribed edge. The best constant is unknown; it is at least $9/4$ (Bauer, Broersma and Veldman, 2000). The proof builds a 2-factor and merges its cycles with disjoint subgraphs called switches.",
+    "verificationNote": "No independent mathematician has checked this yet. Checked here on 28 December 2026 at commit b58499e; nothing was rebuilt. I read the paper's introduction, proof outline and AI statement, and the Lean headlines with their definitions. Chvatal.V49.cycle_10_52 says: for a finite simple graph on at least three vertices, if $10^{52}$ times the number of components of $G-S$ is at most $|S|$ whenever that number is at least two, then $G$ has a cycle through every vertex. hamilton_connected_10_52 gives a spanning path between any two distinct vertices. Both are written out in Mathlib's own terms, and this is the conjecture as posed with an explicit constant. No hypothesis is left open. A search of all 472 Lean files found no sorry, declared axiom, native_decide, implemented_by, opaque or extern. The authors' recorded check lists the three standard axioms and a kernel recheck of 471 modules. The Lean proof follows the earlier manuscript with $10^{52}$; the $10^{29}$ of arXiv version 3 and Theorem 1.3 have no Lean proof in the repository. A user of the open-math-agents registry reports that a port of the project passes their checker; we did not verify that. We found no public expert reaction and no reported gap.",
+    "ageNote": "Chvátal's own examples show that toughness $3/2$ is not enough, and the related claim that every 2-tough graph is Hamiltonian was refuted in 2000. The conjecture was known for planar, claw-free, cocomparability and chordal graphs, among other classes.",
+    "sourceUrl": "https://arxiv.org/abs/2612.22466",
+    "sourceName": "arXiv",
+    "significance": 50,
+    "significanceNote": "The central open problem on toughness, a parameter introduced in the same 1973 paper, with a survey and more than fifty years of results for special graph classes. Placed level with Ryser's conjecture (50), just above Barnette's conjecture (48), another famous question on Hamiltonian cycles, and below the cycle double cover conjecture (55) and Hadwiger's conjecture (70), which are known more widely."
+   },
+   "links": [
+    {
+     "label": "Formal statements read: V49Final.lean (theorem_1_2, hamilton_connected_10_52, cycle_10_52)",
+     "url": "https://github.com/Altifina-Dev/chvatal-toughness/blob/b58499eaf96430f48b4f4937f251541e7b001300/lean/V49Final.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Definition of toughness read: Chvatal/Basic.lean",
+     "url": "https://github.com/Altifina-Dev/chvatal-toughness/blob/b58499eaf96430f48b4f4937f251541e7b001300/lean/Chvatal/Basic.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean project, with the 13 December manuscript (constant 10^52)",
+     "url": "https://github.com/Altifina-Dev/chvatal-toughness",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "The authors' recorded axiom and kernel check",
+     "url": "https://github.com/Altifina-Dev/chvatal-toughness/blob/b58499eaf96430f48b4f4937f251541e7b001300/lean/checks/CheckFinal.txt",
+     "kind": "other"
+    },
+    {
+     "label": "Formal Conjectures issue 12642: the smallest sufficient toughness, still open",
+     "url": "https://github.com/google-deepmind/formal-conjectures/issues/12642",
+     "kind": "discussion"
+    },
+    {
+     "label": "Related entry: Barnette's conjecture",
+     "url": "https://vibemathed.com/problem/barnette-conjecture",
+     "kind": "other"
+    }
+   ],
+   "reviewNote": "Landmark: Candidate, Lean-checked, 50. Chen (Georgia State) and Shan (Auburn) are named authors with Folz (Altifina). Lean headline is the conjecture as posed with t_0 = 10^52, plain Mathlib terms, grep clean on 472 files, not rebuilt. arXiv v3's 10^29 is not formalized."
+  },
+  {
+   "slug": "kleshchev-martin-conjecture",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission, and for pointing to the follow-up paper. That made all the difference. Published as Resolved, Expert-verified, significance 35.\n\nEleven days after the Hexagon paper by Bernhard Boehmler and René Marczinzik, Jonathan Brundan, Alistair Savage and Ben Webster posted their own proof. They write that it \"interprets a recent AI-assisted proof of the Kleshchev-Martin conjecture by Boehmler and Marczinzik\", and that the conjecture for symmetric groups follows from their more general theorem. They do not say in so many words that they checked every line of the first paper, and the entry says so. The theorem itself is now proved by three named experts who had no part in the original work.\n\nI read the Lean statement in Ben Webster's repository. It is the conjecture as posed: any field of odd characteristic, any n, any simple module, and every self-extension splits. A search of all its Lean files found no sorry and no added axiom, and the public build at that commit passed. I did not rebuild it.\n\nEdits: the statement is tidied, and the year is left empty because the literature only says \"the late 1980s\"; I found no source for 1987. The tier is raised from Lean-checked, since the Lean proof formalizes the second paper and not the first. The model is recorded as not named, because the Hexagon paper says only \"the AI\". The mathematics is untouched. If you know which model was used, or where the conjecture first appeared in print, please tell us.",
+   "edits": {
+    "name": "The Kleshchev-Martin conjecture: do simple modules of symmetric groups have no self-extensions in odd characteristic?",
+    "shortName": "Kleshchev-Martin conjecture",
+    "field": "Modular representation theory of symmetric groups",
+    "fieldGroup": "Algebra",
+    "statement": "Let $K$ be a field of characteristic $p>2$, let $S_n$ be the symmetric group on $n$ letters, and let $D$ be a simple $KS_n$-module. Is $\\operatorname{Ext}^1_{KS_n}(D,D)=0$ for every $n$ and every such $D$? Equivalently, does every short exact sequence $0\\to D\\to X\\to D\\to 0$ of $KS_n$-modules split? The condition $p>2$ is needed: in characteristic 2 the trivial module of $S_n$ has a nonsplit self-extension for $n\\ge 2$.",
+    "posedBy": "Alexander Kleshchev and Stuart Martin (folklore conjecture of the late 1980s)",
+    "yearPosed": null,
+    "ageNote": "The literature dates it only to the late 1980s. Geranios, Kleshchev and Morotti (2022) call it a folklore conjecture that seems to be wide open; they proved it for RoCK blocks, blocks of weight at most 7 and partitions with at most p+2 parts. Morotti added a further family in 2025.",
+    "solveType": "proved",
+    "solveDate": "2026-12-13",
+    "model": "Not named (the paper says only \"the AI\")",
+    "modelMaker": "Not stated",
+    "humanCollaborators": [
+     "Bernhard Boehmler",
+     "René Marczinzik"
+    ],
+    "aiContribution": "ai-discovered",
+    "aiRole": "The Hexagon provenance statement reads: \"After some sophisticated prompts and references to the literature the AI managed to produce a proof for the main result.\" No model is named. Hexagon labels: primarily AI-generated text; human understanding of some parts. The authors plan a human-written paper. The later paper by Brundan, Savage and Webster declares separately that Claude and ChatGPT were used extensively in that work; its Lean code was written by Claude and Codex under Ben Webster's direction.",
+    "verification": "expert-verified",
+    "resolution": "resolved",
+    "publication": "preprint",
+    "resolutionMethod": "argument",
+    "resultNote": "For every field $K$ of characteristic different from 2, every $n\\ge 0$ and every simple $KS_n$-module $D$, $\\operatorname{Ext}^1_{KS_n}(D,D)=0$. The centre of the group algebra acts on a self-extension through a rational function; in a minimal counterexample it has exactly one pole, and inducing at a neighbouring residue creates a second one, which leads to a smaller counterexample. Brundan, Savage and Webster (24 December 2026) recast the argument for cyclotomic KLR algebras of type $A^{(1)}_{e-1}$ with $e\\ge 3$ and $\\Lambda$ a sum of distinct fundamental weights. That also gives the statement for Iwahori-Hecke algebras of type A in quantum characteristic at least 3, and they show that both conditions are necessary.",
+    "verificationNote": "On the record: Jonathan Brundan, Alistair Savage and Ben Webster (arXiv 2612.41395, 24 December 2026), who had no part in the original paper, prove a more general theorem and write that their argument \"interprets a recent AI-assisted proof of the Kleshchev-Martin conjecture by Boehmler and Marczinzik\" and that the conjecture for symmetric groups \"follow[s] from our result\". They call the original \"a proof of the full conjecture\", follow its steps one by one and report no gap, but do not state that they refereed it line by line. Checked here on 28 December 2026; nothing was rebuilt. The Lean theorem KleshchevMartinConjecture.symmetricGroup in Webster's repository (commit 834fd52) was read: for a field of characteristic m+3, any d and any simple module D over the group algebra of Perm (Fin d), every short exact sequence 0 to D to X to D to 0 has a section. It uses Mathlib definitions only and no extra hypothesis. A search of all 116 Lean files found no sorry, added axiom, native_decide or unsafe code; the public build and axiom audit at that commit passed. The Lean proof formalizes the second paper, not the first. Hexagon is moderated, not peer reviewed.",
+    "sourceUrl": "https://hexagonmath.org/2612.01684",
+    "sourceName": "Hexagon",
+    "significance": 35,
+    "significanceNote": "A folklore conjecture of the late 1980s that is well known to everyone working on modular representations of symmetric groups, with a series of partial results by Kleshchev, Sheth, Geranios and Morotti. Famous within one community. Level with Brauer's Problem 41 (35), slightly above Saxl's conjecture (32), and below Donovan's conjecture (45) and the blockwise Alperin weight conjecture (55), which concern all finite groups."
+   },
+   "links": [
+    {
+     "label": "Brundan, Savage and Webster: independent proof and generalization (arXiv 2612.41395)",
+     "url": "https://arxiv.org/abs/2612.41395",
+     "kind": "independent"
+    },
+    {
+     "label": "Lean statement read: MainTheorem.lean (pinned commit 834fd52)",
+     "url": "https://github.com/bwebste/KleshchevMartinLean/blob/834fd52ab20d574128840491d24029e148b3d828/KleshchevMartinConjecture/MainTheorem.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean repository by Ben Webster, with STATEMENT.md",
+     "url": "https://github.com/bwebste/KleshchevMartinLean",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Geranios, Kleshchev and Morotti: the conjecture and partial results (arXiv 2006.12961)",
+     "url": "https://arxiv.org/abs/2006.12961",
+     "kind": "problem-record"
+    },
+    {
+     "label": "Morotti: further partial results (arXiv 2505.18316)",
+     "url": "https://arxiv.org/abs/2505.18316",
+     "kind": "paper"
+    }
+   ],
+   "reviewNote": "Approved as Resolved, Expert-verified: Brundan-Savage-Webster reprove and generalize the theorem (quoted), and the Mathlib-only Lean headline was read and is the conjecture."
+  },
+  {
+   "slug": "kochen-specker-colorability-of-projections-over-mathbb-z-1-6-in-dimension-three",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission, and for asking us to look closely at the step from directions to projections. It is published as Resolved, Lean-checked, significance 12.\n\nThat step holds. A rank one projection vv^T/|v|^2 with v primitive has entries in Z[1/6] exactly when the squared length is 2^a 3^b, two orthogonal directions in the set always complete to a triple in it, and rank two projections take the opposite color. This matches the definition of a coloring in Ben-Zvi, Ma and Reyes, including the rule that orthogonal families have at most one white member.\n\nI read Sections 2 to 8 and found no gap. I also wrote my own program that builds a coloring along your tree. It covered all 8,737 directions of squared length up to 400,000, and all 6,308 orthogonal triples had exactly one marked direction.\n\nOn the Lean side I read the main theorem and also projection_explicit in the projections folder, which states Question 3.8(B) directly. That file was not mentioned in the submission, so I linked it, together with the CI run that printed its axioms. Lean was not rebuilt here, and Lean-verified needs a rebuild or an outside check of the statement, so the tier is Lean-checked.\n\nEdits: you asked for Candidate, and I changed it to Resolved because the proof and the formal statement were both read here. The title is now the question, the statement includes the at-most-one rule, and the AI role follows your provenance statement, including that you have not checked the proofs independently. If anything reads wrongly, please tell us.",
+   "edits": {
+    "name": "Do the projections in $M_3(\\mathbb{Z}[1/6])$ have a Kochen-Specker coloring?",
+    "shortName": "Kochen-Specker over Z[1/6]",
+    "field": "Kochen-Specker contextuality; arithmetic groups",
+    "statement": "Let $\\mathrm{Proj}(M_3(\\mathbb{Z}[1/6]))$ be the set of symmetric idempotent $3\\times3$ matrices with entries in $\\mathbb{Z}[1/6]$. Does it have a Kochen-Specker coloring? That is a black-and-white coloring in which every family of pairwise orthogonal projections has at most one white member, and exactly one if the family sums to the identity. Equivalently, can one mark directions spanned by primitive integer vectors of squared length $2^a3^b$ so that every orthogonal triple has exactly one marked direction?",
+    "posedBy": "M. Ben-Zvi, A. Ma and M. Reyes, Question 3.8(B) in arXiv:1509.03618v3 (J. Algebra 2017)",
+    "yearPosed": 2015,
+    "ageNote": "The question is already in the 2015 arXiv version. Without 2 or without 3 in the denominators a coloring was known; with 2, 3 and 5 none exists. Cortez, Morales and Reyes (2022) wrote that they had neither a proof nor a refutation for 6.",
+    "resolution": "resolved",
+    "verification": "lean-checked",
+    "resultNote": "Yes. Theorem 2.5 colors all directions of squared norm $2^a3^b$ with exactly one marked direction in each orthogonal triple, and Remark 8.7 carries this over to all projections. A direction is replaced by the half turn about it. The group $SO_3(\\mathbb{Z}[1/6])$ acts on a tree built from cosets of two finite subgroups of orders 24 and 12, and the coloring is extended along that tree. There is no conflict with the Kochen-Specker theorem, because known uncolorable sets use directions outside this one. The result is the case $d=3$, $N=6$ of the wider Question 2 of Cortez, Morales and Reyes, which stays open in general. The author claims no priority.",
+    "aiRole": "From the provenance statement: Claude Opus 5.6 selected the problem within the author's research programme, found both proofs, wrote the Lean development and drafted the paper. Gemini Helium audited drafts, GPT-6.2 Sol Medium repeated the Lean verification, and ChatGPT prepared version 2. The author set the direction and reports not having checked the proofs independently. Hexagon label: primarily AI-generated, human understanding: no parts.",
+    "verificationNote": "Checked here on 28 December 2026; Lean was not rebuilt. I read Question 3.8(B) and the definition of a coloring in the original paper, and Sections 2 to 8 of version 2 with no gap found. The passage between projections and directions holds: a rank one projection $vv^T/|v|^2$, $v$ primitive, has entries in $\\mathbb{Z}[1/6]$ exactly when $|v|^2=2^a3^b$, two orthogonal directions always complete to a triple in the set, and rank two projections get the opposite color. My own program built a coloring along the tree: 393,649 directions with no conflict. All 8,737 directions of squared norm up to 400,000 were covered, and all 6,308 orthogonal triples among them had exactly one marked direction. The Lean statements T1_full and projection_explicit (commit 8d1852c) were read: the second is Question 3.8(B) with no hypothesis. The word search found no sorry, added axiom or native_decide, and the author's CI run 52133311007, on identical files, passed with the three standard axioms only. The statements are the author's own. No outside mathematician is known to have reviewed it, and Hexagon is moderated, not peer reviewed.",
+    "sourceName": "Hexagon",
+    "significance": 12,
+    "significanceNote": "A precise question from a 2017 Journal of Algebra paper, asked again in 2022 with the remark that neither a proof nor a refutation was known. It is the smallest open case in a small research line on contextuality over number rings. Level with quantum symmetry of abelian Cayley graphs (12) and the Matolcsi-Ruzsa-Weiner conjecture (12), above the diagonal monochromatic quantum graphs (10), below pseudo-telepathy with maximally entangled states (22)."
+   },
+   "links": [
+    {
+     "label": "Lean statement for projections over Z[1/6] (ProjectionKS.lean, pinned commit)",
+     "url": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/projections/ProjectionKS.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Author's CI run that rebuilt the projection theorem and printed its axioms",
+     "url": "https://github.com/taecoshida/lean-proofs/actions/runs/52133311007",
+     "kind": "lean-proof"
+    }
+   ],
+   "reviewNote": "Not a landmark. Resolved: proof read, formal statement of Q3.8(B) audited, own tree coloring checked on 6,308 triples. Lean-checked, CI on identical files passed, not rebuilt here."
+  },
+  {
+   "slug": "knudsen-weinberger-conjecture-on-analog-and-distributional-category-and-topologi",
+   "action": "approve",
+   "reason": "edited",
+   "message": "Thank you for this submission and for listing the earlier work so carefully. It is published as a Candidate, Unreviewed, significance 15.\n\nThe theorem matches Conjecture 1.2 of Knudsen and Weinberger: metrizable spaces, the quotient topology on one side and the Lévy-Prokhorov topology on the other, and the same count of paths. Your Section 5 deals with their convention of compactly generated spaces. I read the parts of the proof that Theorem 1.1 needs and found no gap, and a small numerical test of the deformation behaved as the proof says.\n\nI also read KW.metrizable_version with its definitions. It states both equalities with no extra hypothesis, and I found no sorry or added axiom. The only thing missing for the Lean-checked tier is a public record that it builds: the repository has no CI run or build log. If you add a CI run at a fixed commit that prints the axioms, as in your lean-proofs repository, please send us the link and we will look at the tier and the status again.\n\nEdits: the statement now explains the two topologies in plain words, the history names Jauhari's inequalities, the finite group and proper map cases and Dranishnikov's remark, and the AI contribution is set to co-developed, because the paper says that AI tools contributed to the construction and the proof without saying which steps. If you can name the models, we will add them. Please tell us if anything reads wrongly.",
+   "edits": {
+    "name": "Knudsen-Weinberger conjecture: do analog and distributional category and topological complexity coincide on metrizable spaces?",
+    "shortName": "Knudsen-Weinberger conjecture",
+    "field": "Algebraic topology; topological robotics",
+    "statement": "A randomized motion planner assigns to its input a probability law on finitely many paths, varying continuously. Analog category and topological complexity (Knudsen and Weinberger) count the paths needed when finite laws carry the quotient topology from lists of points and weights. The distributional versions (Dranishnikov and Jauhari) use the Lévy-Prokhorov metric, which is a coarser topology. Do the two notions of category, and the two notions of topological complexity, coincide on the class of metrizable spaces?",
+    "posedBy": "Ben Knudsen and Shmuel Weinberger, Analog category and complexity, Conjecture 1.2 (arXiv:2401.15667)",
+    "yearPosed": 2024,
+    "ageNote": "Known before: distributional is at most analog (Jauhari, 2024); equality for finite groups and for proper maps (Knudsen and Weinberger, 2024). Dranishnikov stated the locally finite CW case without proof. Jauhari and Knudsen still called the general case unknown in September 2026.",
+    "resolution": "candidate",
+    "verification": "unreviewed",
+    "model": "AI tools (models not named in the preprint)",
+    "aiContribution": "ai-co-developed",
+    "aiRole": "From the preprint: AI tools contributed to the construction and proof of the regularization and comparison results, the Lean formalization, literature searches, manuscript drafting and checks of the arguments. No model is named and no single step is attributed. Hexagon label: primarily AI-generated text, human understanding: some parts.",
+    "resultNote": "Theorem 1.1 claims the full conjecture for every nonempty path-connected metrizable space, and also for sequential topological complexity. More generally, for any continuous map with metrizable domain and each bound $n$ on the number of atoms, the identity from the quotient topology to the Lévy-Prokhorov topology on fiberwise laws is a homotopy equivalence over the base. The inverse is one explicit deformation that lowers the weight of thinly spread mass and deletes stray atoms, never adding new ones, so every law stays in its fiber. This removes the properness hypothesis of Knudsen and Weinberger's earlier special case. Theorem 1.2 describes the families of supports for which such a deformation exists.",
+    "verificationNote": "No independent mathematician has checked this yet. Checked here on 28 December 2026. I read Conjecture 1.2 and the definitions in arXiv 2401.15667v2: the class of metrizable spaces, the quotient topology, the evaluation maps and the count (cost k allows k+1 atoms) agree with Theorem 1.1, and Section 5 treats the authors' convention of compactly generated spaces. Path-connectedness is part of the original definition. I read the steps that Theorem 1.1 needs (Sections 2 and 3, Lemma 4.1, Proposition 5.1, Section 5) and found no gap. A small program of ours evaluated the deformation on 3,000 random laws: the total variation bound s/2 held each time, and in a test family a light atom moving away was deleted, as the proof requires. The Lean statement KW.metrizable_version (commit ae4328d) was read with its definitions; it states both equalities for metrizable spaces with no added hypothesis, and a word search found no sorry, added axiom or native_decide. But the repository shows no CI run or build log, and Lean was not rebuilt here, so the tier stays Unreviewed. Hexagon is moderated, not peer reviewed.",
+    "sourceName": "Hexagon",
+    "significance": 15,
+    "significanceNote": "A named conjecture from 2024 by two established topologists. It decides whether two definitions introduced at the same time in topological robotics are the same, and several later papers had to work around it. Young and specialist. Level with Makeev's conjecture on universal covers (15), just below the Katsumasa-Roff-Yoshinaga conjecture on magnitude (16), above quantum symmetry of abelian Cayley graphs (12)."
+   },
+   "links": [
+    {
+     "label": "Knudsen and Weinberger: equality for finite groups and proper maps (earlier special case)",
+     "url": "https://arxiv.org/abs/2411.14958v2",
+     "kind": "paper"
+    },
+    {
+     "label": "Jauhari: distributional invariants are at most the analog ones (Section 8)",
+     "url": "https://arxiv.org/abs/2401.17218v4",
+     "kind": "paper"
+    },
+    {
+     "label": "Jauhari and Knudsen, September 2026: general comparison described as not known",
+     "url": "https://arxiv.org/abs/2609.30579v1",
+     "kind": "paper"
+    }
+   ],
+   "reviewNote": "Not a landmark. Matches Conjecture 1.2 (metrizable, quotient vs Levy-Prokhorov); proof of Theorem 1.1 read, no gap found. Lean statement faithful but no public build record, so Unreviewed; Candidate until a build or an expert."
+  }
+ ],
+ "corrections": [
+  {
+   "slug": "growth-of-the-number-of-homotopy-types-of-simplicial-complexes-on-n-vertices",
+   "replace": [],
+   "set": {
+    "verification": "lean-checked",
+    "verificationNote": "No independent mathematician has checked this yet. Updated on 28 December 2026: Theorem 1.1 is now proved in Lean, and the tier moves from Unreviewed to Lean-checked. I read PaperStatement (commit 6a3a3fd) and every definition it uses. It counts complexes on n labelled vertices, all present, up to homotopy equivalence of their geometric realizations, and states all four conclusions of Theorem 1.1 with no hypothesis. The limit 1 follows from the last one. A word search of the files behind it found no sorry in a proof, no added axiom and no native_decide; the only sorry lines are in Challenge.lean, which is not imported. The author's CI run 52113851928 at that commit passed and printed only the three standard axioms for both proofs. Lean was not rebuilt here and the statement is the author's own, so the entry is not Lean-verified. Theorem 1.1 is the same in version 4 as in version 3. On 27 December we read Nanda's question with Kalai's answer, the end of Newman's paper and the main construction in version 3, with no gap found. Our own program built the complexes of Theorem 1.2 in seven cases with 16 to 18 vertices, and their top two homology groups came out as prescribed. The Hexagon record says the text is primarily AI-generated.",
+    "sourceUrl": "https://hexagonmath.org/2612.07427v4"
+   },
+   "links": [
+    {
+     "label": "Lean statement of Theorem 1.1 (PaperStatement in Statement.lean, pinned commit)",
+     "url": "https://github.com/taecoshida/lean-proofs/blob/6a3a3fd51ff6d858e1929b5fcf0b797beefd15aa/singular/Statement.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean definition of h(n), homotopy types on n vertices (TheoremT.lean, pinned commit)",
+     "url": "https://github.com/taecoshida/lean-proofs/blob/6a3a3fd51ff6d858e1929b5fcf0b797beefd15aa/supplements/TheoremT.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "CI run at that commit: build and printed axioms for Theorem 1.1",
+     "url": "https://github.com/taecoshida/lean-proofs/actions/runs/52113851928",
+     "kind": "lean-proof"
+    }
+   ]
+  }
+ ],
+ "amends": [
+  {
+   "slug": "polynomial-threshold-for-graceful-leaf-extensions-of-arbitrary-trees",
+   "appendResult": "Later in December 2026 Younso and Folz each claimed that all sufficiently large trees are graceful, Folz with a Lean proof but no explicit cutoff, and Liu gave a linear threshold (arXiv 2612.24069). The explicit bound here is not covered by Folz's result."
+  },
+  {
+   "slug": "mandelbrot-local-connectivity-conjecture",
+   "appendResult": "Fatou's conjecture for all rational maps is claimed separately by Ye, Chen and Zhao (22 December 2026), with a Lean proof."
+  }
+ ]
+}
