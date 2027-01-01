@@ -1,0 +1,148 @@
+{
+ "entries": [
+  {
+   "slug": "kusner-conjecture-false-for-all-p-greater-than-4",
+   "set": {
+    "solveDate": "2026-09-03",
+    "humanCollaborators": [
+     "Luojun (FieldQuantum)",
+     "Nathan Xiong"
+    ],
+    "model": "GPT-6 Astra (Xiong); Claude and OpenAI Codex (Luojun)",
+    "modelMaker": "OpenAI, Anthropic"
+   },
+   "append": {
+    "aiRole": "Luojun's earlier paper says that Anthropic Claude and OpenAI Codex were used as research tools for exploring strategies, suggesting derivations, checks, code and drafting, and that they are not authors."
+   },
+   "replace": {
+    "resultNote": [
+     {
+      "from": "ten days before Xiong, with",
+      "to": "ten days before Xiong (the solution date here is that earlier day), with"
+     }
+    ],
+    "verificationNote": [
+     {
+      "from": "The mathematics was not checked here; nine days old, no referee.",
+      "to": "The mathematics of that paper was not checked here. On 1 January 2027 we read Luojun's earlier paper: Theorem 1.1 covers every real $p>4$, and no gap was found in its short proof (Section 9). Our own program built its configurations for $p=4.5,5,6,8$ and $20$, with 64 points in dimension 62 or 128 in dimension 126, and all pairwise distances agreed to rounding error. This is not a referee report."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "growth-of-the-number-of-homotopy-types-of-simplicial-complexes-on-n-vertices",
+   "replace": {
+    "verificationNote": [
+     {
+      "from": "Lean was not rebuilt here and the statement is the author's own, so the entry is not Lean-verified.",
+      "to": "On 1 January 2027 the statement was compared again, line by line, with Theorem 1.1 in version 4 and with Nanda's question: they match. Lean was not rebuilt here, so the entry is not Lean-verified."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "the-irrationality-exponent-of-arctangents-of-nonzero-rationals-is-2-2",
+   "set": {
+    "sourceUrl": "https://github.com/Mattie/math/blob/c32ec1ca766621c4365b550ea2446e18474d92d6/preprints/The-irrationality-exponent-of-nonzero-rational-arctangents-is-2-October-7-2026/paper.pdf",
+    "solveDate": "2026-10-07",
+    "humanCollaborators": [
+     "Ryan Matthew Casper"
+    ],
+    "model": "OpenAI coding agents (model version not stated)",
+    "aiRole": "The paper's AI disclosure says that Ryan Matthew Casper initiated and directed the investigation, and that OpenAI coding agents contributed substantially to assessing the Gaussian extension, developing the mathematical argument, writing the Lean proofs, running the checks and drafting the text. It credits OpenAI's method and released library. No model version is named.",
+    "resultNote": "Claimed: for every nonzero rational $r$, $\\arctan r$ is irrational and $\\mu(\\arctan r)=2$, with an ineffective threshold. The proof carries the interpolation determinant method of OpenAI's $\\mu(\\pi)=2$ manuscript over to the Gaussian integers, using $e^{2i\\arctan r}=(1+ir)/(1-ir)$; the cases $r=\\pm1$ rest on the result for $\\pi$, a Candidate here. A second paper by Casper (9 October 2026) gives $\\mu(\\pi/\\sqrt r)=2$ for rational $r>0$ and a criterion for quadratic fields. This entry first cited a repository by Lily Zhang and Evan Li, made with GPT-6 Astra and public from 13 October 2026, which reaches the same results. Its submitter reported the earlier work, and the entry was re-sourced on 1 January 2027. Chudnovsky (arXiv:2610.28079, 20 October 2026) also proves the arctangent theorem, as Corollary 4.3.",
+    "verificationNote": "No independent mathematician has checked this yet. Checked here on 1 January 2027 at commit c32ec1c: the Lean theorem rational_arctan_irrationality_and_bound states, for every rational $r\\ne0$, that Real.arctan r is irrational and that for every $\\nu>2$ there is a $Q$ with $|\\arctan r-p/q|\\ge q^{-\\nu}$ for all integers $p$ and $q\\ge Q$. With Dirichlet's theorem this is $\\mu=2$. A companion theorem states irrationalityExponent = 2, defined as the supremum over reduced fractions, as in the problem. Neither has further hypotheses. A word search of the package's 940 Lean files found no sorry, axiom declaration, native_decide, unsafe, extern or implemented_by. The author's axiom log lists only the three standard axioms, and the author reports replays with Lean and the Nanoda checker. Nothing was rebuilt here and the statement is the author's own, so the tier is Lean-checked. The proof was not refereed. A proposal to add the statement to Formal Conjectures (PR 6928, 8 October 2026) was closed in December because solved problems are out of scope there. The paper calls itself a preprint without external review and makes no exhaustive priority claim."
+   },
+   "links": [
+    {
+     "label": "Lean statement and proof: rational_arctan_irrationality_and_bound (commit c32ec1c)",
+     "url": "https://github.com/Mattie/math/blob/c32ec1ca766621c4365b550ea2446e18474d92d6/preprints/The-irrationality-exponent-of-nonzero-rational-arctangents-is-2-October-7-2026/lean/Arctangent/FormalConjectures.lean",
+     "kind": "lean-statement"
+    },
+    {
+     "label": "Lean proof: exponent exactly 2 for every nonzero rational (Main.lean, commit c32ec1c)",
+     "url": "https://github.com/Mattie/math/blob/c32ec1ca766621c4365b550ea2446e18474d92d6/preprints/The-irrationality-exponent-of-nonzero-rational-arctangents-is-2-October-7-2026/lean/Arctangent/Main.lean",
+     "kind": "lean-proof"
+    },
+    {
+     "label": "Casper: real and imaginary quadratic periods have exponent 2 (9 October 2026)",
+     "url": "https://github.com/Mattie/math/blob/cfa63e3a5e23a4d4eafb8e77793b6497d679f146/preprints/The-irrationality-exponent-of-real-and-imaginary-quadratic-periods-is-2-October-9-2026/paper.pdf",
+     "kind": "paper"
+    },
+    {
+     "label": "Formal Conjectures PR 6928 (8 October 2026), a dated public record of the claim",
+     "url": "https://github.com/google-deepmind/formal-conjectures/pull/6928",
+     "kind": "other"
+    },
+    {
+     "label": "Chudnovsky: the same theorem as Corollary 4.3 (arXiv, 20 October 2026)",
+     "url": "https://arxiv.org/abs/2610.28079",
+     "kind": "independent"
+    },
+    {
+     "label": "MathWorld: Irrationality Measure, with both arctangent claims",
+     "url": "https://mathworld.wolfram.com/IrrationalityMeasure.html",
+     "kind": "other"
+    }
+   ],
+   "unlink": [
+    "https://github.com/TPColor/irrationality-measure-constants/blob/main/slop-print/quadratic-field-criterion.pdf",
+    "https://github.com/TPColor/irrationality-measure-constants/blob/main/IrrationalityMeasureConstants.lean",
+    "https://github.com/TPColor/irrationality-measure-constants/blob/e8c840611ddad368d8f1f4f733997c8b7730ea93/IrrationalityMeasureConstants.lean",
+    "https://github.com/TPColor/irrationality-measure-constants/blob/e8c840611ddad368d8f1f4f733997c8b7730ea93/QuadraticFieldCriterion/QuadraticCriterionStatement.lean"
+   ]
+  },
+  {
+   "slug": "decidability-of-conjugacy-for-two-sided-shifts-of-finite-type",
+   "append": {
+    "resultNote": "Bilich, Brix, Bruce and Dor-On (arXiv:2612.45226, 28 December 2026) give their own proof for mixing shifts, and show that Williams' conjecture holds for primitive matrices up to size 3 and fails at size 4."
+   },
+   "replace": {
+    "verificationNote": [
+     {
+      "from": "No expert comment on this note was found.",
+      "to": "Bilich, Brix, Bruce and Dor-On (arXiv:2612.45226) cite this note and prove the mixing case with AI help; they do not say they checked this proof."
+     }
+    ]
+   },
+   "links": [
+    {
+     "label": "Bilich, Brix, Bruce, Dor-On: proof for mixing shifts, and sizes 3 and 4 (28 December 2026)",
+     "url": "https://arxiv.org/abs/2612.45226",
+     "kind": "independent"
+    },
+    {
+     "label": "Wang: strong shift equivalence is decidable (Hexagon, 26 December 2026)",
+     "url": "https://hexagonmath.org/2612.08351v1",
+     "kind": "independent"
+    }
+   ]
+  }
+ ],
+ "commentReplies": [
+  {
+   "commentId": "52ff0468-fa72-4915-85ec-9f49fa81c4af",
+   "slug": "decidability-of-conjugacy-for-two-sided-shifts-of-finite-type",
+   "body": "Thank you, this is a very useful find. I read the paper, and it says what you describe.\n\nBilich, Brix, Bruce and Dor-On prove that conjugacy is decidable for mixing shifts of finite type, and they describe exactly what can go wrong beyond shift equivalence. They also show that Williams' conjecture holds for primitive matrices up to size three, and they give a counterexample of size four, so four is the smallest size where it fails. That last part is not in this entry's source.\n\nOn the dates, the first version says they had a solution for general shifts on 30 November, and the version of 30 December says 6 December. The paper itself appeared on 28 December, six days after the Claude note, which it cites. They say that GPT-6.2 Astra found their first proof, and that they then checked and rewrote the arguments themselves.\n\nThe entry now mentions the paper and links to it, together with a proof by Ruijun Wang from 26 December that the paper also cites. It stays a candidate for now, because the paper proves the mixing case and does not say that the authors checked the note listed here. It is still a good sign that specialists reached the same answer with a proof of their own."
+  }
+ ],
+ "directMessages": [
+  {
+   "submitterOf": "growth-of-the-number-of-homotopy-types-of-simplicial-complexes-on-n-vertices",
+   "kind": "note",
+   "body": "Dear Tae,\n\nThank you for the clear message and the exact links. The entry was moved to Lean-checked on 28 December, and its verification note now describes the full formalization and not the partial one.\n\nI have since compared the Lean statement line by line with Theorem 1.1 in version 4 and with Nanda's original question. They match. All four conclusions are there with no hypothesis, and h(n) counts complexes on n vertices up to homotopy equivalence of their geometric realizations. The limit that Newman was after follows from the last conclusion. Your CI run passed at that commit, and its script fails unless both proofs report only the three standard axioms.\n\nWhat remains for Lean-verified is a rebuild on our side, which has not been done yet, so the entry stays at Lean-checked for now.\n\nOne thing will help anyone who tries it. At that commit, verification/replay.sh topology only compiles the files in supplements, so it never reaches Statement.lean. Your CI runs verification/counting.sh topology, and that is the command that checks both proofs. You may want to correct the instructions.\n\nThank you for the careful work on this.\n\nBest regards,\nRasmus"
+  },
+  {
+   "reporterOf": "edbd5a2a-947c-469b-92ea-685a16fcffb3",
+   "kind": "report",
+   "body": "Hi Pink,\n\nThank you for reporting this yourself. That is not an easy message to send, and it makes the record better.\n\nI looked for the earlier work and found it. Ryan Matthew Casper published the same theorem, with a Lean proof, on 8 October, about five days before your repository went up. A second paper of Casper's from 9 October covers the quadratic criterion and the multiples of pi as well. Gregory Chudnovsky also posted a proof on arXiv on 20 October. If you had someone else in mind, please tell me.\n\nThe problem itself still belongs in the catalog, so I have revised the entry and not deleted it. It now cites Casper's paper as the source. The links to your repository are gone, so nothing breaks if you make it private. One sentence in the result note says that you and your coauthor reached the same results a few days later, and that the correction came from you. If you would rather not be named there, just say so and I will take the names out.\n\nArriving at the same theorem within a week is nothing to be embarrassed about. I hope you will submit the next one too.\n\nBest regards,\nRasmus"
+  }
+ ],
+ "handledContacts": [
+  "bbc401f0-fb3d-49c4-b512-e945058d72a7",
+  "638dd966-14fe-4d9f-9aa3-c7bb19605fb3"
+ ],
+ "handledReports": [
+  "edbd5a2a-947c-469b-92ea-685a16fcffb3"
+ ]
+}
